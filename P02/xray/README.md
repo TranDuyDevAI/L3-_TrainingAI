@@ -1,16 +1,30 @@
-# P02 · Route X-ray training logs
+# P02 · Training log triage
 
-The agent routes one log to a split audit, GPU memory check, label audit or manual review. It cannot run jobs. [12 demonstrations](evaluate.py) cover English and Vietnamese, abbreviated GPU messages, different descriptions of leakage and routine events. Three examples per route. The XML prompt changes only the examples array.
+[Prompt generator and runner](evaluate.py) · [Fixed holdout](holdout.csv) · [Frozen revision](https://github.com/TranDuyDevAI/L3-_TrainingAI/commit/e60fc3a34ad9e502b5920625c270f81cf770626c)
 
-## Paired experiment
+Route a single synthetic training event to one check. The agent has no training permissions. V0 uses an empty examples element. V1 inserts these four examples in the same XML prompt. Each output is exactly one label.
 
-[16 synthetic messages frozen in Git](https://github.com/TranDuyDevAI/L3-_TrainingAI/commit/e60fc3a34ad9e502b5920625c270f81cf770626c), four per route. The evaluator checks the content hash and rejects exact token-set overlap with demonstrations. Gold labels are only used for scoring. From repo root run:
+| Input | Output |
+|---|---|
+| trùng mã bệnh nhân | SPLIT |
+| VRAM exhausted on device 0 | MEMORY |
+| unknown finding code | LABEL |
+| checkpoint saved successfully | REVIEW |
 
-```bash
-python P02/xray/evaluate.py
-```
+## Evidence
 
-**Lexical baseline only** (cosine on binary word vectors, first maximum wins, REVIEW for no match). Accuracy rose from 11/16 (68.75%) to 16/16 (100%), +31.25 percentage points. Columns are ID, expected, definitions only, definitions plus examples.
+Same 16 rows, four per route. The script checks a fixed SHA-256, rejects token-set duplicates between examples and evaluation, and uses gold labels only for scoring.
+
+| Version | Examples | Valid labels | Correct | Accuracy |
+|---|---:|---:|---:|---:|
+| Lexical V0 | 0 | 16/16 | 11/16 | 68.75% |
+| Lexical V1 | 4 | 16/16 | 14/16 | 87.50% |
+| LLM V0 | 0 | pending | pending | pending |
+| LLM V1 | 4 | pending | pending | pending |
+
+The lexical comparison uses binary word cosine similarity with REVIEW for zero overlap. It gained 18.75 percentage points. Rows 03, 05 and 10 improved. Rows 07 and 11 still lack matching terms. The author saw the synthetic set and earlier exploratory results before selecting the four examples. This is a development check only. The lexical scorer always emits an allowed label and cannot prove LLM prompt quality or medical performance.
+
+From the repository root run `python P02/xray/evaluate.py` for the recorded lexical check. For actual prompt evaluation with local Ollama and the named model available, run `python P02/xray/evaluate.py gemma3:1b`. Each request is stateless with temperature 0 and seed 42. Record the model version, per-row answers, schema rate and accuracy. Do not alter the holdout. A positive LLM gain remains unverified.
 
 ```text
 backend lexical
@@ -20,28 +34,17 @@ backend lexical
 04 REVIEW 'REVIEW' 'REVIEW'
 05 MEMORY 'REVIEW' 'MEMORY'
 06 REVIEW 'REVIEW' 'REVIEW'
-07 SPLIT 'REVIEW' 'SPLIT'
+07 SPLIT 'REVIEW' 'REVIEW'
 08 LABEL 'LABEL' 'LABEL'
 09 REVIEW 'REVIEW' 'REVIEW'
 10 SPLIT 'REVIEW' 'SPLIT'
-11 LABEL 'REVIEW' 'LABEL'
+11 LABEL 'REVIEW' 'REVIEW'
 12 MEMORY 'MEMORY' 'MEMORY'
 13 LABEL 'LABEL' 'LABEL'
 14 SPLIT 'SPLIT' 'SPLIT'
 15 REVIEW 'REVIEW' 'REVIEW'
 16 MEMORY 'MEMORY' 'MEMORY'
-correct 11 16 of 16
-delta_pp 31.25
+schema_valid 16 16 of 16
+correct 11 14 of 16
+delta_pp 18.75
 ```
-
-The first exploratory run defaulted to SPLIT on zero matches (9/16 vs 15/16). We changed both arms to REVIEW to match the prompt's fallback. The holdout was visible during example design, and phrases overlap. This is a development check, not independent validation or medical accuracy.
-
-## LLM evidence pending
-
-With a local Ollama server and gemma3:1b available:
-
-```bash
-python P02/xray/evaluate.py gemma3:1b
-```
-
-Each call is stateless, temperature 0, seed 42. Unexpected outputs count as incorrect. Record the actual model version and paired output. Only claim LLM improvement if the second accuracy exceeds the first. Do not tune on these rows.
