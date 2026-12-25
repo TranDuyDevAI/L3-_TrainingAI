@@ -1,6 +1,6 @@
 # Chest X-ray research assistant
 
-Course project in progress. [P01](#p01) · [P02](P02/xray/README.md) · [Original P01](https://github.com/TranDuyDevAI/L3-_TrainingAI/blob/b30fac938333572aed02be91d797a1e5c53d7e86/README.md)
+Course project in progress. [P01](#p01) · [P02](P02/xray/README.md) · [P03](G1/README.md#p03) · [Output validation](G1/README.md#schema) · [Prompt order](G1/README.md#prompt) · [Original P01](https://github.com/TranDuyDevAI/L3-_TrainingAI/blob/b30fac938333572aed02be91d797a1e5c53d7e86/README.md)
 
 ## Product plan
 
