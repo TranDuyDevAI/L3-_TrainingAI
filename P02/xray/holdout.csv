@@ -1,0 +1,17 @@
+id,label,log
+01,SPLIT,patient overlap across train and validation
+02,MEMORY,CUDA out of memory at step 45
+03,LABEL,unknown finding in metadata row 20
+04,REVIEW,validation AUROC decreased after epoch 9
+05,MEMORY,VRAM exhausted during backward pass
+06,REVIEW,checkpoint saved after epoch 1
+07,SPLIT,same subject in two partitions
+08,LABEL,missing target for image B
+09,REVIEW,loss plateau after 6 epochs
+10,SPLIT,trùng bệnh nhân giữa hai tập
+11,LABEL,nhãn không hợp lệ trong CSV
+12,MEMORY,hết bộ nhớ GPU khi chạy batch 8
+13,LABEL,invalid label in training manifest
+14,SPLIT,split leakage detected in audit
+15,REVIEW,training finished normally
+16,MEMORY,GPU allocation failed requesting 256 MiB
