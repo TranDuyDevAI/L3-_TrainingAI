@@ -1,0 +1,19 @@
+id,label,text
+01,BOOK,Đặt phòng họp chiều mai giúp mình
+02,CANCEL,Hủy lịch đã đặt hôm qua
+03,CHANGE,Đổi phòng họp sang B202
+04,BOOK,Cho mình mượn chỗ học nhóm sáng thứ hai
+05,CHANGE,Lùi giờ bắt đầu thêm nửa tiếng nhé
+06,CANCEL,Nhóm em nghỉ họp trả lại phòng nhé
+07,CHANGE,Giữ nguyên phòng nhưng chuyển sang thứ sáu
+08,BOOK,Cần một phòng có máy chiếu cho tám người
+09,CANCEL,Bỏ giúp em suất lúc mười giờ
+10,BOOK,Giữ chỗ cho đội marketing tối nay
+11,CANCEL,Không dùng nữa nhờ thư viện xóa lịch
+12,CHANGE,Cho em sửa số người từ ba thành năm
+13,CANCEL,Cancel my booking for tomorrow please
+14,CHANGE,Move my session to noon
+15,BOOK,Book a study room for two
+16,CHANGE,Dời buổi sáng qua buổi chiều được không
+17,BOOK,Tụi mình muốn đăng ký phòng B1
+18,CANCEL,Hủy giúp mình phòng A2 lúc 14h
