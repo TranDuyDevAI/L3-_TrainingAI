@@ -1,0 +1,13 @@
+S01   |   XRayAI local agent   |   Ollama qwen3:4b
+Run: 2026-12-25T17:29:07.8942234Z
+
+Task: Can this training run proceed? Check for patient leakage.
+Audit: {"pretrained": false, "patient_overlap": 2, "num_outputs": 14}
+
+Choices: xray-preflight, no_match
+Model selected: xray-preflight
+Loaded: .agents/skills/xray-preflight/SKILL.md
+Calling: .agents/skills/xray-preflight/scripts/check.py
+
+Result: {"decision": "BLOCK", "issues": ["SPLIT"]}
+PASS   |   Expected BLOCK / SPLIT   |   No training launched

@@ -1,0 +1,3 @@
+interface:
+  display_name: "XRayAI Preflight"
+  short_description: "Review XRayAI training settings before a run"
