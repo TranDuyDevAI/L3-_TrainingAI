@@ -1,9 +1,19 @@
 ---
 name: xray-preflight
 description: Only for a pre-run GO/NO-GO review of a specific XRayAI training configuration. The user must request a readiness decision or validation of settings for an upcoming run. Check patient overlap, pretrained weights and output count. Return READY or BLOCK. Choose no_match for explanations, why/how questions, writing code, log classification, metric comparisons, or launching jobs.
+metadata:
+  owner: TranDuyDevAI
+  version: "1.0.0"
+  review-by: "2027-05-31"
+  sunset: "2027-06-30"
 ---
 
 # Review a training configuration
+
+## Lifecycle
+
+Check the sunset date before use. From 2027-06-30 UTC stop using this version and request a reviewed replacement from TranDuyDevAI. This is an agent instruction, not an automatic script lock.
+See [release notes](../../../S07/CHANGELOG.md) and [distribution and evaluation](../../../S07/README.md).
 
 ## Review workflow
 
@@ -23,7 +33,7 @@ description: Only for a pre-run GO/NO-GO review of a specific XRayAI training co
 
 Use only the fixed command above with a trusted interpreter and dependencies.
 Pass the audit as UTF-8 stdin (maximum 4096 bytes). Never interpolate it into a shell command.
-Read the decision from stdout only on exit 0. Exit 2 means invalid input.
+Read the decision from stdout only on exit 0. Exit 2 means invalid input, including any decimal that overflows to infinity.
 For any failure, stop and report the error without retrying with broader permissions.
 Do not edit files, contact services, access credentials, or start training.
 See the [permission table](../../../S05/README.md) for the runtime boundary.
