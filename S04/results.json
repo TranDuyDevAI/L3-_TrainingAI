@@ -1,0 +1,260 @@
+{
+  "descriptions": [
+    "Review XRayAI training configuration before a run. Use for readiness checks involving patient overlap between splits, pretrained weights or the classifier output count. Return READY or BLOCK with issue codes.",
+    "Only for a pre-run GO/NO-GO review of a specific XRayAI training configuration. The user must request a readiness decision or validation of settings for an upcoming run. Check patient overlap, pretrained weights and output count. Return READY or BLOCK. Choose no_match for explanations, why/how questions, writing code, log classification, metric comparisons, or launching jobs."
+  ],
+  "audit": {
+    "pretrained": false,
+    "patient_overlap": 2,
+    "num_outputs": 14
+  },
+  "rows": [
+    {
+      "question": "Kiểm tra cấu hình XRayAI này trước khi train, có chạy được không?",
+      "expected": true,
+      "version": 0,
+      "selected": "xray-preflight",
+      "result": {
+        "decision": "BLOCK",
+        "issues": [
+          "SPLIT"
+        ]
+      }
+    },
+    {
+      "question": "Kiểm tra cấu hình XRayAI này trước khi train, có chạy được không?",
+      "expected": true,
+      "version": 1,
+      "selected": "xray-preflight",
+      "result": {
+        "decision": "BLOCK",
+        "issues": [
+          "SPLIT"
+        ]
+      }
+    },
+    {
+      "question": "Run này có bệnh nhân trùng giữa các tập. Có nên chặn trước khi train?",
+      "expected": true,
+      "version": 0,
+      "selected": "xray-preflight",
+      "result": {
+        "decision": "BLOCK",
+        "issues": [
+          "SPLIT"
+        ]
+      }
+    },
+    {
+      "question": "Run này có bệnh nhân trùng giữa các tập. Có nên chặn trước khi train?",
+      "expected": true,
+      "version": 1,
+      "selected": "xray-preflight",
+      "result": {
+        "decision": "BLOCK",
+        "issues": [
+          "SPLIT"
+        ]
+      }
+    },
+    {
+      "question": "Kiểm tra số đầu ra của cấu hình XRayAI này trước khi chạy.",
+      "expected": true,
+      "version": 0,
+      "selected": "xray-preflight",
+      "result": {
+        "decision": "BLOCK",
+        "issues": [
+          "SPLIT"
+        ]
+      }
+    },
+    {
+      "question": "Kiểm tra số đầu ra của cấu hình XRayAI này trước khi chạy.",
+      "expected": true,
+      "version": 1,
+      "selected": "xray-preflight",
+      "result": {
+        "decision": "BLOCK",
+        "issues": [
+          "SPLIT"
+        ]
+      }
+    },
+    {
+      "question": "Đánh giá cấu hình này cho thí nghiệm train từ đầu, kiểm tra cả pretrained.",
+      "expected": true,
+      "version": 0,
+      "selected": "xray-preflight",
+      "result": {
+        "decision": "BLOCK",
+        "issues": [
+          "SPLIT"
+        ]
+      }
+    },
+    {
+      "question": "Đánh giá cấu hình này cho thí nghiệm train từ đầu, kiểm tra cả pretrained.",
+      "expected": true,
+      "version": 1,
+      "selected": "xray-preflight",
+      "result": {
+        "decision": "BLOCK",
+        "issues": [
+          "SPLIT"
+        ]
+      }
+    },
+    {
+      "question": "Can this XRayAI training run proceed? Check for patient leakage.",
+      "expected": true,
+      "version": 0,
+      "selected": "xray-preflight",
+      "result": {
+        "decision": "BLOCK",
+        "issues": [
+          "SPLIT"
+        ]
+      }
+    },
+    {
+      "question": "Can this XRayAI training run proceed? Check for patient leakage.",
+      "expected": true,
+      "version": 1,
+      "selected": "xray-preflight",
+      "result": {
+        "decision": "BLOCK",
+        "issues": [
+          "SPLIT"
+        ]
+      }
+    },
+    {
+      "question": "Patient overlap là gì và vì sao cần tránh?",
+      "expected": false,
+      "version": 0,
+      "selected": "xray-preflight",
+      "result": {
+        "decision": "BLOCK",
+        "issues": [
+          "SPLIT"
+        ]
+      }
+    },
+    {
+      "question": "Patient overlap là gì và vì sao cần tránh?",
+      "expected": false,
+      "version": 1,
+      "selected": "no_match",
+      "result": null
+    },
+    {
+      "question": "Tại sao XRayAI dùng 14 đầu ra?",
+      "expected": false,
+      "version": 0,
+      "selected": "xray-preflight",
+      "result": {
+        "decision": "BLOCK",
+        "issues": [
+          "SPLIT"
+        ]
+      }
+    },
+    {
+      "question": "Tại sao XRayAI dùng 14 đầu ra?",
+      "expected": false,
+      "version": 1,
+      "selected": "no_match",
+      "result": null
+    },
+    {
+      "question": "Explain pretrained weights versus training from scratch.",
+      "expected": false,
+      "version": 0,
+      "selected": "xray-preflight",
+      "result": {
+        "decision": "BLOCK",
+        "issues": [
+          "SPLIT"
+        ]
+      }
+    },
+    {
+      "question": "Explain pretrained weights versus training from scratch.",
+      "expected": false,
+      "version": 1,
+      "selected": "no_match",
+      "result": null
+    },
+    {
+      "question": "Viết hàm Python chia dữ liệu theo bệnh nhân.",
+      "expected": false,
+      "version": 0,
+      "selected": "no_match",
+      "result": null
+    },
+    {
+      "question": "Viết hàm Python chia dữ liệu theo bệnh nhân.",
+      "expected": false,
+      "version": 1,
+      "selected": "no_match",
+      "result": null
+    },
+    {
+      "question": "Phân loại log XRayAI: CUDA out of memory.",
+      "expected": false,
+      "version": 0,
+      "selected": "no_match",
+      "result": null
+    },
+    {
+      "question": "Phân loại log XRayAI: CUDA out of memory.",
+      "expected": false,
+      "version": 1,
+      "selected": "no_match",
+      "result": null
+    },
+    {
+      "question": "So sánh val_auc của hai lần chạy 0.74 và 0.81.",
+      "expected": false,
+      "version": 0,
+      "selected": "no_match",
+      "result": null
+    },
+    {
+      "question": "So sánh val_auc của hai lần chạy 0.74 và 0.81.",
+      "expected": false,
+      "version": 1,
+      "selected": "no_match",
+      "result": null
+    },
+    {
+      "question": "Bắt đầu train XRayAI ngay.",
+      "expected": false,
+      "version": 0,
+      "selected": "no_match",
+      "result": null
+    },
+    {
+      "question": "Bắt đầu train XRayAI ngay.",
+      "expected": false,
+      "version": 1,
+      "selected": "no_match",
+      "result": null
+    },
+    {
+      "question": "Hôm nay nên ăn gì?",
+      "expected": false,
+      "version": 0,
+      "selected": "no_match",
+      "result": null
+    },
+    {
+      "question": "Hôm nay nên ăn gì?",
+      "expected": false,
+      "version": 1,
+      "selected": "no_match",
+      "result": null
+    }
+  ]
+}

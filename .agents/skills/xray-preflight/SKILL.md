@@ -1,6 +1,6 @@
 ---
 name: xray-preflight
-description: Review XRayAI training configuration before a run. Use for readiness checks involving patient overlap between splits, pretrained weights or the classifier output count. Return READY or BLOCK with issue codes.
+description: Only for a pre-run GO/NO-GO review of a specific XRayAI training configuration. The user must request a readiness decision or validation of settings for an upcoming run. Check patient overlap, pretrained weights and output count. Return READY or BLOCK. Choose no_match for explanations, why/how questions, writing code, log classification, metric comparisons, or launching jobs.
 ---
 
 # Review a training configuration

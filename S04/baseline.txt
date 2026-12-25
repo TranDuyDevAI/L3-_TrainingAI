@@ -1,0 +1,1 @@
+Review XRayAI training configuration before a run. Use for readiness checks involving patient overlap between splits, pretrained weights or the classifier output count. Return READY or BLOCK with issue codes.
