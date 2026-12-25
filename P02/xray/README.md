@@ -2,7 +2,7 @@
 
 Agent đọc một sự kiện và chọn nơi xử lý. SPLIT kiểm tra chia tập, MEMORY kiểm tra bộ nhớ, LABEL kiểm tra nhãn, REVIEW chuyển cho người phụ trách. Không gửi nhãn đúng cho bộ dự đoán.
 
-[Prompt và code](evaluate.py) · [16 câu kiểm thử](holdout.csv) · [Bản cố định trước thử nghiệm](https://github.com/TranDuyDevAI/L3-_TrainingAI/commit/e60fc3a34ad9e502b5920625c270f81cf770626c)
+[V0](../../G1/pe18/router.1.0.0.xml) · [V1 có ví dụ](../../G1/pe18/router.1.1.0.xml) · [Mã đánh giá](evaluate.py) · [16 câu kiểm thử](holdout.csv) · [Bản cố định trước thử nghiệm](https://github.com/TranDuyDevAI/L3-_TrainingAI/commit/e60fc3a34ad9e502b5920625c270f81cf770626c)
 
 ## Hai phiên bản
 
@@ -30,10 +30,12 @@ Các cặp trong bản hiển thị được xuống dòng cho dễ đọc. Hàm
 |---|---|---:|---:|---:|
 | So khớp từ | V0 | 16/16 | 11/16 | 68,75% |
 | So khớp từ | V1 | 16/16 | 14/16 | 87,50% |
-| Ollama | V0 | Chưa chạy | — | — |
-| Ollama | V1 | Chưa chạy | — | — |
+| Ollama gemma3:1b | V0 | 16/16 | 4/16 | 25% |
+| Ollama gemma3:1b | V1 | 16/16 | 4/16 | 25% |
 
-Tăng 18,75 điểm phần trăm. Câu 03, 05, 10 chuyển từ REVIEW sang đúng nhãn. Câu 07 và 11 vẫn sai vì không có từ trùng phù hợp. Không câu nào từ đúng chuyển sang sai.
+[Kết quả Ollama từng mẫu](ollama_results.txt) cho thấy cả hai phiên bản đều trả về nhãn hợp lệ. V1 chọn SPLIT cho cả 16 mẫu, chỉ đúng 4 mẫu có nhãn SPLIT. Thêm ví dụ không làm tăng độ chính xác trên tập này (chênh lệch 0 điểm phần trăm).
+
+Phương pháp so khớp từ tăng 18,75 điểm phần trăm. Câu 03, 05, 10 chuyển từ REVIEW sang đúng nhãn. Câu 07 và 11 vẫn sai vì không có từ trùng phù hợp. Không câu nào từ đúng chuyển sang sai.
 
 Phép thử cục bộ đọc XML, tính cosine trên tập từ nhị phân và chọn REVIEW khi điểm cao nhất bằng 0. Bộ kiểm thử giả lập có bốn câu mỗi nhãn. Mã kiểm tra SHA-256 và loại trùng tập từ với ví dụ. Tác giả đã xem bộ kiểm thử khi soạn ví dụ. Đây là kiểm tra phát triển, chưa chứng minh khả năng tổng quát hay cải thiện trên LLM.
 
@@ -71,7 +73,7 @@ delta_pp 18.75
 Khi máy có Ollama đang chạy và có gemma3:1b, chạy riêng:
 
 ```bash
-python P02/xray/evaluate.py gemma3:1b > ollama-results.txt
+python P02/xray/evaluate.py gemma3:1b > P02/xray/ollama_results.txt
 ```
 
 Mỗi câu dùng hai lượt độc lập, cùng model, seed 42 và temperature 0. Kết quả ngoài bốn nhãn tính sai. Chỉ kết luận prompt cải thiện nếu delta_pp dương trên kết quả LLM. Ghi kèm phiên bản model khi nộp.
