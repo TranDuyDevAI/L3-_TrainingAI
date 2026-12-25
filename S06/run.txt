@@ -1,0 +1,21 @@
+Synthetic review. Available widths: [12, 14]
+Check 1/3: {"pretrained": false, "patient_overlap": 0, "num_outputs": 12}
+check.py exit=0 stdout={"decision": "BLOCK", "issues": ["HEAD"]}
+Feedback: HEAD. Compare classifier width with 14 labels and regenerate audit.
+Fixture engineer changed classifier width: 12 -> 14
+Check 2/3: {"pretrained": false, "patient_overlap": 0, "num_outputs": 14}
+check.py exit=0 stdout={"decision": "READY", "issues": []}
+STOP: READY. No training launched.
+Synthetic review. Available widths: [12, 13, 15, 14]
+Check 1/3: {"pretrained": false, "patient_overlap": 0, "num_outputs": 12}
+check.py exit=0 stdout={"decision": "BLOCK", "issues": ["HEAD"]}
+Feedback: HEAD. Compare classifier width with 14 labels and regenerate audit.
+Fixture engineer changed classifier width: 12 -> 13
+Check 2/3: {"pretrained": false, "patient_overlap": 0, "num_outputs": 13}
+check.py exit=0 stdout={"decision": "BLOCK", "issues": ["HEAD"]}
+Feedback: HEAD. Compare classifier width with 14 labels and regenerate audit.
+Fixture engineer changed classifier width: 13 -> 15
+Check 3/3: {"pretrained": false, "patient_overlap": 0, "num_outputs": 15}
+check.py exit=0 stdout={"decision": "BLOCK", "issues": ["HEAD"]}
+STOP: BLOCK. Two revisions exhausted. Escalate HEAD to engineer.
+PASS: 7 scenarios
