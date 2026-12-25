@@ -1,3 +1,7 @@
+**Current project → [P02 · X-ray training log routing](xray/README.md)**
+
+The original booking exercise is retained below for comparison.
+
 # P02 · Few-shot classification of room requests
 
 Adding 12 labeled examples improved **lexical classifier accuracy by 38.89 percentage points** on the same 18 messages. This is a deterministic nearest-neighbor experiment. The optional LLM comparison below has not been run.
