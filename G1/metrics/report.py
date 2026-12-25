@@ -5,7 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "G1" / "pe18"))
 from xray_templates import render as render_xml
 import json
 import re
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from xml.etree import ElementTree as ET
 from jsonschema import Draft202012Validator
 
@@ -55,17 +55,23 @@ def unique(pairs):
 def check(raw, route, lines):
     if len(raw.encode()) > 1024:
         raise ValueError("oversize")
-    data = json.loads(raw, object_pairs_hook=unique)
+    try:
+        data = json.loads(raw, object_pairs_hook=unique, parse_float=Decimal)
+    except InvalidOperation as exc:
+        raise ValueError("invalid decimal") from exc
     validator.validate(data)
     if data["status"] == "cannot_extract":
         if data != EMPTY:
             raise ValueError("invalid abstention")
     else:
         v = data["value"]
-        if type(v) not in (int, float) or not (-1 <= v <= 1) or (route == "lookup" and v < 0):
+        if type(v) not in (int, Decimal) or not (-1 <= v <= 1) or (route == "lookup" and v < 0):
             raise ValueError("range")
-        if data != derive(route, lines, 2):
+        expected = derive(route, lines, 2)
+        if (expected["status"] != "ok" or data["evidence"] != expected["evidence"]
+                or v != Decimal(str(expected["value"]))):
             raise ValueError("source or calculation mismatch")
+        data["value"] = expected["value"]
     return data
 
 

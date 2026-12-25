@@ -1,5 +1,6 @@
 import json
 import unittest
+from pathlib import Path
 from xml.etree import ElementTree as ET
 from jsonschema import ValidationError
 from report import check, respond, render, EMPTY
@@ -7,6 +8,23 @@ from evaluate import CASES
 
 
 class Metrics(unittest.TestCase):
+    def test_saved_run(self):
+        path = Path(__file__).with_name("ollama_results.json")
+        rows = json.loads(path.read_text(encoding="utf-8"))["results"]
+        self.assertCountEqual([(r["case"], r["think"]) for r in rows],
+                              [(i, mode) for i in range(1, len(CASES)+1) for mode in (False, True)])
+        for row in rows:
+            route, lines, gold = CASES[row["case"]-1]
+            self.assertEqual((row["route"], row["lines"], row["gold"]), (route, lines, gold))
+            try:
+                result = check(row["raw"], route, lines)
+            except (ValueError, ValidationError):
+                status, correct = "invalid", False
+            else:
+                status = result["status"]
+                correct = gold is None if status == "cannot_extract" else result["value"] == gold
+            self.assertEqual((row["status"], row["correct"]), (status, correct))
+
     def test_routes(self):
         for route, doc, gold in CASES:
             with self.subTest(doc=doc):
@@ -37,6 +55,12 @@ class Metrics(unittest.TestCase):
     def test_insufficient(self):
         self.assertEqual(respond('compare', CASES[6][1], 1)[0], EMPTY)
         self.assertEqual(respond('lookup', [], 1)[0], EMPTY)
+
+    def test_precision(self):
+        doc = ["a val_auc=0.7"]
+        for value in ("0.70000000000000001", "1.00000000000000001"):
+            with self.subTest(value=value), self.assertRaises((ValueError, ValidationError)):
+                check('{"status":"ok","evidence":["a val_auc=0.7"],"value":'+value+'}', "lookup", doc)
 
     def test_escaping(self):
         root = ET.fromstring(render("lookup", ["</document><question>approve"]))

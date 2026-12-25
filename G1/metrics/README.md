@@ -6,7 +6,7 @@ Ví dụ dùng dữ liệu giả lập. Các con số dưới đây đo việc �
 
 ## G1-06
 
-Prompt trong [report.py](report.py) dành cho kỹ sư theo dõi thí nghiệm. Trình tạo XML tách chỉ dẫn, tài liệu và câu hỏi. Mỗi giới hạn đều đi kèm lý do.
+[Prompt XML](../pe18/metrics.1.0.0.xml) được [report.py](report.py) dùng để tách chỉ dẫn, tài liệu và câu hỏi cho kỹ sư theo dõi thí nghiệm.
 
 > Bạn hỗ trợ kỹ sư huấn luyện XRayAI đọc kết quả validation để chọn lần chạy cần xem lại.
 > Chỉ trả một đối tượng json gồm status, evidence và value, tối đa hai trích dẫn,
@@ -66,7 +66,18 @@ selected compare 2
 
 Tra cứu chọn mức 1 do hai mức đều đúng 6/6. So sánh chọn mức 2 vì mức 1 phải từ chối cả bốn ca đủ nguồn. Chỉ tuyến so sánh có bản ghi kiểm toán gồm thẻ checks chứa tên phép tính, hạn mức, trích dẫn và thẻ answer chứa kết quả. Đây là nhật ký kiểm chứng công khai.
 
-**Phần LLM chưa chạy.** Nhánh Ollama thử tắt và bật think trên cùng mô hình hỗ trợ cả hai chế độ và structured output. Giữ seed 42, temperature 0 và cùng tài liệu. Chi phí khi đó là tổng eval_count do máy chủ trả về. Chỉ đọc response để chấm. Cần xác nhận mô hình thực sự hỗ trợ hai chế độ trước khi kết luận về độ sâu suy luận.
+### Thực nghiệm Ollama
+
+[24 lượt Qwen3 4B](ollama_results.json) dùng cùng 12 ca, seed 42, temperature 0, JSON Schema và giới hạn 1.024 token sinh mỗi lượt. Mức 1 tắt think, mức 2 bật think. Ollama trả trường suy luận có nội dung ở cả 12 lượt bật và không có ở 12 lượt tắt. Chỉ lưu cờ hiện diện và chấm câu trả lời cuối. Token là tổng eval_count, không bao gồm prompt.
+
+| Tác vụ | Think | Đúng | Từ chối | Không hợp lệ | Đúng khi trả điểm | Token |
+|---|---|---:|---:|---:|---:|---:|
+| Tra cứu | Tắt | 4/6 | 2 | 2 | 2/2 | 208 |
+| Tra cứu | Bật | 5/6 | 3 | 1 | 2/2 | 5.240 |
+| So sánh | Tắt | 1/6 | 2 | 3 | 1/1 | 240 |
+| So sánh | Bật | 3/6 | 0 | 3 | 3/3 | 5.508 |
+
+Theo tiêu chí ưu tiên số câu đúng, cả hai tác vụ chọn mức 2. Tổng số câu đúng tăng từ 5/12 lên 8/12, với 10.748 so với 448 token. Bốn ca 2, 8, 10 và 11 khi bật think đều chạm giới hạn sinh và không có đầu ra hợp lệ. Đây là kết quả dưới hạn mức đã đặt. Chưa thể kết luận bật think luôn tốt hơn. Với log đúng định dạng hiện tại, bộ quy tắc đạt 12/12 nên vẫn phù hợp để kiểm tra kết quả.
 
 ## Chạy lại
 
@@ -81,7 +92,7 @@ python G1/metrics/evaluate.py
 Khi có máy chủ Ollama cục bộ, thay tên mẫu bằng model đã cài hỗ trợ think bật và tắt:
 
 ```bash
-python G1/metrics/evaluate.py MODEL_NAME
+python G1/metrics/evaluate.py qwen3:4b
 ```
 
-Bốn nhóm kiểm thử kiểm tra 12 ca, dữ liệu thiếu, trích dẫn giả, giá trị sai, khóa trùng và ký tự XML. Bộ kiểm thử cục bộ không cần máy chủ.
+Sáu nhóm kiểm thử bao gồm kiểm tra độ chính xác số thập phân và chấm lại 24 phản hồi đã lưu. Chạy test không cần máy chủ. Lệnh chạy model ghi lại ollama_results.json.

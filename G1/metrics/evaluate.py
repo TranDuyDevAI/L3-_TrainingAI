@@ -1,6 +1,7 @@
 """Run: python G1/metrics/evaluate.py [local-ollama-model]"""
 import json
 import sys
+from pathlib import Path
 from urllib.request import Request, urlopen
 from jsonschema import ValidationError
 from report import render, respond, check, SCHEMA, ROUTES
@@ -24,28 +25,33 @@ CASES = [
 
 def model(name, route, lines, level):
     payload = dict(model=name, prompt=render(route, lines), format=SCHEMA,
-                   think=level == 2, stream=False, options=dict(temperature=0, seed=42))
-    req = Request("http://localhost:11434/api/generate", json.dumps(payload).encode(),
+                   think=level == 2, stream=False, options=dict(temperature=0, seed=42, num_predict=1024))
+    req = Request("http://127.0.0.1:11434/api/generate", json.dumps(payload).encode(),
                   {"Content-Type":"application/json"})
     with urlopen(req, timeout=180) as response:
         obj = json.load(response)
-    return obj["response"], obj["eval_count"]
+    return dict(raw=obj["response"], tokens=obj["eval_count"],
+                thinking_present=bool(obj.get("thinking")), finish=obj.get("done_reason"))
 
 
 def sweep(name=None):
+    rows = []
     print("backend", name or "deterministic")
     print("route level correct/n abstain/n invalid answered_correct/answered cost")
     for route in ROUTES:
         results = []
         for level in (1, 2):
             n = correct = abstain = invalid = answered = hits = cost = 0
-            for r, lines, gold in CASES:
+            for case_id, (r, lines, gold) in enumerate(CASES, 1):
                 if r != route:
                     continue
                 n += 1
                 if name:
-                    raw, tokens = model(name, r, lines, level)
-                    cost += tokens
+                    row = dict(case=case_id, route=r, think=level == 2, lines=lines,
+                               gold=gold, **model(name, r, lines, level))
+                    rows.append(row)
+                    raw = row["raw"]
+                    cost += row["tokens"]
                 else:
                     # Reserved evidence capacity, not measured token consumption.
                     cost += level
@@ -54,7 +60,12 @@ def sweep(name=None):
                     result = check(raw, r, lines)
                 except (ValueError, ValidationError):
                     invalid += 1
+                    if name:
+                        row.update(status="invalid", correct=False)
                     continue
+                if name:
+                    row.update(status=result["status"], correct=(
+                        gold is None if result["status"] == "cannot_extract" else result["value"] == gold))
                 if result["status"] == "cannot_extract":
                     abstain += 1
                     correct += gold is None
@@ -66,6 +77,10 @@ def sweep(name=None):
                   f"{hits}/{answered}" if answered else "n/a", cost)
             results.append((-correct, invalid, cost, level))
         print("selected", route, min(results)[-1])
+    if name:
+        Path(__file__).with_name("ollama_results.json").write_text(
+            json.dumps(dict(model=name, results=rows), indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8")
 
 
 if __name__ == "__main__":
