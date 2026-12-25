@@ -1,6 +1,6 @@
 # XRayAI · Kiểm tra trước khi huấn luyện
 
-[Mục 2 · P02](../P02/xray/) · [Mã xử lý](guard.py) · [Ma trận và kiểm thử](test_guard.py)
+[Mục 6–9 · Báo cáo chỉ số validation](metrics/README.md) · [Mục 2 · P02](../P02/xray/) · [Mã xử lý](guard.py) · [Ma trận và kiểm thử](test_guard.py)
 
 Chạy từ thư mục gốc với Python 3.12. Bộ kiểm thử không cần API key, GPU hoặc dữ liệu bệnh nhân.
 
