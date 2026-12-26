@@ -11,7 +11,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent
 RELEASES = {("preflight", "1.0.0"), ("metrics", "1.0.0"),
-            ("router", "1.0.0"), ("router", "1.1.0")}
+            ("router", "1.0.0"), ("router", "1.1.0"), ("router", "2.0.0"), ("router", "2.1.0")}
 
 
 def render(template_id, version, **values):

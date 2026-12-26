@@ -1,10 +1,58 @@
 # P02 · Phân loại nhật ký huấn luyện XRayAI
 
+## Vòng 2 · So sánh hai model trên cùng 16 log
+
+[Zero-shot 2.0.0](../../G1/pe18/router.2.0.0.xml) · [Few-shot 2.1.0](../../G1/pe18/router.2.1.0.xml) · [Tập chấm cố định](holdout.csv) · [64 phản hồi gốc](round2.json) · [Mã chạy và chấm](compare.py)
+
+Bản mới yêu cầu JSON gồm evidence trích nguyên văn log hiện tại và label là một trong bốn nhãn. Ví dụ dưới đây minh họa cách nhận diện lỗi nhãn trong tiếng Việt.
+
+```json
+{"evidence":"Mã nhãn 99 nằm ngoài danh mục","label":"LABEL"}
+```
+
+Hai prompt chỉ khác phần examples. Bản few-shot có bốn cặp input/output, mỗi nhãn một cặp. Hai model nhận cùng log, không nhận đáp án. Chấm nhãn và bằng chứng riêng để phát hiện trường hợp đúng nhãn nhưng sao chép mô tả thay vì log.
+
+| Model | Prompt | JSON hợp lệ | Đúng nhãn | Trích đúng log | Đạt cả hai |
+|---|---|---:|---:|---:|---:|
+| Gemma3 1B | Zero-shot | 15/16 | 7/16 (43,75%) | 9/16 | 6/16 |
+| Gemma3 1B | Few-shot | 16/16 | 15/16 (93,75%) | 15/16 | 14/16 |
+| Qwen3 4B | Zero-shot | 16/16 | 13/16 (81,25%) | 16/16 | 13/16 |
+| Qwen3 4B | Few-shot | 16/16 | 16/16 (100%) | 16/16 | 16/16 |
+
+**Hai model trùng nhãn hợp lệ ở 4/16 mẫu khi không có ví dụ và 15/16 mẫu khi có ví dụ.** Trong cả hai trường hợp, tất cả nhãn trùng nhau đều đúng. Few-shot tăng độ chính xác nhãn 50 điểm phần trăm với Gemma và 18,75 điểm với Qwen trong vòng này.
+
+### Đối chiếu từng mẫu
+
+G = Gemma3 1B, Q = Qwen3 4B. Dấu ! chỉ evidence sai hoặc thiếu. INVALID tính sai, không loại khỏi mẫu số.
+
+| ID | Nhãn chuẩn | G zero | Q zero | G few | Q few |
+|---|---|---|---|---|---|
+
+
+- **06** — checkpoint saved after epoch 1 là sự kiện lưu checkpoint bình thường, không có lỗi bộ nhớ. Gemma trả MEMORY, Qwen trả đúng REVIEW. Không sửa tay dự đoán.
+- **12** — Cả hai chọn MEMORY. Gemma chép định nghĩa MEMORY thay vì log “hết bộ nhớ GPU khi chạy batch 8”. Vì vậy chỉ 14/16 mẫu few-shot đạt đồng thời cả hai tiêu chí ở cả hai model.
+- **14** — Gemma zero-shot hết giới hạn token trước khi hoàn tất JSON.
+
+### Tái lập
+
+Ollama cục bộ, temperature 0, seed 42, giới hạn 128 token, cùng JSON Schema. Yêu cầu think=false cho Qwen. File kết quả lưu digest model, SHA-256 tập chấm và từng prompt theo thứ tự ID rồi phiên bản. Từ thư mục gốc, dùng Python 3.10 trở lên.
+
+```powershell
+# Chấm lại dữ liệu đã lưu, không cần Ollama
+python P02/xray/compare.py --verify
+# Chạy lại 64 lượt với hai model đã cài, ghi đè round2.json
+python P02/xray/compare.py
+```
+
+Đây là tập phát triển nhỏ đã được xem khi điều chỉnh prompt. Cần đánh giá thêm trên log mới. Vòng 1 chỉ yêu cầu một nhãn. Các lượt thăm dò XML cũ có hiện tượng Gemma lặp SPLIT và Qwen trả lời dài. Vòng 2 thay cả hướng dẫn và định dạng nên chỉ dùng chênh lệch giữa hai prompt trong cùng vòng để đo tác dụng của ví dụ.
+
+## Vòng 1 · Lưu kết quả ban đầu
+
 Agent đọc một sự kiện và chọn nơi xử lý. SPLIT kiểm tra chia tập, MEMORY kiểm tra bộ nhớ, LABEL kiểm tra nhãn, REVIEW chuyển cho người phụ trách. Không gửi nhãn đúng cho bộ dự đoán.
 
 [V0](../../G1/pe18/router.1.0.0.xml) · [V1 có ví dụ](../../G1/pe18/router.1.1.0.xml) · [Mã đánh giá](evaluate.py) · [16 câu kiểm thử](holdout.csv) · [Bản cố định trước thử nghiệm](https://github.com/TranDuyDevAI/L3-_TrainingAI/commit/e60fc3a34ad9e502b5920625c270f81cf770626c)
 
-## Hai phiên bản
+### Hai phiên bản
 
 V0 dùng `<examples></examples>`. V1 dùng bốn cặp input/output dưới đây. Mỗi cặp đại diện một nhãn, gồm tiếng Việt, lỗi phần cứng, lỗi dữ liệu và sự kiện bình thường. Chương trình so sánh từng cặp prompt và dừng nếu có thay đổi ngoài phần ví dụ.
 
@@ -24,7 +72,7 @@ V0 dùng `<examples></examples>`. V1 dùng bốn cặp input/output dưới đâ
 
 Các cặp trong bản hiển thị được xuống dòng cho dễ đọc. Hàm prompt() tạo chuỗi dùng khi chạy.
 
-## Kết quả trên cùng 16 câu
+### Kết quả trên cùng 16 câu
 
 | Bộ dự đoán | Phiên bản | Nhãn hợp lệ | Đúng | Accuracy |
 |---|---|---:|---:|---:|
@@ -39,7 +87,7 @@ Phương pháp so khớp từ tăng 18,75 điểm phần trăm. Câu 03, 05, 10 
 
 Phép thử cục bộ đọc XML, tính cosine trên tập từ nhị phân và chọn REVIEW khi điểm cao nhất bằng 0. Bộ kiểm thử giả lập có bốn câu mỗi nhãn. Mã kiểm tra SHA-256 và loại trùng tập từ với ví dụ. Tác giả đã xem bộ kiểm thử khi soạn ví dụ. Đây là kiểm tra phát triển, chưa chứng minh khả năng tổng quát hay cải thiện trên LLM.
 
-## Tái lập từ thư mục gốc
+### Tái lập từ thư mục gốc
 
 ```bash
 python P02/xray/evaluate.py
