@@ -2,11 +2,12 @@
 
 Trên máy đã cài môi trường ở phần pilot, nhấp đúp [TRAIN_4070.bat](../TRAIN_4070.bat) tại gốc repo. Chỉ mở một cửa sổ. Cắm nguồn, tắt chế độ sleep trong lúc train. [Mã huấn luyện](train_full.py) chạy từ đầu, không nạp model pilot. Cần CUDA RTX 4070 và các đường dẫn dữ liệu như hướng dẫn bên dưới.
 
+- Terminal hiển thị tiến độ toàn lượt và từng giai đoạn, ảnh/giây, loss, LR, ETA và cảm biến GPU 0 từ nvidia-smi mỗi khoảng 2 giây. ETA toàn lượt dựa vào epoch trước. GPU và VRAM là số đo toàn thiết bị.
 - Lần đầu chuyển 86.524 ảnh train và validation sang ảnh xám 224 × 224, cache cục bộ khoảng 4,34 GB trong data/full4070. Cần để trống ít nhất 6 GB. Cache chứa ảnh y tế, không chia sẻ. Nếu thay ảnh nguồn, chuyển toàn bộ thư mục kết quả cũ đến nơi lưu an toàn trước khi chạy mới.
-- 20 epoch, mỗi epoch đi qua đủ 77.700 ảnh train (85.470 lượt, 2.671 batch với batch size 32), đánh giá 8.824 ảnh validation. Test giữ riêng. Augmentation chỉ cho train, xoay nhẹ, dịch và đổi tương phản. AdamW, cosine learning rate, BF16, BCE hiệu chỉnh trọng số dương sau khi lấy mẫu. Loss train có trọng số và loss validation không trọng số không so sánh trực tiếp.
+- 10 epoch, mỗi epoch đi qua đủ 77.700 ảnh train (85.470 lượt, 2.671 batch với batch size 32), đánh giá 8.824 ảnh validation. Test giữ riêng. Augmentation chỉ cho train, xoay nhẹ, dịch và đổi tương phản. AdamW, cosine learning rate, BF16, BCE hiệu chỉnh trọng số dương sau khi lấy mẫu. Loss train có trọng số và loss validation không trọng số không so sánh trực tiếp.
 - Sau mỗi epoch, data/full4070/last.pth lưu trạng thái model, optimizer, lịch learning rate và lịch sử. Nhấp lại file để tiếp tục sau epoch hoàn thành gần nhất. Epoch đang dở phải chạy lại. Nếu thiếu VRAM dùng lệnh bên dưới với batch 16.
 - best.pth chọn theo macro Average Precision trên validation. metrics.json lưu cả AUROC, AP từng nhãn, accuracy theo từng nhãn và tỷ lệ ảnh đúng trọn bộ nhãn ở ngưỡng 0,5. Luôn đoán âm tính đạt 95,75% theo từng nhãn nhưng recall dương bằng 0. Không dùng con số này để kết luận hiệu quả chẩn đoán.
-- Đã kiểm tra danh sách đủ ảnh và chạy thử resume trên 96 ảnh train, 64 ảnh validation, tách biệt trong data/smoke4070. Chưa có kết quả 20 epoch trong repo.
+- Đã kiểm tra danh sách đủ ảnh và chạy thử resume trên 96 ảnh train, 64 ảnh validation, tách biệt trong data/smoke4070. Chưa có kết quả 10 epoch trong repo.
 
 ```powershell
 # Chỉ kiểm tra cấu hình
@@ -56,7 +57,7 @@ Chạy từ gốc repo, dùng Python 3.13, driver NVIDIA phù hợp và Microsof
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cu128
-.\.venv\Scripts\python.exe -m pip install scikit-learn==1.10.0 jsonschema==4.26.0
+.\.venv\Scripts\python.exe -m pip install scikit-learn==1.10.0 jsonschema==4.26.0 rich==14.2.0
 .\.venv\Scripts\python.exe -u training/pilot.py
 ```
 

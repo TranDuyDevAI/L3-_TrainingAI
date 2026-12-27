@@ -29,11 +29,12 @@ from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 from torchvision.models import densenet121
 
+from monitor import Stage, clock
 from pilot import ROOT, DEVICE, SEED, SIZE, metrics
 from audit_nih import lines, audit
 from balance import plan, EXTRA_FRACTION, MAX_EXTRA
 
-EPOCHS = 20
+EPOCHS = 10
 LR = 0.0005
 LABELS = sorted("Atelectasis Cardiomegaly Consolidation Edema Effusion Emphysema Fibrosis Hernia Infiltration Mass Nodule Pleural_Thickening Pneumonia Pneumothorax".split())
 
@@ -83,15 +84,15 @@ def cache(paths, key, out):
     if not dest.exists():
         tmp = dest.with_suffix(".partial")
         array = np.lib.format.open_memmap(tmp, mode="w+", dtype=np.uint8, shape=shape)
-        with ThreadPoolExecutor(6) as workers:
+        with Stage("Cache / CPU", len(paths)) as bar, ThreadPoolExecutor(6) as workers:
             for i in range(0, len(paths), 256):
                 batch = paths[i:i+256]
                 array[i:i+len(batch)] = np.stack(list(workers.map(decode, batch)))
-                if i % 2048 == 0 or i+len(batch) == len(paths):
-                    print(f"Preparing images {i+len(batch)}/{len(paths)}")
+                bar.update(i+len(batch), "Decoding PNG and resizing on CPU")
         array.flush()
         del array
         os.replace(tmp, dest)
+    print("Loading cached images:", len(paths))
     array = np.load(dest, mmap_mode="c", allow_pickle=False)
     if array.shape != shape or array.dtype != np.uint8:
         raise ValueError("Bad local cache")
@@ -120,12 +121,15 @@ def save(obj, dest):
 
 
 @torch.inference_mode()
-def validate(model, loader, labels):
+def validate(model, loader, labels, bar):
     model.eval()
     logits, truth = [], []
-    for x, y in loader:
+    seen = 0
+    for step, (x, y) in enumerate(loader, 1):
         logits.append(model(prepare(x, False)).cpu())
         truth.append(y)
+        seen += len(y)
+        bar.update(seen, f"Batch {step}/{len(loader)} | evaluating without weight updates")
     logits, y = torch.cat(logits), torch.cat(truth)
     if not torch.isfinite(logits).all():
         raise RuntimeError("Non-finite validation logits")
@@ -148,6 +152,7 @@ def main():
     torch.set_num_threads(4)
     torch.manual_seed(SEED)
     print(torch.cuda.get_device_name(0), torch.__version__, "BF16, batch", args.batch)
+    print(f"Checking split and image inventory on CPU | target {EPOCHS} epochs")
     paths, y, n, key, stats = inventory(args.smoke)
     model = densenet121(weights=None, num_classes=len(LABELS))
     model.features.conv0 = nn.Conv2d(1, 64, 7, 2, 3, bias=False)
@@ -205,28 +210,34 @@ def main():
         loss_fn = nn.BCEWithLogitsLoss(pos_weight=weights.to(DEVICE))
         print(f"Train: {n} unique images, {draws} draws, {len(train)} batches")
         initial = model.classifier.weight.detach().clone()
+        torch.cuda.reset_peak_memory_stats()
         start = time.monotonic()
+        size = draws + len(valid.dataset)
+        previous = history[-1]["seconds"] if history else None
+        lr = optimizer.param_groups[0]["lr"]
         model.train()
         total = 0.
         seen = 0
-        for step, (batch, target) in enumerate(train, 1):
-            optimizer.zero_grad(set_to_none=True)
-            features = prepare(batch, True)
-            with torch.autocast("cuda", dtype=torch.bfloat16):
-                logits = model(features)
-                loss = loss_fn(logits, target.to(DEVICE, non_blocking=True))
-            if not torch.isfinite(loss):
-                raise RuntimeError("Non-finite loss")
-            loss.backward()
-            nn.utils.clip_grad_norm_(model.parameters(), 5, error_if_nonfinite=True)
-            optimizer.step()
-            total += loss.item() * len(batch)
-            seen += len(batch)
-            if step == 1 or step % 100 == 0 or step == len(train):
-                print(f"Epoch {epoch}/{end} step {step}/{len(train)} images {seen}/{draws} loss {total/seen:.5f} {logits.device}")
+        with Stage("Train", draws, epoch, end, 0, size, previous) as bar:
+            for step, (batch, target) in enumerate(train, 1):
+                optimizer.zero_grad(set_to_none=True)
+                features = prepare(batch, True)
+                with torch.autocast("cuda", dtype=torch.bfloat16):
+                    logits = model(features)
+                    loss = loss_fn(logits, target.to(DEVICE, non_blocking=True))
+                if not torch.isfinite(loss):
+                    raise RuntimeError("Non-finite loss")
+                loss.backward()
+                nn.utils.clip_grad_norm_(model.parameters(), 5, error_if_nonfinite=True)
+                optimizer.step()
+                current = loss.item()
+                total += current * len(batch)
+                seen += len(batch)
+                bar.update(seen, f"Batch {step}/{len(train)} | loss {current:.4f} | avg {total/seen:.4f} | LR {lr:.2e}")
         if seen != draws or torch.equal(initial, model.classifier.weight):
             raise RuntimeError("Incomplete epoch or no updates")
-        report = validate(model, valid, LABELS)
+        with Stage("Validation", len(valid.dataset), epoch, end, draws, size, previous) as bar:
+            report = validate(model, valid, LABELS, bar)
         if not math.isfinite(report["macro_ap"]):
             raise RuntimeError("Invalid validation metrics")
         report.update(epoch=epoch, batch=args.batch, lr=optimizer.param_groups[0]["lr"],
@@ -235,7 +246,10 @@ def main():
                       train_weighted_bce=total/draws, seconds=round(time.monotonic()-start, 2),
                       peak_mib=round(torch.cuda.max_memory_allocated()/2**20))
         history.append(report)
-        print({k: v for k, v in report.items() if k not in ("per_label", "train_positives", "sampled_positives", "pos_weight")})
+        print(f"Epoch {epoch}/{end} | {clock(report['seconds'])} | peak GPU allocation {report['peak_mib']} MiB")
+        print(f"Train weighted BCE {total/draws:.5f} | Val BCE {report['val_bce']:.5f} | LR {lr:.2e}")
+        print(f"Macro AUROC {report['macro_auc']:.4f} | Macro AP {report['macro_ap']:.4f} | Best AP {max(best, report['macro_ap']):.4f}")
+        print(f"Label accuracy {report['label_accuracy']:.2%} | Exact match {report['exact_match']:.2%}")
         schedule.step()
         if report["macro_ap"] > best:
             best = report["macro_ap"]
@@ -243,6 +257,7 @@ def main():
         save(dict(model=model.state_dict(), config=config, optimizer=optimizer.state_dict(),
                   schedule=schedule.state_dict(), history=history), last)
         (out / "metrics.json").write_text(json.dumps(history, indent=2, allow_nan=False))
+        print(f"Saved last.pth | best epoch {max(history, key=lambda h: h['macro_ap'])['epoch']} | remaining ~{clock((end-epoch)*report['seconds'])}")
         if args.smoke:
             break
     print("Saved", out)
