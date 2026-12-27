@@ -1,0 +1,38 @@
+{
+  "question": "Use get_split_summary to look up the validation split of NIH ChestX-ray14.",
+  "calls": [
+    {
+      "source": "negative fixture",
+      "call": {
+        "name": "get_split_summary",
+        "arguments": {
+          "split": "val"
+        }
+      },
+      "response": {
+        "is_error": true,
+        "error": {
+          "code": "INVALID_ARGUMENTS",
+          "reason": "Use exactly {\"name\":\"get_split_summary\",\"arguments\":{\"split\":\"validation\"}}. Allowed split: train, validation, test. Use validation instead of val. No extra fields."
+        }
+      }
+    },
+    {
+      "source": "Ollama qwen3:4b",
+      "call": {
+        "name": "get_split_summary",
+        "arguments": {
+          "split": "validation"
+        }
+      },
+      "response": {
+        "is_error": false,
+        "result": {
+          "split": "validation",
+          "images": 8824,
+          "global_patient_overlap": 0
+        }
+      }
+    }
+  ]
+}
