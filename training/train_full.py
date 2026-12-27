@@ -21,6 +21,7 @@ from torchvision.models import densenet121
 
 from pilot import ROOT, DEVICE, SEED, SIZE, metrics
 from audit_nih import lines, audit
+from balance import plan, EXTRA_FRACTION, MAX_EXTRA
 
 EPOCHS = 20
 LR = 0.0005
@@ -146,12 +147,21 @@ def main():
     if gate != {"decision": "READY", "issues": []}:
         raise ValueError(gate)
     print("READY | train", n, "| validation", len(y)-n, "| test excluded | overlap 0")
+    counts = y[:n].sum(0)
+    if not args.smoke and (counts == 0).any():
+        raise ValueError("Missing training class")
     if args.check:
+        ids, effective, weights = plan(y[:n], SEED + 1)
+        print("Epoch 1: label | original positives | sampled positives | pos_weight")
+        for label, old, new, weight in zip(LABELS, counts, effective, weights):
+            print(f"{label:20} {int(old):6} {int(new):6} {weight:.3f}")
+        print("No Finding:", int((y[:n].sum(1) == 0).sum()), "->", int((y[:n][ids].sum(1) == 0).sum()))
+        print("Total draws", len(ids), "unique", ids.unique().numel(), "max repeats", ids.bincount().max().item())
         print("All-negative validation label accuracy:", 1-y[n:].mean().item())
         print("Validation positive counts:", y[n:].sum(0).int().tolist())
         print("Check only. No training started.")
         return
-    out = ROOT / "data" / ("smoke4070" if args.smoke else "full4070")
+    out = ROOT / "data" / ("smoke4070_balanced" if args.smoke else "full4070")
     out.mkdir(exist_ok=True)
     last = out / "last.pth"
     end = 2 if args.smoke else EPOCHS
@@ -159,7 +169,7 @@ def main():
     optimizer = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=.01)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=end, eta_min=1e-6)
     history = []
-    config = dict(version=1, fingerprint=key, labels=LABELS, epochs=end, n=n)
+    config = dict(version=2, extra_fraction=EXTRA_FRACTION, max_extra=MAX_EXTRA, fingerprint=key, labels=LABELS, epochs=end, n=n)
     if last.exists():
         state = torch.load(last, map_location="cpu", weights_only=True)
         if state["config"] != config:
@@ -174,17 +184,16 @@ def main():
         print("Already complete. See", out)
         return
     x = cache(paths, key, out)
-    train = DataLoader(TensorDataset(x[:n], y[:n]), batch_size=args.batch, shuffle=True, pin_memory=True)
+    dataset = TensorDataset(x[:n], y[:n])
     valid = DataLoader(TensorDataset(x[n:], y[n:]), batch_size=args.batch, pin_memory=True)
-    counts = y[:n].sum(0)
-    if not args.smoke and (counts == 0).any():
-        raise ValueError("Missing training class")
-    weights = ((n-counts)/counts.clamp_min(1)).sqrt().clamp(1, 10).to(DEVICE)
-    loss_fn = nn.BCEWithLogitsLoss(pos_weight=weights)
     best = max((h["macro_ap"] for h in history), default=-1)
-    print("Training steps per epoch:", len(train))
     for epoch in range(len(history)+1, end+1):
         torch.manual_seed(SEED + epoch)
+        ids, effective, weights = plan(y[:n], SEED + epoch)
+        draws = len(ids)
+        train = DataLoader(dataset, sampler=ids.tolist(), batch_size=args.batch, pin_memory=True)
+        loss_fn = nn.BCEWithLogitsLoss(pos_weight=weights.to(DEVICE))
+        print(f"Train: {n} unique images, {draws} draws, {len(train)} batches")
         initial = model.classifier.weight.detach().clone()
         start = time.monotonic()
         model.train()
@@ -204,17 +213,19 @@ def main():
             total += loss.item() * len(batch)
             seen += len(batch)
             if step == 1 or step % 100 == 0 or step == len(train):
-                print(f"Epoch {epoch}/{end} step {step}/{len(train)} images {seen}/{n} loss {total/seen:.5f} {logits.device}")
-        if seen != n or torch.equal(initial, model.classifier.weight):
+                print(f"Epoch {epoch}/{end} step {step}/{len(train)} images {seen}/{draws} loss {total/seen:.5f} {logits.device}")
+        if seen != draws or torch.equal(initial, model.classifier.weight):
             raise RuntimeError("Incomplete epoch or no updates")
         report = validate(model, valid, LABELS)
         if not math.isfinite(report["macro_ap"]):
             raise RuntimeError("Invalid validation metrics")
         report.update(epoch=epoch, batch=args.batch, lr=optimizer.param_groups[0]["lr"],
-                      train_weighted_bce=total/n, seconds=round(time.monotonic()-start, 2),
+                      draws=draws, train_positives=counts.int().tolist(),
+                      sampled_positives=effective.tolist(), pos_weight=weights.tolist(),
+                      train_weighted_bce=total/draws, seconds=round(time.monotonic()-start, 2),
                       peak_mib=round(torch.cuda.max_memory_allocated()/2**20))
         history.append(report)
-        print({k: v for k, v in report.items() if k != "per_label"})
+        print({k: v for k, v in report.items() if k not in ("per_label", "train_positives", "sampled_positives", "pos_weight")})
         schedule.step()
         if report["macro_ap"] > best:
             best = report["macro_ap"]

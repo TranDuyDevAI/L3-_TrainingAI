@@ -3,7 +3,7 @@
 Trên máy đã cài môi trường ở phần pilot, nhấp đúp [TRAIN_4070.bat](../TRAIN_4070.bat) tại gốc repo. Chỉ mở một cửa sổ. Cắm nguồn, tắt chế độ sleep trong lúc train. [Mã huấn luyện](train_full.py) chạy từ đầu, không nạp model pilot. Cần CUDA RTX 4070 và các đường dẫn dữ liệu như hướng dẫn bên dưới.
 
 - Lần đầu chuyển 86.524 ảnh train và validation sang ảnh xám 224 × 224, cache cục bộ khoảng 4,34 GB trong data/full4070. Cần để trống ít nhất 6 GB. Cache chứa ảnh y tế, không chia sẻ. Nếu thay ảnh nguồn, chuyển toàn bộ thư mục kết quả cũ đến nơi lưu an toàn trước khi chạy mới.
-- 20 epoch, mỗi epoch đi qua đủ 77.700 ảnh train (2.429 batch với batch size 32), đánh giá 8.824 ảnh validation. Test giữ riêng. Augmentation chỉ cho train, xoay nhẹ, dịch và đổi tương phản. AdamW, cosine learning rate, BF16, BCE dùng trọng số dương căn bậc hai tỷ lệ âm/dương trên train, giới hạn từ 1 đến 10. Loss train có trọng số và loss validation không trọng số không so sánh trực tiếp.
+- 20 epoch, mỗi epoch đi qua đủ 77.700 ảnh train (85.470 lượt, 2.671 batch với batch size 32), đánh giá 8.824 ảnh validation. Test giữ riêng. Augmentation chỉ cho train, xoay nhẹ, dịch và đổi tương phản. AdamW, cosine learning rate, BF16, BCE hiệu chỉnh trọng số dương sau khi lấy mẫu. Loss train có trọng số và loss validation không trọng số không so sánh trực tiếp.
 - Sau mỗi epoch, data/full4070/last.pth lưu trạng thái model, optimizer, lịch learning rate và lịch sử. Nhấp lại file để tiếp tục sau epoch hoàn thành gần nhất. Epoch đang dở phải chạy lại. Nếu thiếu VRAM dùng lệnh bên dưới với batch 16.
 - best.pth chọn theo macro Average Precision trên validation. metrics.json lưu cả AUROC, AP từng nhãn, accuracy theo từng nhãn và tỷ lệ ảnh đúng trọn bộ nhãn ở ngưỡng 0,5. Luôn đoán âm tính đạt 95,75% theo từng nhãn nhưng recall dương bằng 0. Không dùng con số này để kết luận hiệu quả chẩn đoán.
 - Đã kiểm tra danh sách đủ ảnh và chạy thử resume trên 96 ảnh train, 64 ảnh validation, tách biệt trong data/smoke4070. Chưa có kết quả 20 epoch trong repo.
@@ -14,6 +14,24 @@ Trên máy đã cài môi trường ở phần pilot, nhấp đúp [TRAIN_4070.b
 # Lệnh thay thế khi cần batch nhỏ hơn
 .\.venv\Scripts\python.exe -u -B training/train_full.py --batch 16
 ```
+
+## Cân bằng đa nhãn chỉ trên train
+
+[Bộ lấy mẫu](balance.py) dùng toàn bộ ảnh gốc một lần và thêm 10% lượt lấy mẫu. Mỗi ảnh có nhãn bệnh nhận mức ưu tiên bằng nghịch đảo số ảnh của nhãn hiếm nhất trên ảnh đó. Hai lượt bốc thăm độc lập, mỗi lượt không hoàn lại, giới hạn mỗi ảnh tối đa 3 lần tính cả bản gốc. Các ảnh được xáo trộn và augmentation riêng từng lượt. Seed phụ thuộc epoch để tiếp tục được từ checkpoint.
+
+Ví dụ đo ở epoch 1, seed 43. Cột cuối tính cả lượt lặp, không tăng số người bệnh.
+
+| Nhãn | Ảnh gốc | Lượt sau cân bằng |
+|---|---:|---:|
+| Hernia | 136 | 388 |
+| Pneumonia | 780 | 1.435 |
+| Edema | 1.237 | 1.967 |
+| Infiltration | 12.377 | 14.414 |
+| No Finding | 45.209 | 45.209 |
+
+Một ảnh có thể đóng góp vào nhiều hàng. Với mỗi nhãn, lấy tỷ lệ âm/dương sau lấy mẫu chia cho căn bậc hai tỷ lệ gốc, rồi giới hạn trọng số trong [1, 10]. Như vậy không áp dụng nguyên trọng số cũ lên ảnh đã được tăng tần suất. Theo dõi train_positives, sampled_positives và pos_weight trong metrics.json theo thứ tự LABELS. Dùng --check để xem cả 14 nhãn. Validation và test không được lấy mẫu lại. Hiệu quả cần được đánh giá trên validation.
+
+Checkpoint cũ trước khi thêm bộ lấy mẫu không tương thích với phiên bản 2. Chương trình dừng nếu cấu hình không khớp. Chạy kiểm thử với python training/test_balance.py.
 
 # XRayAI · Lần huấn luyện đầu trên RTX 4070 Laptop
 
