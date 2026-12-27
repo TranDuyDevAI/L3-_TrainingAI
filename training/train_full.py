@@ -12,6 +12,16 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+# VS Code can launch this file with the Windows Python 3.15 shim.
+# Use the same CUDA environment as TRAIN_4070.bat before importing packages.
+if __name__ == "__main__" and sys.platform == "win32" and sys.version_info[:2] == (3, 15):
+    venv = Path(__file__).resolve().parents[1] / ".venv"
+    python = venv / "Scripts" / "python.exe"
+    if not python.is_file() or Path(sys.prefix).resolve() == venv.resolve():
+        sys.exit("Use a Python 3.13 CUDA .venv as described in training/README.md")
+    print("Using project CUDA interpreter:", python, flush=True)
+    sys.exit(subprocess.call([str(python), "-u", "-B", str(Path(__file__).resolve()), *sys.argv[1:]]))
+
 import numpy as np
 import torch
 from PIL import Image
