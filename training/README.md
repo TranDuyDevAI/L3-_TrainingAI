@@ -7,7 +7,7 @@ Trên máy đã cài môi trường ở phần pilot, nhấp đúp [TRAIN_4070.b
 - 10 epoch, mỗi epoch đi qua đủ 77.700 ảnh train (85.470 lượt, 2.671 batch với batch size 32), đánh giá 8.824 ảnh validation. Test giữ riêng. Augmentation chỉ cho train, xoay nhẹ, dịch và đổi tương phản. AdamW, cosine learning rate, BF16, BCE hiệu chỉnh trọng số dương sau khi lấy mẫu. Loss train có trọng số và loss validation không trọng số không so sánh trực tiếp.
 - Sau mỗi epoch, data/full4070/last.pth lưu trạng thái model, optimizer, lịch learning rate và lịch sử. Nhấp lại file để tiếp tục sau epoch hoàn thành gần nhất. Epoch đang dở phải chạy lại. Nếu thiếu VRAM dùng lệnh bên dưới với batch 16.
 - best.pth chọn theo macro Average Precision trên validation. metrics.json lưu cả AUROC, AP từng nhãn, accuracy theo từng nhãn và tỷ lệ ảnh đúng trọn bộ nhãn ở ngưỡng 0,5. Luôn đoán âm tính đạt 95,75% theo từng nhãn nhưng recall dương bằng 0. Không dùng con số này để kết luận hiệu quả chẩn đoán.
-- Đã kiểm tra danh sách đủ ảnh và chạy thử resume trên 96 ảnh train, 64 ảnh validation, tách biệt trong data/smoke4070. Chưa có kết quả 10 epoch trong repo.
+- Đã kiểm tra danh sách đủ ảnh và chạy thử resume trên 96 ảnh train, 64 ảnh validation, tách biệt trong data/smoke4070. Đã hoàn tất 10 epoch trên toàn bộ tập train.
 
 ```powershell
 # Chỉ kiểm tra cấu hình
@@ -15,6 +15,26 @@ Trên máy đã cài môi trường ở phần pilot, nhấp đúp [TRAIN_4070.b
 # Lệnh thay thế khi cần batch nhỏ hơn
 .\.venv\Scripts\python.exe -u -B training/train_full.py --batch 16
 ```
+
+## Kết quả 10 epoch và lựa chọn chạy tiếp
+
+[Thống kê từng epoch và từng nhãn](validation_10.json) · [Mã kiểm tra ngưỡng](evaluate_thresholds.py)
+
+10 epoch mất 49 phút 50 giây, chưa tính tạo cache. Trên 8.824 ảnh validation, macro AP cao nhất ở epoch 10 (0,2187). Macro AUROC cao nhất ở epoch 6 (0,8139), epoch 10 đạt 0,8092. Nạp lại best.pth cho macro AP khớp trong sai số 0,000001. Tập test chưa dùng.
+
+| Quy tắc | Macro precision | Macro recall | Macro F1 | Accuracy từng nhãn | Đúng cả ảnh |
+|---|---:|---:|---:|---:|---:|
+| Luôn âm tính | 0% | 0% | 0% | 95,75% | 59,96% |
+| Ngưỡng 0,5 | 22,20% | 28,71% | 23,40% | 94,10% | 51,43% |
+| Ngưỡng theo nhãn, 5 nhóm | 20,48% | 35,17% | 25,12% | 92,05% | 43,36% |
+
+Mỗi vòng chọn ngưỡng tối đa F1 với 4 nhóm bệnh nhân validation, chấm nhóm còn lại. Giữ 0,5 nếu có dưới 30 mẫu dương khi chọn ngưỡng. Trường hợp Hernia chỉ có 5 mẫu dương toàn validation. Các kết quả trên dùng để phát triển, vì chính validation đã chọn checkpoint. Chưa áp dụng ngưỡng mới làm mặc định. Không dùng chẩn đoán.
+
+### Chạy tiếp có kiểm soát
+
+- Nhấp đúp [CONTINUE_4070_30.bat](../CONTINUE_4070_30.bat) để tiếp tục từ last.pth của 10 epoch, dùng lại cache, khôi phục AdamW, bắt đầu lịch cosine mới từ 0,00005 về 0,000001 trong tối đa 20 epoch nữa. Giữ batch 32. Không mở hai lượt đồng thời.
+- Dừng khi hết epoch 30 hoặc 4 epoch liên tiếp không tăng macro AP tốt nhất. Checkpoint tốt nhất ban đầu được giữ nếu lượt mới không cải thiện. Kết quả mới nằm riêng trong data/full4070_30. Nhấp lại cùng file để resume. TRAIN_4070.bat vẫn dành cho 10 epoch ban đầu.
+- Kiểm tra trước bằng .\CONTINUE_4070_30.bat --check. Đánh giá bằng .\.venv\Scripts\python.exe training/evaluate_thresholds.py (thêm --extended cho lượt kéo dài). Đầu ra cục bộ là thresholds.json trong thư mục tương ứng.
 
 ## Cân bằng đa nhãn chỉ trên train
 

@@ -134,10 +134,20 @@ def validate(model, loader, labels, bar):
     if not torch.isfinite(logits).all():
         raise RuntimeError("Non-finite validation logits")
     correct = (logits >= 0) == y.bool()
-    return dict(val_bce=nn.functional.binary_cross_entropy_with_logits(logits, y).item(),
+    tp = ((logits >= 0) & y.bool()).sum(0).float()
+    precision = tp / (logits >= 0).sum(0).clamp_min(1)
+    recall = tp / y.sum(0).clamp_min(1)
+    f1 = 2 * precision * recall / (precision + recall).clamp_min(1e-8)
+    return dict(macro_precision=precision.mean().item(), macro_recall=recall.mean().item(),
+                macro_f1=f1.mean().item(), val_bce=nn.functional.binary_cross_entropy_with_logits(logits, y).item(),
                 label_accuracy=correct.float().mean().item(),
                 exact_match=correct.all(1).float().mean().item(),
                 **metrics(y.numpy(), logits.sigmoid().numpy(), labels))
+
+
+def should_stop(history):
+    best_epoch = max(history, key=lambda h: h["macro_ap"])["epoch"]
+    return len(history) - max(10, best_epoch) >= 4
 
 
 def main():
@@ -145,14 +155,18 @@ def main():
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--batch", type=int, default=32, choices=(8, 16, 32))
+    parser.add_argument("--extend", action="store_true", help="Continue epoch 10 up to 30 in a separate directory")
     args = parser.parse_args()
+    if args.smoke and args.extend:
+        parser.error("--smoke cannot extend full checkpoints")
+    end = 30 if args.extend else (2 if args.smoke else EPOCHS)
     os.chdir(ROOT)
     if not torch.cuda.is_available() or "RTX 4070" not in torch.cuda.get_device_name(0):
         raise RuntimeError("Expected RTX 4070 on cuda:0. Training stopped.")
     torch.set_num_threads(4)
     torch.manual_seed(SEED)
     print(torch.cuda.get_device_name(0), torch.__version__, "BF16, batch", args.batch)
-    print(f"Checking split and image inventory on CPU | target {EPOCHS} epochs")
+    print(f"Checking split and image inventory on CPU | target {end} epochs")
     paths, y, n, key, stats = inventory(args.smoke)
     model = densenet121(weights=None, num_classes=len(LABELS))
     model.features.conv0 = nn.Conv2d(1, 64, 7, 2, 3, bias=False)
@@ -165,7 +179,7 @@ def main():
     counts = y[:n].sum(0)
     if not args.smoke and (counts == 0).any():
         raise ValueError("Missing training class")
-    if args.check:
+    if args.check and not args.extend:
         ids, effective, weights = plan(y[:n], SEED + 1)
         print("Epoch 1: label | original positives | sampled positives | pos_weight")
         for label, old, new, weight in zip(LABELS, counts, effective, weights):
@@ -177,15 +191,37 @@ def main():
         print("Check only. No training started.")
         return
     out = ROOT / "data" / ("smoke4070_balanced" if args.smoke else "full4070")
-    out.mkdir(exist_ok=True)
+    cache_dir = out
+    if args.extend:
+        out = ROOT / "data/full4070_30"
     last = out / "last.pth"
-    end = 2 if args.smoke else EPOCHS
+    if not args.check:
+        out.mkdir(exist_ok=True)
     model.to(DEVICE, memory_format=torch.channels_last)
     optimizer = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=.01)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=end, eta_min=1e-6)
     history = []
     config = dict(version=2, extra_fraction=EXTRA_FRACTION, max_extra=MAX_EXTRA, fingerprint=key, labels=LABELS, epochs=end, n=n)
-    if last.exists():
+    if args.extend and not last.exists():
+        source = torch.load(cache_dir / "last.pth", map_location="cpu", weights_only=True)
+        if (source["config"] != dict(config, epochs=10)
+                or [h["epoch"] for h in source["history"]] != list(range(1, 11))):
+            raise ValueError("A matching completed 10-epoch run is required")
+        history = source["history"]
+        model.load_state_dict(source["model"])
+        optimizer.load_state_dict(source["optimizer"])
+        for group in optimizer.param_groups:
+            group["lr"] = group["initial_lr"] = 5e-5
+        schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=20, eta_min=1e-6)
+        previous = torch.load(cache_dir / "best.pth", map_location="cpu", weights_only=True)
+        if (previous["config"] != source["config"]
+                or previous["epoch"] != max(history, key=lambda h: h["macro_ap"])["epoch"]):
+            raise ValueError("Unexpected best checkpoint")
+        if not args.check:
+            save(previous, out / "best.pth")
+        del source, previous
+        print("Restored model and AdamW from epoch 10. New cosine schedule for epochs 11-30.")
+    elif last.exists():
         state = torch.load(last, map_location="cpu", weights_only=True)
         if state["config"] != config:
             raise ValueError("Run configuration or dataset changed. Preserve previous run separately.")
@@ -195,10 +231,16 @@ def main():
         history = state["history"]
         del state
         print("Restored through epoch", len(history))
+    if args.check:
+        print("Check only. Completed epochs:", len(history), "next LR:", optimizer.param_groups[0]["lr"])
+        return
+    if args.extend and should_stop(history):
+        print("Early stop already reached. See", out)
+        return
     if len(history) == end:
         print("Already complete. See", out)
         return
-    x = cache(paths, key, out)
+    x = cache(paths, key, cache_dir)
     dataset = TensorDataset(x[:n], y[:n])
     valid = DataLoader(TensorDataset(x[n:], y[n:]), batch_size=args.batch, pin_memory=True)
     best = max((h["macro_ap"] for h in history), default=-1)
@@ -250,6 +292,7 @@ def main():
         print(f"Train weighted BCE {total/draws:.5f} | Val BCE {report['val_bce']:.5f} | LR {lr:.2e}")
         print(f"Macro AUROC {report['macro_auc']:.4f} | Macro AP {report['macro_ap']:.4f} | Best AP {max(best, report['macro_ap']):.4f}")
         print(f"Label accuracy {report['label_accuracy']:.2%} | Exact match {report['exact_match']:.2%}")
+        print(f"Macro precision {report['macro_precision']:.2%} | recall {report['macro_recall']:.2%} | F1 {report['macro_f1']:.2%}")
         schedule.step()
         if report["macro_ap"] > best:
             best = report["macro_ap"]
@@ -258,6 +301,9 @@ def main():
                   schedule=schedule.state_dict(), history=history), last)
         (out / "metrics.json").write_text(json.dumps(history, indent=2, allow_nan=False))
         print(f"Saved last.pth | best epoch {max(history, key=lambda h: h['macro_ap'])['epoch']} | remaining ~{clock((end-epoch)*report['seconds'])}")
+        if args.extend and should_stop(history):
+            print("Early stop: no macro AP improvement for 4 epochs.")
+            break
         if args.smoke:
             break
     print("Saved", out)

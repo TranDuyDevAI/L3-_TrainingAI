@@ -1,0 +1,201 @@
+{
+  "epoch": 10,
+  "per_label": {
+    "Atelectasis": {
+      "positives": 803,
+      "auc": 0.789530455778985,
+      "ap": 0.29242901311653835
+    },
+    "Cardiomegaly": {
+      "positives": 158,
+      "auc": 0.8932018626554526,
+      "ap": 0.2780101061041418
+    },
+    "Consolidation": {
+      "positives": 281,
+      "auc": 0.8088943394167167,
+      "ap": 0.12028374964556898
+    },
+    "Edema": {
+      "positives": 141,
+      "auc": 0.8992806519301187,
+      "ap": 0.16994399029382223
+    },
+    "Effusion": {
+      "positives": 829,
+      "auc": 0.8796522404307275,
+      "ap": 0.49888555298120846
+    },
+    "Emphysema": {
+      "positives": 142,
+      "auc": 0.8371253783933733,
+      "ap": 0.16948950372696603
+    },
+    "Fibrosis": {
+      "positives": 116,
+      "auc": 0.7732015150555176,
+      "ap": 0.05598102673177799
+    },
+    "Hernia": {
+      "positives": 5,
+      "auc": 0.9128699399024833,
+      "ap": 0.4020139910352068
+    },
+    "Infiltration": {
+      "positives": 1405,
+      "auc": 0.6985140585943852,
+      "ap": 0.3037213208407945
+    },
+    "Mass": {
+      "positives": 352,
+      "auc": 0.8155766455275131,
+      "ap": 0.2761088155020428
+    },
+    "Nodule": {
+      "positives": 471,
+      "auc": 0.6976193508161503,
+      "ap": 0.1340081307937191
+    },
+    "Pleural_Thickening": {
+      "positives": 210,
+      "auc": 0.7754922772452375,
+      "ap": 0.10291668489551993
+    },
+    "Pneumonia": {
+      "positives": 96,
+      "auc": 0.7047469351512374,
+      "ap": 0.025972446785458406
+    },
+    "Pneumothorax": {
+      "positives": 245,
+      "auc": 0.8425457512530596,
+      "ap": 0.23263509018820525
+    }
+  },
+  "macro_auc": 0.8091608144393542,
+  "macro_ap": 0.21874281590292646,
+  "evaluated": 14,
+  "fixed": {
+    "macro_precision": 0.22204615057110635,
+    "macro_recall": 0.28710259470108396,
+    "macro_f1": 0.23395660716400538,
+    "label_accuracy": 0.9409564823209429,
+    "exact_match": 0.5142792384406165
+  },
+  "grouped_oof": {
+    "macro_precision": 0.20475361732992356,
+    "macro_recall": 0.35171637340407286,
+    "macro_f1": 0.25124003049058263,
+    "label_accuracy": 0.9204604325864525,
+    "exact_match": 0.43359020852221214
+  },
+  "all_negative": {
+    "macro_precision": 0.0,
+    "macro_recall": 0.0,
+    "macro_f1": 0.0,
+    "label_accuracy": 0.9574698873202953,
+    "exact_match": 0.5996146872166818
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "macro_auc": 0.7096651728464342,
+      "macro_ap": 0.09821619211825347,
+      "val_bce": 0.22228309512138367,
+      "train_weighted_bce": 0.4523297397061316,
+      "exact_match": 0.5366047024726868,
+      "label_accuracy": 0.9441053867340088,
+      "seconds": 291.45
+    },
+    {
+      "epoch": 2,
+      "macro_auc": 0.7581040985795412,
+      "macro_ap": 0.12523922855075972,
+      "val_bce": 0.19433991611003876,
+      "train_weighted_bce": 0.42819478074835104,
+      "exact_match": 0.5566636323928833,
+      "label_accuracy": 0.9501521587371826,
+      "seconds": 287.12
+    },
+    {
+      "epoch": 3,
+      "macro_auc": 0.7818928390106918,
+      "macro_ap": 0.14205522647322683,
+      "val_bce": 0.1870499849319458,
+      "train_weighted_bce": 0.4105117061381676,
+      "exact_match": 0.5478241443634033,
+      "label_accuracy": 0.9487193822860718,
+      "seconds": 289.85
+    },
+    {
+      "epoch": 4,
+      "macro_auc": 0.7834160792694621,
+      "macro_ap": 0.1632257064939043,
+      "val_bce": 0.1927172988653183,
+      "train_weighted_bce": 0.39766658631712287,
+      "exact_match": 0.5174524188041687,
+      "label_accuracy": 0.9447043538093567,
+      "seconds": 289.76
+    },
+    {
+      "epoch": 5,
+      "macro_auc": 0.80105451387073,
+      "macro_ap": 0.17976436886577404,
+      "val_bce": 0.18214933574199677,
+      "train_weighted_bce": 0.38563048015759954,
+      "exact_match": 0.5380779504776001,
+      "label_accuracy": 0.9463800191879272,
+      "seconds": 299.51
+    },
+    {
+      "epoch": 6,
+      "macro_auc": 0.8138527605860734,
+      "macro_ap": 0.19300547768056048,
+      "val_bce": 0.20162346959114075,
+      "train_weighted_bce": 0.37353173185680794,
+      "exact_match": 0.5071396231651306,
+      "label_accuracy": 0.9393051266670227,
+      "seconds": 314.04
+    },
+    {
+      "epoch": 7,
+      "macro_auc": 0.8113248551443758,
+      "macro_ap": 0.20915276751928508,
+      "val_bce": 0.1923018991947174,
+      "train_weighted_bce": 0.3603563151408932,
+      "exact_match": 0.5116727352142334,
+      "label_accuracy": 0.9414583444595337,
+      "seconds": 316.72
+    },
+    {
+      "epoch": 8,
+      "macro_auc": 0.8094798250162462,
+      "macro_ap": 0.21427974897662236,
+      "val_bce": 0.18514446914196014,
+      "train_weighted_bce": 0.34855018499177337,
+      "exact_match": 0.5117860436439514,
+      "label_accuracy": 0.940632700920105,
+      "seconds": 302.65
+    },
+    {
+      "epoch": 9,
+      "macro_auc": 0.8097508513072808,
+      "macro_ap": 0.21750761805591404,
+      "val_bce": 0.18581204116344452,
+      "train_weighted_bce": 0.3377790388816056,
+      "exact_match": 0.5092928409576416,
+      "label_accuracy": 0.9400174617767334,
+      "seconds": 299.54
+    },
+    {
+      "epoch": 10,
+      "macro_auc": 0.8091608198278676,
+      "macro_ap": 0.21874282986433066,
+      "val_bce": 0.18149422109127045,
+      "train_weighted_bce": 0.32975433756834555,
+      "exact_match": 0.5142792463302612,
+      "label_accuracy": 0.9409564733505249,
+      "seconds": 299.66
+    }
+  ]
+}
