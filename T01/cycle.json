@@ -1,0 +1,86 @@
+{
+  "model": "qwen3:4b",
+  "question": "Look up the validation split. Report its image count and global patient overlap.",
+  "runs": [
+    {
+      "events": [
+        {
+          "source": "model",
+          "call": {
+            "name": "get_split_summary",
+            "arguments": {
+              "split": "validation"
+            }
+          },
+          "observation": {
+            "is_error": false,
+            "result": {
+              "split": "validation",
+              "images": 8824,
+              "global_patient_overlap": 0
+            }
+          }
+        }
+      ],
+      "status": "matched",
+      "verified_answer": {
+        "split": "validation",
+        "images": 8824,
+        "global_patient_overlap": 0
+      },
+      "model_answer": {
+        "split": "validation",
+        "images": 8824,
+        "global_patient_overlap": 0
+      }
+    },
+    {
+      "events": [
+        {
+          "source": "fixture",
+          "call": {
+            "name": "get_split_summary",
+            "arguments": {
+              "split": "val"
+            }
+          },
+          "observation": {
+            "is_error": true,
+            "error": {
+              "code": "INVALID_ARGUMENTS",
+              "reason": "Use exactly {\"name\":\"get_split_summary\",\"arguments\":{\"split\":\"validation\"}}. Allowed split: train, validation, test. Use validation instead of val. No extra fields."
+            }
+          }
+        },
+        {
+          "source": "model",
+          "call": {
+            "name": "get_split_summary",
+            "arguments": {
+              "split": "validation"
+            }
+          },
+          "observation": {
+            "is_error": false,
+            "result": {
+              "split": "validation",
+              "images": 8824,
+              "global_patient_overlap": 0
+            }
+          }
+        }
+      ],
+      "status": "matched",
+      "verified_answer": {
+        "split": "validation",
+        "images": 8824,
+        "global_patient_overlap": 0
+      },
+      "model_answer": {
+        "split": "validation",
+        "images": 8824,
+        "global_patient_overlap": 0
+      }
+    }
+  ]
+}
