@@ -1,0 +1,305 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "seed": 42,
+  "train": 1000,
+  "validation": 256,
+  "batch": 8,
+  "size": 224,
+  "lr": 0.0003,
+  "labels": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Consolidation",
+    "Edema",
+    "Effusion",
+    "Emphysema",
+    "Fibrosis",
+    "Hernia",
+    "Infiltration",
+    "Mass",
+    "Nodule",
+    "Pleural_Thickening",
+    "Pneumonia",
+    "Pneumothorax"
+  ],
+  "audit": {
+    "pretrained": false,
+    "patient_overlap": 0,
+    "num_outputs": 14
+  },
+  "gate": {
+    "decision": "READY",
+    "issues": []
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.19981115776300432,
+      "val_loss": 0.16440248489379883,
+      "max_head_change": 0.0121714286506176,
+      "per_label": {
+        "Atelectasis": {
+          "positives": 26,
+          "auc": 0.4946488294314382,
+          "ap": 0.0965828718159355
+        },
+        "Cardiomegaly": {
+          "positives": 4,
+          "auc": 0.5456349206349206,
+          "ap": 0.029769333079457283
+        },
+        "Consolidation": {
+          "positives": 7,
+          "auc": 0.6328169822145726,
+          "ap": 0.04579886771895278
+        },
+        "Edema": {
+          "positives": 3,
+          "auc": 0.8274044795783926,
+          "ap": 0.04660059787136106
+        },
+        "Effusion": {
+          "positives": 20,
+          "auc": 0.509957627118644,
+          "ap": 0.0865126968703612
+        },
+        "Emphysema": {
+          "positives": 3,
+          "auc": 0.4031620553359684,
+          "ap": 0.013020399653411507
+        },
+        "Fibrosis": {
+          "positives": 7,
+          "auc": 0.5094664371772806,
+          "ap": 0.03142518256828486
+        },
+        "Infiltration": {
+          "positives": 42,
+          "auc": 0.5712060525144638,
+          "ap": 0.2648949482173635
+        },
+        "Mass": {
+          "positives": 13,
+          "auc": 0.4995251661918329,
+          "ap": 0.061113560752933865
+        },
+        "Nodule": {
+          "positives": 15,
+          "auc": 0.41161825726141077,
+          "ap": 0.06041547704276376
+        },
+        "Pleural_Thickening": {
+          "positives": 6,
+          "auc": 0.6793333333333333,
+          "ap": 0.04435831899186615
+        },
+        "Pneumonia": {
+          "positives": 2,
+          "auc": 0.7933070866141732,
+          "ap": 0.02699859719723463
+        },
+        "Pneumothorax": {
+          "positives": 10,
+          "auc": 0.8162601626016261,
+          "ap": 0.33758852082923174
+        }
+      },
+      "macro_auc": 0.5918724146160044,
+      "macro_ap": 0.08808302866224291,
+      "evaluated": 13,
+      "seconds": 9.79
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.15988492968678475,
+      "val_loss": 0.1621078997850418,
+      "max_head_change": 0.014598307199776173,
+      "per_label": {
+        "Atelectasis": {
+          "positives": 26,
+          "auc": 0.5553511705685619,
+          "ap": 0.11203873938610731
+        },
+        "Cardiomegaly": {
+          "positives": 4,
+          "auc": 0.558531746031746,
+          "ap": 0.022984427399933338
+        },
+        "Consolidation": {
+          "positives": 7,
+          "auc": 0.7056798623063684,
+          "ap": 0.12397279154859808
+        },
+        "Edema": {
+          "positives": 3,
+          "auc": 0.8853754940711462,
+          "ap": 0.08925956105427257
+        },
+        "Effusion": {
+          "positives": 20,
+          "auc": 0.7747881355932204,
+          "ap": 0.2611072995609245
+        },
+        "Emphysema": {
+          "positives": 3,
+          "auc": 0.24901185770750986,
+          "ap": 0.00998942330262087
+        },
+        "Fibrosis": {
+          "positives": 7,
+          "auc": 0.4400458978772232,
+          "ap": 0.030008234973071757
+        },
+        "Infiltration": {
+          "positives": 42,
+          "auc": 0.5246995994659546,
+          "ap": 0.24522372109166335
+        },
+        "Mass": {
+          "positives": 13,
+          "auc": 0.6293130737575182,
+          "ap": 0.09391000224953039
+        },
+        "Nodule": {
+          "positives": 15,
+          "auc": 0.5582295988934993,
+          "ap": 0.06949722272452369
+        },
+        "Pleural_Thickening": {
+          "positives": 6,
+          "auc": 0.24933333333333335,
+          "ap": 0.02490542878051645
+        },
+        "Pneumonia": {
+          "positives": 2,
+          "auc": 0.515748031496063,
+          "ap": 0.02446428546682
+        },
+        "Pneumothorax": {
+          "positives": 10,
+          "auc": 0.7134146341463414,
+          "ap": 0.12112927823339525
+        }
+      },
+      "macro_auc": 0.5661171104037296,
+      "macro_ap": 0.09449926275169057,
+      "evaluated": 13,
+      "seconds": 9.2
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1567823511362076,
+      "val_loss": 0.16144558787345886,
+      "max_head_change": 0.016291290521621704,
+      "per_label": {
+        "Atelectasis": {
+          "positives": 26,
+          "auc": 0.577257525083612,
+          "ap": 0.13323111401239118
+        },
+        "Cardiomegaly": {
+          "positives": 4,
+          "auc": 0.6309523809523809,
+          "ap": 0.036310344003140926
+        },
+        "Consolidation": {
+          "positives": 7,
+          "auc": 0.6701090074584051,
+          "ap": 0.11441857808675066
+        },
+        "Edema": {
+          "positives": 3,
+          "auc": 0.8603425559947299,
+          "ap": 0.061399733522244704
+        },
+        "Effusion": {
+          "positives": 20,
+          "auc": 0.7411016949152542,
+          "ap": 0.27634274969611905
+        },
+        "Emphysema": {
+          "positives": 3,
+          "auc": 0.8959156785243741,
+          "ap": 0.10814528547670932
+        },
+        "Fibrosis": {
+          "positives": 7,
+          "auc": 0.5869191049913941,
+          "ap": 0.08279307269026798
+        },
+        "Infiltration": {
+          "positives": 42,
+          "auc": 0.516243880729862,
+          "ap": 0.17245608938209392
+        },
+        "Mass": {
+          "positives": 13,
+          "auc": 0.5454257676479899,
+          "ap": 0.09951144930169287
+        },
+        "Nodule": {
+          "positives": 15,
+          "auc": 0.5869986168741356,
+          "ap": 0.1017601643360534
+        },
+        "Pleural_Thickening": {
+          "positives": 6,
+          "auc": 0.5293333333333333,
+          "ap": 0.02751891078661961
+        },
+        "Pneumonia": {
+          "positives": 2,
+          "auc": 0.42125984251968507,
+          "ap": 0.014048582874238491
+        },
+        "Pneumothorax": {
+          "positives": 10,
+          "auc": 0.7890243902439025,
+          "ap": 0.11716161343013765
+        }
+      },
+      "macro_auc": 0.6423756753283892,
+      "macro_ap": 0.10346905289218923,
+      "evaluated": 13,
+      "seconds": 9.27
+    }
+  ],
+  "constant_val_loss": 0.1618071347475052,
+  "train_positives": [
+    95,
+    21,
+    33,
+    10,
+    97,
+    13,
+    14,
+    1,
+    169,
+    41,
+    57,
+    23,
+    10,
+    34
+  ],
+  "validation_positives": [
+    26,
+    4,
+    7,
+    3,
+    20,
+    3,
+    7,
+    0,
+    42,
+    13,
+    15,
+    6,
+    2,
+    10
+  ],
+  "best_epoch": 3,
+  "peak_mib": 859,
+  "checkpoint_verified": true
+}

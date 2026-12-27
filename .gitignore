@@ -4,3 +4,4 @@ course-local/
 data/
 *.pth
 *.ckpt
+.venv/

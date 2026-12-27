@@ -9,7 +9,7 @@ Train a multi-label image classifier from scratch. Use an agent during developme
 1. [NIH ChestX-ray14 on Kaggle](https://www.kaggle.com/datasets/nih-chest-xrays/data) has 112,120 frontal radiographs from 30,805 patients. Labels are mined from reports and may be noisy. Verify image IDs, missing files and the 14-label vocabulary. Treat No Finding as an all-zero target only for explicitly labeled rows.
 2. Respect the provided test list. Split train/validation by patient ID and assert pairwise disjoint patient sets. Reserve test for final evaluation.
 3. Start with DenseNet121 (weights=None), then EfficientNet-B0 (weights=None). Use 224 px, AMP, batch 8 initially, 14 logits and BCEWithLogitsLoss. Tune thresholds on validation. Report per-class AUROC, AUPRC, recall and macro averages. Track data version, split, seed and checkpoint.
-4. Build a research demo with per-label scores, Grad-CAM and an experiment history. No clinical diagnosis. No model has been trained yet.
+4. Build a research demo with per-label scores, Grad-CAM and an experiment history. No clinical diagnosis. [First DenseNet121 GPU pilot and metrics](training/README.md).
 
 ## XRayAI · Từ bài tập đến sản phẩm
 
@@ -42,9 +42,9 @@ Thứ tự dựa trên nội dung trong repo. Các liên kết trỏ đến ph�
 
 Từ [Kaggle NIH Chest X-rays v3](https://www.kaggle.com/datasets/nih-chest-xrays/data/versions/3), đặt ba tệp đã giải nén `Data_Entry_2017.csv`, `train_val_list.txt`, `test_list.txt` trong `data/`. Chạy `python audit_nih.py` từ thư mục gốc. Có thể dùng Kaggle Notebook với bộ dữ liệu gắn trực tiếp để tránh tải khoảng 45 GB về máy.
 
-[Kiểm tra metadata](audit_nih.py) ghi nhận 112.120 ảnh, 30.805 bệnh nhân và 14 nhãn sau khi tách No Finding. Giữ tập test chính thức, lấy ngẫu nhiên 10% bệnh nhân trong train_val làm validation với seed 42. Kết quả gồm 77.700 ảnh train, 8.824 validation và 25.596 test. Không trùng bệnh nhân giữa các tập. Chưa kiểm tra tệp ảnh hoặc huấn luyện.
+[Kiểm tra metadata](audit_nih.py) ghi nhận 112.120 ảnh, 30.805 bệnh nhân và 14 nhãn sau khi tách No Finding. Giữ tập test chính thức, lấy ngẫu nhiên 10% bệnh nhân trong train_val làm validation với seed 42. Kết quả gồm 77.700 ảnh train, 8.824 validation và 25.596 test. Không trùng bệnh nhân giữa các tập. Đã đối chiếu tên tệp và [train thử trên 1.000 ảnh](training/README.md).
 
-Mốc tiếp theo là lưu danh sách chia tập, kiểm tra ảnh đọc được và chạy thử một batch DenseNet121. Sau đó so sánh mô hình trên validation. Agent chỉ nhận thống kê tổng hợp, đối chiếu báo cáo và trích dẫn thí nghiệm tương ứng. Demo nghiên cứu hiển thị điểm từng nhãn và lịch sử chạy. Không dùng để chẩn đoán.
+Đã chạy 3 epoch DenseNet121 trên RTX 4070 Laptop. Mốc tiếp theo là mở rộng tập huấn luyện và đánh giá. Sau đó so sánh mô hình trên validation. Agent chỉ nhận thống kê tổng hợp, đối chiếu báo cáo và trích dẫn thí nghiệm tương ứng. Demo nghiên cứu hiển thị điểm từng nhãn và lịch sử chạy. Không dùng để chẩn đoán.
 
 ## P01
 
