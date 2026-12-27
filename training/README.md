@@ -1,4 +1,21 @@
-﻿# XRayAI · Lần huấn luyện đầu trên RTX 4070 Laptop
+# XRayAI · DenseNet121 trên toàn bộ tập train
+
+Trên máy đã cài môi trường ở phần pilot, nhấp đúp [TRAIN_4070.bat](../TRAIN_4070.bat) tại gốc repo. Chỉ mở một cửa sổ. Cắm nguồn, tắt chế độ sleep trong lúc train. [Mã huấn luyện](train_full.py) chạy từ đầu, không nạp model pilot. Cần CUDA RTX 4070 và các đường dẫn dữ liệu như hướng dẫn bên dưới.
+
+- Lần đầu chuyển 86.524 ảnh train và validation sang ảnh xám 224 × 224, cache cục bộ khoảng 4,34 GB trong data/full4070. Cần để trống ít nhất 6 GB. Cache chứa ảnh y tế, không chia sẻ. Nếu thay ảnh nguồn, chuyển toàn bộ thư mục kết quả cũ đến nơi lưu an toàn trước khi chạy mới.
+- 20 epoch, mỗi epoch đi qua đủ 77.700 ảnh train (2.429 batch với batch size 32), đánh giá 8.824 ảnh validation. Test giữ riêng. Augmentation chỉ cho train, xoay nhẹ, dịch và đổi tương phản. AdamW, cosine learning rate, BF16, BCE dùng trọng số dương căn bậc hai tỷ lệ âm/dương trên train, giới hạn từ 1 đến 10. Loss train có trọng số và loss validation không trọng số không so sánh trực tiếp.
+- Sau mỗi epoch, data/full4070/last.pth lưu trạng thái model, optimizer, lịch learning rate và lịch sử. Nhấp lại file để tiếp tục sau epoch hoàn thành gần nhất. Epoch đang dở phải chạy lại. Nếu thiếu VRAM dùng lệnh bên dưới với batch 16.
+- best.pth chọn theo macro Average Precision trên validation. metrics.json lưu cả AUROC, AP từng nhãn, accuracy theo từng nhãn và tỷ lệ ảnh đúng trọn bộ nhãn ở ngưỡng 0,5. Luôn đoán âm tính đạt 95,75% theo từng nhãn nhưng recall dương bằng 0. Không dùng con số này để kết luận hiệu quả chẩn đoán.
+- Đã kiểm tra danh sách đủ ảnh và chạy thử resume trên 96 ảnh train, 64 ảnh validation, tách biệt trong data/smoke4070. Chưa có kết quả 20 epoch trong repo.
+
+```powershell
+# Chỉ kiểm tra cấu hình
+.\TRAIN_4070.bat --check
+# Lệnh thay thế khi cần batch nhỏ hơn
+.\.venv\Scripts\python.exe -u -B training/train_full.py --batch 16
+```
+
+# XRayAI · Lần huấn luyện đầu trên RTX 4070 Laptop
 
 [Chương trình](pilot.py) · [Kết quả tổng hợp](pilot_metrics.json)
 

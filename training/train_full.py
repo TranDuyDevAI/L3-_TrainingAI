@@ -1,0 +1,231 @@
+"""Full NIH run. Windows launcher: TRAIN_4070.bat. Never uses a CPU fallback."""
+import argparse
+import csv
+import hashlib
+import json
+import math
+import os
+import random
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import torch
+from PIL import Image
+from torch import nn
+from torch.utils.data import DataLoader, TensorDataset
+from torchvision.models import densenet121
+
+from pilot import ROOT, DEVICE, SEED, SIZE, metrics
+from audit_nih import lines, audit
+
+EPOCHS = 20
+LR = 0.0005
+LABELS = sorted("Atelectasis Cardiomegaly Consolidation Edema Effusion Emphysema Fibrosis Hernia Infiltration Mass Nodule Pleural_Thickening Pneumonia Pneumothorax".split())
+
+
+def inventory(smoke):
+    stats = audit()
+    if stats["patient_overlap"] or stats["labels"] != LABELS:
+        raise ValueError("Unexpected patient overlap or label vocabulary")
+    rows = {r["Image Index"]: r for r in csv.DictReader(lines("Data_Entry_2017.csv"))}
+    pool = lines("train_val_list.txt")
+    patients = sorted({int(rows[f]["Patient ID"]) for f in pool})
+    val = set(random.Random(SEED).sample(patients, round(.1 * len(patients))))
+    parts = [[], []]
+    for f in pool:
+        parts[int(rows[f]["Patient ID"]) in val].append(f)
+    if list(map(len, parts)) != [77700, 8824] or stats["test"] != 25596:
+        raise ValueError("Unexpected split sizes")
+    paths = {}
+    for path in Path(os.environ.get("NIH_ROOT", ROOT.parent)).glob("images_*/images/*.png"):
+        if path.name in paths:
+            raise ValueError("Duplicate PNG")
+        paths[path.name] = path
+    if paths.keys() != rows.keys():
+        raise ValueError("Check NIH_ROOT and images_001 through images_012")
+    if smoke:
+        parts = [random.Random(SEED).sample(g, n) for g, n in zip(parts, (96, 64))]
+    inputs, targets = [], []
+    fingerprint = hashlib.sha256(f"gray-bilinear-{SIZE}-v1".encode())
+    for f in parts[0] + parts[1]:
+        tags = set(rows[f]["Finding Labels"].split("|"))
+        if tags != {"No Finding"} and not tags.issubset(LABELS):
+            raise ValueError("Unknown label")
+        inputs.append(paths[f])
+        targets.append([int(l in tags) for l in LABELS])
+        fingerprint.update(f"{f}|{rows[f]['Finding Labels']}|{paths[f].stat().st_size}\n".encode())
+    return inputs, torch.tensor(targets, dtype=torch.float32), len(parts[0]), fingerprint.hexdigest(), stats
+
+
+def decode(path):
+    with Image.open(path) as im:
+        return np.array(im.convert("L").resize((SIZE, SIZE), Image.Resampling.BILINEAR))
+
+
+def cache(paths, key, out):
+    dest = out / (key + ".npy")
+    shape = (len(paths), SIZE, SIZE)
+    if not dest.exists():
+        tmp = dest.with_suffix(".partial")
+        array = np.lib.format.open_memmap(tmp, mode="w+", dtype=np.uint8, shape=shape)
+        with ThreadPoolExecutor(6) as workers:
+            for i in range(0, len(paths), 256):
+                batch = paths[i:i+256]
+                array[i:i+len(batch)] = np.stack(list(workers.map(decode, batch)))
+                if i % 2048 == 0 or i+len(batch) == len(paths):
+                    print(f"Preparing images {i+len(batch)}/{len(paths)}")
+        array.flush()
+        del array
+        os.replace(tmp, dest)
+    array = np.load(dest, mmap_mode="c", allow_pickle=False)
+    if array.shape != shape or array.dtype != np.uint8:
+        raise ValueError("Bad local cache")
+    return torch.from_numpy(array).unsqueeze(1)
+
+
+def prepare(x, training):
+    x = x.to(DEVICE, non_blocking=True).float().div_(127.5).sub_(1)
+    if training:
+        # Small geometric and contrast perturbations. Keep left/right orientation.
+        n = x.size(0)
+        angle = torch.empty(n, device=DEVICE).uniform_(-.07, .07)
+        c, s = angle.cos(), angle.sin()
+        theta = torch.stack((c, -s, s, c), 1).view(n, 2, 2)
+        shifts = torch.empty(n, 2, 1, device=DEVICE).uniform_(-.035, .035)
+        grid = nn.functional.affine_grid(torch.cat((theta, shifts), 2), x.shape, align_corners=False)
+        x = nn.functional.grid_sample(x, grid, padding_mode="border", align_corners=False)
+        x.mul_(torch.empty(n, 1, 1, 1, device=DEVICE).uniform_(.9, 1.1)).clamp_(-1, 1)
+    return x
+
+
+def save(obj, dest):
+    tmp = dest.with_suffix(".tmp")
+    torch.save(obj, tmp)
+    os.replace(tmp, dest)
+
+
+@torch.inference_mode()
+def validate(model, loader, labels):
+    model.eval()
+    logits, truth = [], []
+    for x, y in loader:
+        logits.append(model(prepare(x, False)).cpu())
+        truth.append(y)
+    logits, y = torch.cat(logits), torch.cat(truth)
+    if not torch.isfinite(logits).all():
+        raise RuntimeError("Non-finite validation logits")
+    correct = (logits >= 0) == y.bool()
+    return dict(val_bce=nn.functional.binary_cross_entropy_with_logits(logits, y).item(),
+                label_accuracy=correct.float().mean().item(),
+                exact_match=correct.all(1).float().mean().item(),
+                **metrics(y.numpy(), logits.sigmoid().numpy(), labels))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--batch", type=int, default=32, choices=(8, 16, 32))
+    args = parser.parse_args()
+    os.chdir(ROOT)
+    if not torch.cuda.is_available() or "RTX 4070" not in torch.cuda.get_device_name(0):
+        raise RuntimeError("Expected RTX 4070 on cuda:0. Training stopped.")
+    torch.set_num_threads(4)
+    torch.manual_seed(SEED)
+    print(torch.cuda.get_device_name(0), torch.__version__, "BF16, batch", args.batch)
+    paths, y, n, key, stats = inventory(args.smoke)
+    model = densenet121(weights=None, num_classes=len(LABELS))
+    model.features.conv0 = nn.Conv2d(1, 64, 7, 2, 3, bias=False)
+    cfg = dict(pretrained=False, patient_overlap=stats["patient_overlap"], num_outputs=model.classifier.out_features)
+    gate = json.loads(subprocess.check_output([sys.executable, "-B", ".agents/skills/xray-preflight/scripts/check.py"],
+                                             input=json.dumps(cfg).encode(), timeout=30))
+    if gate != {"decision": "READY", "issues": []}:
+        raise ValueError(gate)
+    print("READY | train", n, "| validation", len(y)-n, "| test excluded | overlap 0")
+    if args.check:
+        print("All-negative validation label accuracy:", 1-y[n:].mean().item())
+        print("Validation positive counts:", y[n:].sum(0).int().tolist())
+        print("Check only. No training started.")
+        return
+    out = ROOT / "data" / ("smoke4070" if args.smoke else "full4070")
+    out.mkdir(exist_ok=True)
+    last = out / "last.pth"
+    end = 2 if args.smoke else EPOCHS
+    model.to(DEVICE, memory_format=torch.channels_last)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=.01)
+    schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=end, eta_min=1e-6)
+    history = []
+    config = dict(version=1, fingerprint=key, labels=LABELS, epochs=end, n=n)
+    if last.exists():
+        state = torch.load(last, map_location="cpu", weights_only=True)
+        if state["config"] != config:
+            raise ValueError("Run configuration or dataset changed. Preserve previous run separately.")
+        model.load_state_dict(state["model"])
+        optimizer.load_state_dict(state["optimizer"])
+        schedule.load_state_dict(state["schedule"])
+        history = state["history"]
+        del state
+        print("Restored through epoch", len(history))
+    if len(history) == end:
+        print("Already complete. See", out)
+        return
+    x = cache(paths, key, out)
+    train = DataLoader(TensorDataset(x[:n], y[:n]), batch_size=args.batch, shuffle=True, pin_memory=True)
+    valid = DataLoader(TensorDataset(x[n:], y[n:]), batch_size=args.batch, pin_memory=True)
+    counts = y[:n].sum(0)
+    if not args.smoke and (counts == 0).any():
+        raise ValueError("Missing training class")
+    weights = ((n-counts)/counts.clamp_min(1)).sqrt().clamp(1, 10).to(DEVICE)
+    loss_fn = nn.BCEWithLogitsLoss(pos_weight=weights)
+    best = max((h["macro_ap"] for h in history), default=-1)
+    print("Training steps per epoch:", len(train))
+    for epoch in range(len(history)+1, end+1):
+        torch.manual_seed(SEED + epoch)
+        initial = model.classifier.weight.detach().clone()
+        start = time.monotonic()
+        model.train()
+        total = 0.
+        seen = 0
+        for step, (batch, target) in enumerate(train, 1):
+            optimizer.zero_grad(set_to_none=True)
+            features = prepare(batch, True)
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                logits = model(features)
+                loss = loss_fn(logits, target.to(DEVICE, non_blocking=True))
+            if not torch.isfinite(loss):
+                raise RuntimeError("Non-finite loss")
+            loss.backward()
+            nn.utils.clip_grad_norm_(model.parameters(), 5, error_if_nonfinite=True)
+            optimizer.step()
+            total += loss.item() * len(batch)
+            seen += len(batch)
+            if step == 1 or step % 100 == 0 or step == len(train):
+                print(f"Epoch {epoch}/{end} step {step}/{len(train)} images {seen}/{n} loss {total/seen:.5f} {logits.device}")
+        if seen != n or torch.equal(initial, model.classifier.weight):
+            raise RuntimeError("Incomplete epoch or no updates")
+        report = validate(model, valid, LABELS)
+        if not math.isfinite(report["macro_ap"]):
+            raise RuntimeError("Invalid validation metrics")
+        report.update(epoch=epoch, batch=args.batch, lr=optimizer.param_groups[0]["lr"],
+                      train_weighted_bce=total/n, seconds=round(time.monotonic()-start, 2),
+                      peak_mib=round(torch.cuda.max_memory_allocated()/2**20))
+        history.append(report)
+        print({k: v for k, v in report.items() if k != "per_label"})
+        schedule.step()
+        if report["macro_ap"] > best:
+            best = report["macro_ap"]
+            save(dict(model=model.state_dict(), config=config, epoch=epoch), out / "best.pth")
+        save(dict(model=model.state_dict(), config=config, optimizer=optimizer.state_dict(),
+                  schedule=schedule.state_dict(), history=history), last)
+        (out / "metrics.json").write_text(json.dumps(history, indent=2, allow_nan=False))
+        if args.smoke:
+            break
+    print("Saved", out)
+
+
+if __name__ == "__main__":
+    main()
