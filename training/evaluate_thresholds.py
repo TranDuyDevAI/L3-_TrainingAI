@@ -1,5 +1,7 @@
 """Validation-only threshold audit. No test images or model updates."""
 import argparse
+import transfer
+from pilot import SIZE
 import csv
 import json
 import os
@@ -33,22 +35,35 @@ def score(y, guess):
 @torch.inference_mode()
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--extended", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--extended", action="store_true")
+    mode.add_argument("--transfer", action="store_true")
     args = parser.parse_args()
     os.chdir(ROOT)
     base = ROOT / "data/full4070"
     out = ROOT / "data/full4070_30" if args.extended else base
+    if args.transfer:
+        out = base = ROOT / "data/transfer320"
     state = torch.load(out / "best.pth", weights_only=True, map_location="cpu")
-    paths, labels, n, key, _ = inventory(False)
+    cfg = state["config"].get("transfer")
+    if bool(cfg) != args.transfer:
+        raise ValueError("Unexpected checkpoint type")
+    size = cfg["image_size"] if cfg else SIZE
+    paths, labels, n, key, stats = inventory(False, size)
     if state["config"]["fingerprint"] != key or state["config"]["labels"] != LABELS:
         raise ValueError("Checkpoint mismatch")
-    model = densenet121(weights=None, num_classes=14)
-    model.features.conv0 = nn.Conv2d(1, 64, 7, 2, 3, bias=False)
+    if cfg:
+        model = transfer.build(stats["patient_overlap"], len(LABELS), initialize=False)
+        normalize = transfer.Normalize(DEVICE)
+    else:
+        model = densenet121(weights=None, num_classes=14)
+        model.features.conv0 = nn.Conv2d(1, 64, 7, 2, 3, bias=False)
+        normalize = nn.Identity()
     model.load_state_dict(state["model"])
     model.to(DEVICE, memory_format=torch.channels_last).eval()
-    x = cache(paths, key, base)[n:]
+    x = cache(paths, key, base, size)[n:]
     y = labels[n:].numpy()
-    p = torch.cat([model(prepare(b, False)).sigmoid().cpu() for b in x.split(32)]).numpy()
+    p = torch.cat([model(normalize(prepare(b, False))).sigmoid().cpu() for b in x.split(cfg["batch_size"] if cfg else 32)]).numpy()
     ids = {r["Image Index"]: r["Patient ID"] for r in csv.DictReader(lines("Data_Entry_2017.csv"))}
     groups = np.array([ids[f.name] for f in paths[n:]])
     pred = np.zeros_like(y, dtype=bool)

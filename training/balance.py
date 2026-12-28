@@ -5,7 +5,7 @@ EXTRA_FRACTION = 0.10
 MAX_EXTRA = 2
 
 
-def plan(train_y, seed):
+def plan(train_y, seed, fraction=EXTRA_FRACTION):
     """Return shuffled row indices, positive counts and loss weights for one epoch."""
     if (train_y.ndim != 2 or len(train_y) == 0 or train_y.size(1) == 0
             or not ((train_y == 0) | (train_y == 1)).all()):
@@ -16,7 +16,7 @@ def plan(train_y, seed):
     counts = y.sum(0)
     priority = (y / counts.clamp_min(1)).amax(1)
     eligible = torch.where(priority > 0)[0]
-    budget = min(round(n * EXTRA_FRACTION), len(eligible) * MAX_EXTRA)
+    budget = min(round(n * fraction), len(eligible) * MAX_EXTRA)
     selections = [torch.arange(n)]
     for turn in range(MAX_EXTRA):
         # Independent passes without replacement bound each image's exposure.

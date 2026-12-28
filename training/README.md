@@ -1,3 +1,25 @@
+# Fine-tune DenseNet121 trên RTX 4070
+
+Từ thư mục gốc, dùng môi trường CUDA của dự án và cài thêm PyYAML nếu thiếu.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m pip install PyYAML==6.0.5
+.\TRAIN_TRANSFER_320.bat --check
+.\TRAIN_TRANSFER_320.bat
+~~~
+
+Nút mới chạy train_full.py --transfer với [config.yaml](config.yaml). Lần đầu cần trọng số ImageNet của torchvision và khoảng 8,86 GB cho cache ảnh xám 320×320. Chạy lại cùng cấu hình để tiếp tục từ epoch đã hoàn tất trong data/transfer320/last.pth. Giữ riêng kết quả 10 epoch ở data/full4070. Chạy trực tiếp train_full.py không có --transfer sẽ dùng chế độ cũ.
+
+Fine-tune toàn bộ mạng với chuẩn hóa ImageNet, batch 24, AdamW, cosine LR từ 0.0003 xuống 0.000001 và Asymmetric Loss. Lấy mẫu thêm 10% trên 77.700 ảnh train thành 85.470 lượt mỗi epoch. Đánh giá trên 8.824 ảnh validation, giữ best.pth theo macro AP và dừng sau 6 epoch không cải thiện hoặc tối đa 30 epoch. So sánh macro AP và AUROC với lần trước vì hàm loss đã thay đổi.
+
+Sau khi có best.pth, chạy kiểm tra ngưỡng trên validation bằng lệnh sau.
+
+~~~powershell
+.\.venv\Scripts\python.exe -B training/evaluate_thresholds.py --transfer
+~~~
+
+---
+
 # XRayAI · DenseNet121 trên toàn bộ tập train
 
 Trên máy đã cài môi trường ở phần pilot, nhấp đúp [TRAIN_4070.bat](../TRAIN_4070.bat) tại gốc repo. Chỉ mở một cửa sổ. Cắm nguồn, tắt chế độ sleep trong lúc train. [Mã huấn luyện](train_full.py) chạy từ đầu, không nạp model pilot. Cần CUDA RTX 4070 và các đường dẫn dữ liệu như hướng dẫn bên dưới.

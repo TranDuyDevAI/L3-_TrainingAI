@@ -1,0 +1,12 @@
+# DenseNet121 ImageNet fine-tuning. Use a new output folder if these change.
+epochs: 30
+batch_size: 24
+image_size: 320
+learning_rate: 0.0003
+weight_decay: 0.001
+min_lr: 0.000001
+patience: 6
+oversampling: 0.10
+gamma_neg: 4
+gamma_pos: 1
+clip: 0.05
