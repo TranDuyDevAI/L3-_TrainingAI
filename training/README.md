@@ -104,3 +104,9 @@ python -m venv .venv
 ```
 
 Script yêu cầu RTX 4070 tại cuda:0. Kết quả mỗi lần chạy nằm trong data/pilot-*/. Chỉ lưu trọng số tốt nhất, epoch và thứ tự nhãn trong best.pth, không lưu trạng thái optimizer. Kết quả có thể dao động giữa các lần chạy GPU.
+
+## Thử nghiệm REFINE_320
+
+Chạy `REFINE_320.bat --check` rồi mở `REFINE_320.bat` từ thư mục gốc. Cần giữ nguyên config.yaml, best.pth và metrics.json của transfer320. Chương trình dùng lại cache ảnh và các epoch đến mốc Macro AP tốt nhất, tạo AdamW mới với LR 0.00003, giảm một nửa sau mỗi hai epoch không cải thiện AP, tối thiểu 0.000001. Dừng sau 6 epoch không vượt AP tốt nhất. Giới hạn 30 epoch tính cả lịch sử được kế thừa.
+
+Lần gốc đạt Macro AP 0.267808 ở epoch 4, giảm xuống 0.243302 ở epoch 10. Lần mới bắt đầu epoch 5, giữ nguyên 4 dòng đầu của lịch sử. Checkpoint mới và log nằm ở data/refine320. Nếu không cải thiện, best.pth vẫn giữ trọng số epoch 4. Chạy lại cùng nút để resume. Đánh giá ngưỡng với `python -B training/evaluate_thresholds.py --refine` trong môi trường train. Đây là đánh giá validation, chưa dùng test.

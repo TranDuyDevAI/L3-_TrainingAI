@@ -159,10 +159,16 @@ def main():
     parser.add_argument("--batch", type=int, default=32, choices=(8, 16, 32))
     parser.add_argument("--extend", action="store_true", help="Continue epoch 10 up to 30 in a separate directory")
     parser.add_argument("--transfer", action="store_true", help="New ImageNet run using config.yaml")
+    parser.add_argument("--refine", action="store_true", help="Restart AdamW from best transfer weights")
     args = parser.parse_args()
+    if args.refine:
+        args.transfer = True
     if args.transfer and args.extend:
         parser.error("Transfer and scratch continuation are separate experiments")
     exp = transfer.config() if args.transfer else None
+    original = exp
+    if args.refine:
+        exp = dict(exp, learning_rate=0.00003, scheduler="plateau", factor=0.5, lr_patience=1)
     size = exp["image_size"] if exp else SIZE
     fraction = exp["oversampling"] if exp else EXTRA_FRACTION
     if exp:
@@ -197,7 +203,7 @@ def main():
     counts = y[:n].sum(0)
     if not args.smoke and (counts == 0).any():
         raise ValueError("Missing training class")
-    if args.check and not args.extend:
+    if args.check and not (args.extend or args.refine):
         ids, effective, weights = plan(y[:n], SEED + 1, fraction)
         print("Epoch 1: label | original positives | sampled positives" + ("" if exp else " | pos_weight"))
         for label, old, new, weight in zip(LABELS, counts, effective, weights):
@@ -212,6 +218,8 @@ def main():
     if exp:
         out = ROOT / "data" / ("transfer_smoke" if args.smoke else "transfer320")
     cache_dir = out
+    if args.refine:
+        out = ROOT / "data" / ("refine_smoke" if args.smoke else "refine320")
     if args.extend:
         out = ROOT / "data/full4070_30"
     last = out / "last.pth"
@@ -227,6 +235,27 @@ def main():
         config.update(transfer=exp, weights="IMAGENET1K_V1", loss="ASL")
     patience = exp["patience"] if exp else 4
     floor = 0 if exp else 10
+    if args.refine:
+        schedule = transfer.plateau(optimizer, exp)
+        source = torch.load(cache_dir / "best.pth", map_location="cpu", weights_only=True)
+        if source["config"] != dict(config, transfer=original):
+            raise ValueError("Expected matching transfer checkpoint, labels and image inventory")
+        records = json.loads((cache_dir / "metrics.json").read_text())
+        top = max(records, key=lambda row: row["macro_ap"])
+        start = source["epoch"]
+        if start != top["epoch"] or [r["epoch"] for r in records] != list(range(1, len(records)+1)):
+            raise ValueError("Transfer history and best checkpoint disagree")
+        if args.smoke:
+            end = config["epochs"] = start + 2
+        config.update(parent_epoch=start, parent_ap=top["macro_ap"])
+        if not last.exists():
+            model.load_state_dict(source["model"])
+            history = records[:start]
+            schedule.step(top["macro_ap"])
+            if not args.check:
+                save(dict(source, config=config), out / "best.pth")
+        print("Refine from transfer epoch", start, "AP", top["macro_ap"], "output", out)
+        del source
     if args.extend and not last.exists():
         source = torch.load(cache_dir / "last.pth", map_location="cpu", weights_only=True)
         if (source["config"] != dict(config, epochs=10)
@@ -321,7 +350,11 @@ def main():
         print(f"Macro AUROC {report['macro_auc']:.4f} | Macro AP {report['macro_ap']:.4f} | Best AP {max(best, report['macro_ap']):.4f}")
         print(f"Label accuracy {report['label_accuracy']:.2%} | Exact match {report['exact_match']:.2%}")
         print(f"Macro precision {report['macro_precision']:.2%} | recall {report['macro_recall']:.2%} | F1 {report['macro_f1']:.2%}")
-        schedule.step()
+        if args.refine:
+            schedule.step(report["macro_ap"])
+            print("Next LR", optimizer.param_groups[0]["lr"], "plateau count", schedule.num_bad_epochs)
+        else:
+            schedule.step()
         if report["macro_ap"] > best:
             best = report["macro_ap"]
             save(dict(model=model.state_dict(), config=config, epoch=epoch), out / "best.pth")

@@ -35,3 +35,17 @@ class TransferTests(unittest.TestCase):
         x = transfer.Normalize("cpu")(torch.zeros(2,1,320,320))
         self.assertEqual(x.shape,(2,3,320,320))
         self.assertTrue(torch.isfinite(x).all())
+
+    def test_plateau_resume(self):
+        optimizer = torch.optim.AdamW([torch.nn.Parameter(torch.zeros(1))], lr=3e-5)
+        cfg = dict(lr_patience=1, factor=.5, min_lr=1e-6)
+        scheduler = transfer.plateau(optimizer, cfg)
+        scheduler.step(.2678)
+        scheduler.step(.2649)
+        self.assertEqual(optimizer.param_groups[0]["lr"], 3e-5)
+        restored = transfer.plateau(optimizer, cfg)
+        restored.load_state_dict(scheduler.state_dict())
+        restored.step(.2602)
+        self.assertEqual(optimizer.param_groups[0]["lr"], 1.5e-5)
+        restored.step(.27)
+        self.assertEqual(restored.num_bad_epochs, 0)

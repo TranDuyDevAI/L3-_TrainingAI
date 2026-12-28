@@ -38,12 +38,17 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--extended", action="store_true")
     mode.add_argument("--transfer", action="store_true")
+    mode.add_argument("--refine", action="store_true")
     args = parser.parse_args()
+    if args.refine:
+        args.transfer = True
     os.chdir(ROOT)
     base = ROOT / "data/full4070"
     out = ROOT / "data/full4070_30" if args.extended else base
     if args.transfer:
         out = base = ROOT / "data/transfer320"
+    if args.refine:
+        out = ROOT / "data/refine320"
     state = torch.load(out / "best.pth", weights_only=True, map_location="cpu")
     cfg = state["config"].get("transfer")
     if bool(cfg) != args.transfer:

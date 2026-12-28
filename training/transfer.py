@@ -51,3 +51,9 @@ class AsymmetricLoss(nn.Module):
         positive = (1 - p).pow(self.pos) * nn.functional.softplus(-logits)
         negative = (1 - q).pow(self.neg) * (-q.log() if self.clip else nn.functional.softplus(logits))
         return (targets * positive + (1 - targets) * negative).mean()
+
+
+def plateau(optimizer, cfg):
+    return torch.optim.lr_scheduler.ReduceLROnPlateau(
+        optimizer, mode="max", factor=cfg["factor"], patience=cfg["lr_patience"],
+        threshold=0, min_lr=cfg["min_lr"])
