@@ -1,0 +1,8 @@
+{"layer": "host", "tool": "get_split_summary", "decision": "allow", "calls": 1, "is_error": false}
+{"layer": "host", "tool": "get_split_summary", "decision": "ask", "calls": 0, "is_error": true, "reason": "PERMISSION_DENIED"}
+{"layer": "host", "tool": "get_split_summary", "decision": "ask", "calls": 1, "is_error": false}
+{"layer": "host", "tool": "delete_split", "decision": "deny", "calls": 0, "is_error": true, "reason": "PERMISSION_DENIED"}
+{"layer": "host", "tool": "get_split_summary", "decision": "deny", "calls": 0, "is_error": true, "reason": "PERMISSION_DENIED"}
+{"layer": "host", "tool": "get_split_summary", "decision": "deny", "calls": 0, "is_error": true, "reason": "PERMISSION_DENIED"}
+{"layer": "host", "tool": "unknown", "decision": "deny", "calls": 0, "is_error": true, "reason": "PERMISSION_DENIED"}
+{"layer": "server", "tool": "delete_split", "calls": 1, "is_error": true, "reason": "PERMISSION_DENIED", "retries": 0}
