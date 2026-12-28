@@ -1,0 +1,6 @@
+initialize XRayAI 2025-11-25 stdio
+tools/list ['get_split_summary']
+resources/read NIH ChestX-ray14. Counts are images. Overlap counts patients.
+prompts/get Report validation image count and flag any patient overlap.
+tools/call get_split_summary(validation) isError = False
+{'images': 8824, 'global_patient_overlap': 0}
