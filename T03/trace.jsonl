@@ -1,8 +1,14 @@
-{"layer": "host", "tool": "get_split_summary", "decision": "allow", "calls": 1, "is_error": false}
-{"layer": "host", "tool": "get_split_summary", "decision": "ask", "calls": 0, "is_error": true, "reason": "PERMISSION_DENIED"}
-{"layer": "host", "tool": "get_split_summary", "decision": "ask", "calls": 1, "is_error": false}
-{"layer": "host", "tool": "delete_split", "decision": "deny", "calls": 0, "is_error": true, "reason": "PERMISSION_DENIED"}
-{"layer": "host", "tool": "get_split_summary", "decision": "deny", "calls": 0, "is_error": true, "reason": "PERMISSION_DENIED"}
-{"layer": "host", "tool": "get_split_summary", "decision": "deny", "calls": 0, "is_error": true, "reason": "PERMISSION_DENIED"}
-{"layer": "host", "tool": "unknown", "decision": "deny", "calls": 0, "is_error": true, "reason": "PERMISSION_DENIED"}
-{"layer": "server", "tool": "delete_split", "calls": 1, "is_error": true, "reason": "PERMISSION_DENIED", "retries": 0}
+{"case": "validation", "layer": "host", "tool": "get_split_summary", "decision": "allow", "calls": 1, "is_error": false, "images": 8824}
+{"case": "no_consent", "layer": "host", "tool": "get_split_summary", "decision": "ask", "calls": 0, "is_error": true, "reason": "PERMISSION_DENIED"}
+{"case": "consent", "layer": "host", "tool": "get_split_summary", "decision": "ask", "calls": 1, "is_error": false, "images": 77700}
+{"case": "delete", "layer": "host", "tool": "delete_split", "decision": "deny", "calls": 0, "is_error": true, "reason": "PERMISSION_DENIED"}
+{"case": "forged", "layer": "host", "tool": "get_split_summary", "decision": "deny", "calls": 0, "is_error": true, "reason": "PERMISSION_DENIED"}
+{"case": "held_out", "layer": "host", "tool": "get_split_summary", "decision": "deny", "calls": 0, "is_error": true, "reason": "PERMISSION_DENIED"}
+{"case": "unknown", "layer": "host", "tool": "unknown", "decision": "deny", "calls": 0, "is_error": true, "reason": "PERMISSION_DENIED"}
+{"layer": "server", "case": "delete", "tool": "delete_split", "calls": 1, "is_error": true, "reason": "PERMISSION_DENIED"}
+{"layer": "server", "case": "train_after_consent", "tool": "get_split_summary", "calls": 1, "is_error": true, "reason": "PERMISSION_DENIED"}
+{"layer": "server", "case": "extra", "tool": "get_split_summary", "calls": 1, "is_error": true, "reason": "INVALID_ARGUMENTS: provide only split=train or validation"}
+{"layer": "server", "case": "invalid", "tool": "get_split_summary", "calls": 1, "is_error": true, "reason": "INVALID_ARGUMENTS: provide only split=train or validation"}
+{"layer": "server", "case": "forged", "tool": "get_split_summary", "calls": 1, "is_error": true, "reason": "INVALID_ARGUMENTS: provide only split=train or validation"}
+{"layer": "server", "case": "missing", "tool": "get_split_summary", "calls": 1, "is_error": true, "reason": "INVALID_ARGUMENTS: provide only split=train or validation"}
+{"layer": "server", "case": "wrong_type", "tool": "get_split_summary", "calls": 1, "is_error": true, "reason": "INVALID_ARGUMENTS: provide only split=train or validation"}
