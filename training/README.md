@@ -120,3 +120,14 @@ Giữ mọi cải thiện AP. Đặt lại bộ đếm khi AP tích lũy tăng �
 - Xem data/auto320/status.json để biết vòng, điểm tốt nhất, đường dẫn checkpoint và lý do dừng. Xem trial1.log, trial2.log... để theo dõi batch. Windows hiện hộp thoại khi dừng hoặc lỗi.
 - Muốn tạm dừng, tạo file trống data/auto320/STOP không có phần mở rộng. Chờ trạng thái paused sau epoch. Đổi tên STOP rồi chạy lại AUTO_320.bat. Chương trình đọc lại các checkpoint và dựng lại bảng kết quả. Không chạy các launcher train khác cùng lúc.
 - Kiểm tra trên tập nhỏ riêng sau khi có refine_smoke bằng lệnh python -B training/autotune.py --smoke trong môi trường train.
+
+## AGENTS_320 · Vòng lặp có hai vai trò AI
+
+Mở Ollama với qwen3:4b đã tải và chạy AGENTS_320.bat sau REFINE_320. Hai lượt gọi riêng đến Ollama cục bộ dùng chung mô hình, yêu cầu CPU cho suy luận. DenseNet dùng RTX 4070. Giữ nguyên cấu hình và kết quả nguồn trong thời gian chạy.
+
+1. [Planner](../.agents/skills/xray-planner/SKILL.md) nhận chỉ số tổng hợp, các vòng AUTO_320 cũ cùng baseline nếu có, phản hồi trước và các lựa chọn còn lại. Python kiểm tra ID, ánh xạ sang LR, oversampling và weight decay trong [agents.py](agents.py). Không chạy mã do AI sinh.
+2. Trainer nạp checkpoint tốt nhất, train tối đa 3 epoch và lưu log riêng.
+3. [Reviewer](../.agents/skills/xray-reviewer/SKILL.md) đọc chỉ số validation theo epoch và chênh lệch với mốc tốt nhất. Host tự so AP và loại phản hồi trái chiều. Lời giải thích chỉ để tham khảo. Lỗi Ollama hoặc JSON sai làm vòng lặp dừng.
+4. Host giữ checkpoint tốt nhất theo Macro AP. Dừng theo cùng quy tắc AUTO_320 sau 3 vòng không tăng tích lũy 0,001 hoặc 6 cấu hình. Windows báo khi kết thúc hoặc lỗi. Không có đánh giá trên test trong vòng lặp.
+
+Trong data/agents320 xem status.json, plan1.json, trial1.log và trial1/review.json. Tạo STOP trong đó để tạm dừng sau epoch. Đổi tên STOP rồi mở lại launcher để tiếp tục. Kế hoạch và nhận xét được dùng lại khi đầu vào khớp. Để thử trên tập nhỏ có refine_smoke, chạy python -B training/autotune.py --agents --smoke trong môi trường train. Kết quả ở data/agents_smoke.

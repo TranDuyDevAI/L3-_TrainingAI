@@ -160,10 +160,13 @@ def main():
     parser.add_argument("--extend", action="store_true", help="Continue epoch 10 up to 30 in a separate directory")
     parser.add_argument("--transfer", action="store_true", help="New ImageNet run using config.yaml")
     parser.add_argument("--refine", action="store_true", help="Restart AdamW from best transfer weights")
-    import autotune
+    import autotune, agents
+    parser.add_argument("--agent-choice", choices=list(agents.OPTIONS))
     parser.add_argument("--trial", type=int, choices=range(1, len(autotune.TRIALS)+1))
     parser.add_argument("--parent", type=int, default=0)
     args = parser.parse_args()
+    if args.agent_choice and not args.trial:
+        parser.error("Agent selection requires a trial")
     if args.trial:
         if args.refine or not 0 <= args.parent < args.trial:
             parser.error("Invalid trial parent or mode")
@@ -177,7 +180,7 @@ def main():
     if args.refine:
         exp = dict(exp, learning_rate=0.00003, scheduler="plateau", factor=0.5, lr_patience=1)
     if args.trial:
-        rate, sampling, decay = autotune.TRIALS[args.trial-1]
+        rate, sampling, decay = agents.OPTIONS[args.agent_choice] if args.agent_choice else autotune.TRIALS[args.trial-1]
         exp = dict(exp, learning_rate=rate, oversampling=sampling, weight_decay=decay,
                    epochs=1 if args.smoke else 3, patience=2)
     size = exp["image_size"] if exp else SIZE
@@ -230,7 +233,7 @@ def main():
         out = ROOT / "data" / ("transfer_smoke" if args.smoke else "transfer320")
     cache_dir = out
     if args.trial:
-        out = autotune.folder(args.trial, args.smoke)
+        out = autotune.folder(args.trial, args.smoke, bool(args.agent_choice))
     if args.refine:
         out = ROOT / "data" / ("refine_smoke" if args.smoke else "refine320")
     if args.extend:
@@ -249,7 +252,7 @@ def main():
     patience = exp["patience"] if exp else 4
     floor = 0 if exp else 10
     if args.trial:
-        parent = autotune.folder(args.parent, args.smoke)
+        parent = autotune.folder(args.parent, args.smoke, bool(args.agent_choice))
         source = torch.load(parent / "best.pth", map_location="cpu", weights_only=True)
         scores = autotune.best(parent)
         if (source["epoch"] != scores["epoch"] or not source["config"].get("transfer")
