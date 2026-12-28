@@ -160,7 +160,14 @@ def main():
     parser.add_argument("--extend", action="store_true", help="Continue epoch 10 up to 30 in a separate directory")
     parser.add_argument("--transfer", action="store_true", help="New ImageNet run using config.yaml")
     parser.add_argument("--refine", action="store_true", help="Restart AdamW from best transfer weights")
+    import autotune
+    parser.add_argument("--trial", type=int, choices=range(1, len(autotune.TRIALS)+1))
+    parser.add_argument("--parent", type=int, default=0)
     args = parser.parse_args()
+    if args.trial:
+        if args.refine or not 0 <= args.parent < args.trial:
+            parser.error("Invalid trial parent or mode")
+        args.transfer = True
     if args.refine:
         args.transfer = True
     if args.transfer and args.extend:
@@ -169,6 +176,10 @@ def main():
     original = exp
     if args.refine:
         exp = dict(exp, learning_rate=0.00003, scheduler="plateau", factor=0.5, lr_patience=1)
+    if args.trial:
+        rate, sampling, decay = autotune.TRIALS[args.trial-1]
+        exp = dict(exp, learning_rate=rate, oversampling=sampling, weight_decay=decay,
+                   epochs=1 if args.smoke else 3, patience=2)
     size = exp["image_size"] if exp else SIZE
     fraction = exp["oversampling"] if exp else EXTRA_FRACTION
     if exp:
@@ -177,7 +188,7 @@ def main():
     if args.smoke and args.extend:
         parser.error("--smoke cannot extend full checkpoints")
     end = 30 if args.extend else (2 if args.smoke else EPOCHS)
-    if exp and not args.smoke:
+    if exp and (args.trial or not args.smoke):
         end = exp["epochs"]
     os.chdir(ROOT)
     if not torch.cuda.is_available() or "RTX 4070" not in torch.cuda.get_device_name(0):
@@ -203,7 +214,7 @@ def main():
     counts = y[:n].sum(0)
     if not args.smoke and (counts == 0).any():
         raise ValueError("Missing training class")
-    if args.check and not (args.extend or args.refine):
+    if args.check and not (args.extend or args.refine or args.trial):
         ids, effective, weights = plan(y[:n], SEED + 1, fraction)
         print("Epoch 1: label | original positives | sampled positives" + ("" if exp else " | pos_weight"))
         for label, old, new, weight in zip(LABELS, counts, effective, weights):
@@ -218,13 +229,15 @@ def main():
     if exp:
         out = ROOT / "data" / ("transfer_smoke" if args.smoke else "transfer320")
     cache_dir = out
+    if args.trial:
+        out = autotune.folder(args.trial, args.smoke)
     if args.refine:
         out = ROOT / "data" / ("refine_smoke" if args.smoke else "refine320")
     if args.extend:
         out = ROOT / "data/full4070_30"
     last = out / "last.pth"
     if not args.check:
-        out.mkdir(exist_ok=True)
+        out.mkdir(exist_ok=True, parents=True)
     model.to(DEVICE, memory_format=torch.channels_last)
     optimizer = torch.optim.AdamW(model.parameters(), lr=exp["learning_rate"] if exp else LR,
                                   weight_decay=exp["weight_decay"] if exp else .01)
@@ -235,6 +248,17 @@ def main():
         config.update(transfer=exp, weights="IMAGENET1K_V1", loss="ASL")
     patience = exp["patience"] if exp else 4
     floor = 0 if exp else 10
+    if args.trial:
+        parent = autotune.folder(args.parent, args.smoke)
+        source = torch.load(parent / "best.pth", map_location="cpu", weights_only=True)
+        scores = autotune.best(parent)
+        if (source["epoch"] != scores["epoch"] or not source["config"].get("transfer")
+                or any(source["config"][k] != config[k] for k in ("labels", "fingerprint", "n"))):
+            raise ValueError("Mismatched trial parent")
+        config.update(parent=args.parent, parent_scores=scores, trial=args.trial)
+        model.load_state_dict(source["model"])
+        print("Trial", args.trial, "parent", parent, scores)
+        del source
     if args.refine:
         schedule = transfer.plateau(optimizer, exp)
         source = torch.load(cache_dir / "best.pth", map_location="cpu", weights_only=True)
@@ -365,7 +389,7 @@ def main():
         if (args.extend or exp) and history and should_stop(history, patience, floor):
             print(f"Early stop: no macro AP improvement for {patience} epochs.")
             break
-        if args.smoke:
+        if args.smoke or (args.trial and (out.parent / "STOP").exists()):
             break
     print("Saved", out)
 

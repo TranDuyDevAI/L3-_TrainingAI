@@ -110,3 +110,13 @@ Script yêu cầu RTX 4070 tại cuda:0. Kết quả mỗi lần chạy nằm tr
 Chạy `REFINE_320.bat --check` rồi mở `REFINE_320.bat` từ thư mục gốc. Cần giữ nguyên config.yaml, best.pth và metrics.json của transfer320. Chương trình dùng lại cache ảnh và các epoch đến mốc Macro AP tốt nhất, tạo AdamW mới với LR 0.00003, giảm một nửa sau mỗi hai epoch không cải thiện AP, tối thiểu 0.000001. Dừng sau 6 epoch không vượt AP tốt nhất. Giới hạn 30 epoch tính cả lịch sử được kế thừa.
 
 Lần gốc đạt Macro AP 0.267808 ở epoch 4, giảm xuống 0.243302 ở epoch 10. Lần mới bắt đầu epoch 5, giữ nguyên 4 dòng đầu của lịch sử. Checkpoint mới và log nằm ở data/refine320. Nếu không cải thiện, best.pth vẫn giữ trọng số epoch 4. Chạy lại cùng nút để resume. Đánh giá ngưỡng với `python -B training/evaluate_thresholds.py --refine` trong môi trường train. Đây là đánh giá validation, chưa dùng test.
+
+## AUTO_320 · Tự động tinh chỉnh trên validation
+
+Chạy AUTO_320.bat khi REFINE_320 đã hoàn tất. Cần giữ nguyên thư mục data/refine320, cache transfer320 và các thư mục trial. Workflow chạy tuần tự, khóa một phiên trên Windows. Mỗi vòng nạp trọng số có Macro AP cao nhất, tạo AdamW mới và thử một bộ LR, tỉ lệ lấy mẫu thêm, weight decay trong [autotune.py](autotune.py). Mỗi vòng tối đa 3 epoch, số epoch đếm lại từ 1. Dùng validation, không dùng test để chọn cấu hình.
+
+Giữ mọi cải thiện AP. Đặt lại bộ đếm khi AP tích lũy tăng ít nhất 0,001 so với mốc gần nhất. Dừng sau 3 vòng liên tiếp dưới mức này (plateau) hoặc hết 6 cấu hình (budget). Đây là giới hạn tìm kiếm, không chứng minh mô hình đã đạt tối ưu. Đánh giá cuối trên test riêng sau khi chốt cấu hình.
+
+- Xem data/auto320/status.json để biết vòng, điểm tốt nhất, đường dẫn checkpoint và lý do dừng. Xem trial1.log, trial2.log... để theo dõi batch. Windows hiện hộp thoại khi dừng hoặc lỗi.
+- Muốn tạm dừng, tạo file trống data/auto320/STOP không có phần mở rộng. Chờ trạng thái paused sau epoch. Đổi tên STOP rồi chạy lại AUTO_320.bat. Chương trình đọc lại các checkpoint và dựng lại bảng kết quả. Không chạy các launcher train khác cùng lúc.
+- Kiểm tra trên tập nhỏ riêng sau khi có refine_smoke bằng lệnh python -B training/autotune.py --smoke trong môi trường train.
