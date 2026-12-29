@@ -141,3 +141,7 @@ Chạy `TRAIN_AUGMENT_320.bat --check` để kiểm tra cache 320 hiện có. M�
 Lần quét 320 ghi nhận 13 dòng lặp trong train, 4 nhóm mâu thuẫn nhãn và 1 nhóm chung với validation. Loại tổng cộng 18 dòng. Còn 77.682 ảnh, lấy mẫu thêm 10% thành 85.450 lượt, tối đa 3 lượt mỗi ảnh. Giữ nguyên 8.824 ảnh validation gồm 2 dòng lặp nội bộ. So sánh với lần cũ cần lưu ý thay đổi tập train.
 
 Sau biến đổi hình học và tương phản cũ, mỗi ảnh train có 65% khả năng áp dụng gamma 0,88–1,12 và dịch độ sáng tối đa 0,035 trên thang 0–1. Xác suất thêm nhiễu Gaussian độc lập 25%, độ lệch chuẩn 0,012. Giữ hướng trái phải và chuẩn hóa ImageNet như cũ. Không tăng cường validation. Chỉnh POLICY trước khi bắt đầu thí nghiệm mới.
+
+## REFINE_AUGMENT_320
+
+Sau khi TRAIN_AUGMENT_320 hoàn thành, chạy REFINE_AUGMENT_320.bat để tinh chỉnh từ data/augmented320/best.pth. Giữ nguyên cache, danh sách lọc, augmentation và config.yaml. Chương trình kiểm tra cấu hình và hash danh sách ảnh trước khi nạp trọng số. AdamW mới có LR 0,00003, giảm một nửa sau 2 epoch không tăng Macro AP. Dừng sau 6 epoch không tăng hoặc đến epoch 30, tính cả lịch sử được kế thừa. Đầu ra riêng trong data/refine_augmented320. Chỉ mở lại khi tiến trình cũ đã thoát để resume từ last.pth. Đánh giá bằng python -B training/evaluate_thresholds.py --refine-augmented.

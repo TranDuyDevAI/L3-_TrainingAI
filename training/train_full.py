@@ -168,7 +168,7 @@ def main():
     parser.add_argument("--augment", action="store_true", help="Separate ImageNet run with train-only intensity augmentation")
     args = parser.parse_args()
     if args.augment:
-        if args.trial or args.refine or args.extend:
+        if args.trial or args.extend:
             parser.error("Augmentation uses a separate transfer run")
         args.transfer = True
     if args.agent_choice and not args.trial:
@@ -255,7 +255,11 @@ def main():
     if args.trial:
         out = autotune.folder(args.trial, args.smoke, bool(args.agent_choice))
     if args.refine:
-        out = ROOT / "data" / ("refine_smoke" if args.smoke else "refine320")
+        refine_source = out
+        if args.augment:
+            out = ROOT / "data" / ("refine_augmented_smoke" if args.smoke else "refine_augmented320")
+        else:
+            out = ROOT / "data" / ("refine_smoke" if args.smoke else "refine320")
     if args.extend:
         out = ROOT / "data/full4070_30"
     last = out / "last.pth"
@@ -287,10 +291,10 @@ def main():
         del source
     if args.refine:
         schedule = transfer.plateau(optimizer, exp)
-        source = torch.load(cache_dir / "best.pth", map_location="cpu", weights_only=True)
+        source = torch.load(refine_source / "best.pth", map_location="cpu", weights_only=True)
         if source["config"] != dict(config, transfer=original):
             raise ValueError("Expected matching transfer checkpoint, labels and image inventory")
-        records = json.loads((cache_dir / "metrics.json").read_text())
+        records = json.loads((refine_source / "metrics.json").read_text())
         top = max(records, key=lambda row: row["macro_ap"])
         start = source["epoch"]
         if start != top["epoch"] or [r["epoch"] for r in records] != list(range(1, len(records)+1)):
@@ -304,7 +308,7 @@ def main():
             schedule.step(top["macro_ap"])
             if not args.check:
                 save(dict(source, config=config), out / "best.pth")
-        print("Refine from transfer epoch", start, "AP", top["macro_ap"], "output", out)
+        print("Refine from", refine_source, "epoch", start, "AP", top["macro_ap"], "output", out)
         del source
     if args.extend and not last.exists():
         source = torch.load(cache_dir / "last.pth", map_location="cpu", weights_only=True)
