@@ -1,0 +1,47 @@
+{
+  "goal": "Explain why AUTO_320 stopped and check whether any trial beat the best AP.",
+  "turns": 1,
+  "tokens": 108,
+  "elapsed": 0.7404944000008982,
+  "events": [
+    {
+      "turn": 1,
+      "model": "qwen3:4b",
+      "cap": 96,
+      "available": [
+        "summary",
+        "trials"
+      ],
+      "usage": [
+        91,
+        17
+      ],
+      "provider_stop": "stop",
+      "action": "summary",
+      "answer": "pending",
+      "stop_reason": "tool_use",
+      "tool_result": {
+        "status": "plateau",
+        "stale": 3,
+        "best_epoch": 5,
+        "best_ap": 0.27777256607035644
+      }
+    }
+  ],
+  "facts": {
+    "summary": {
+      "status": "plateau",
+      "stale": 3,
+      "best_epoch": 5,
+      "best_ap": 0.27777256607035644
+    }
+  },
+  "feedback": "Read missing tool or finish. Do not repeat.",
+  "status": "partial",
+  "reason": "max_turns",
+  "limits": {
+    "turns": 1,
+    "tokens": 12000,
+    "seconds": 180
+  }
+}
