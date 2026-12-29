@@ -1,0 +1,14 @@
+{
+  "goal": "Explain why AUTO_320 stopped and check whether any trial beat the best AP.",
+  "steps": {
+    "summary": "Read baseline and stop status",
+    "trials": "Read trial APs",
+    "finish": "Verify both sources"
+  },
+  "limits": {
+    "turns": 6,
+    "tokens": 12000,
+    "seconds": 180
+  },
+  "source": "A01/snapshot.json"
+}

@@ -1,0 +1,82 @@
+{
+  "pid": 3824,
+  "plan": {
+    "goal": "Explain why AUTO_320 stopped and check whether any trial beat the best AP.",
+    "steps": {
+      "summary": "Read baseline and stop status",
+      "trials": "Read trial APs",
+      "finish": "Verify both sources"
+    },
+    "limits": {
+      "turns": 6,
+      "tokens": 12000,
+      "seconds": 180
+    },
+    "source": "A01/snapshot.json"
+  },
+  "source": {
+    "summary": {
+      "status": "plateau",
+      "stale": 3,
+      "best_epoch": 5,
+      "best_ap": 0.27777256607035644
+    },
+    "trials": [
+      0.27579332976905524,
+      0.2747575549742603,
+      0.27638476881303425
+    ]
+  },
+  "progress": {
+    "summary": "done",
+    "trials": "pending",
+    "finish": "pending"
+  },
+  "state": {
+    "goal": "Explain why AUTO_320 stopped and check whether any trial beat the best AP.",
+    "turns": 1,
+    "tokens": 108,
+    "elapsed": 0.8195643000071868,
+    "events": [
+      {
+        "turn": 1,
+        "model": "qwen3:4b",
+        "cap": 96,
+        "available": [
+          "summary",
+          "trials"
+        ],
+        "usage": [
+          91,
+          17
+        ],
+        "provider_stop": "stop",
+        "action": "summary",
+        "answer": "pending",
+        "stop_reason": "tool_use",
+        "tool_result": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        }
+      }
+    ],
+    "facts": {
+      "summary": {
+        "status": "plateau",
+        "stale": 3,
+        "best_epoch": 5,
+        "best_ap": 0.27777256607035644
+      }
+    },
+    "feedback": "Read missing tool or finish. Do not repeat.",
+    "status": "paused",
+    "reason": "checkpoint",
+    "limits": {
+      "turns": 6,
+      "tokens": 12000,
+      "seconds": 180
+    }
+  }
+}
