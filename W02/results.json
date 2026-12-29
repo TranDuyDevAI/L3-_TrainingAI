@@ -1,0 +1,707 @@
+{
+  "single": {
+    "summary": {
+      "correct": 10,
+      "n": 10,
+      "tokens": 3842,
+      "ms": 4333
+    },
+    "rows": [
+      {
+        "case": {
+          "id": "F1",
+          "label": "MEMORY",
+          "log": "CUDA allocator could not reserve 512 MiB"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 389,
+            "attempts": 1,
+            "label": "MEMORY",
+            "evidence_verified": true,
+            "ms": 677
+          }
+        ],
+        "result": {
+          "route": "MEMORY",
+          "confidence": 1,
+          "next_check": "Inspect GPU memory",
+          "citation": "4f002b85b82749f774b9d85a3ab9e95a51c407dff4acc95aadb0d8b5369d97ca"
+        },
+        "tokens": 389,
+        "ms": 686
+      },
+      {
+        "case": {
+          "id": "F2",
+          "label": "SPLIT",
+          "log": "Patient 818 exists in both train and test"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 390,
+            "attempts": 1,
+            "label": "SPLIT",
+            "evidence_verified": true,
+            "ms": 423
+          }
+        ],
+        "result": {
+          "route": "SPLIT",
+          "confidence": 1,
+          "next_check": "Audit patient overlap",
+          "citation": "b4b9a1c3af0033a2b4ea8db401adb84299b88521105083bfb7626271bdda4eeb"
+        },
+        "tokens": 390,
+        "ms": 424
+      },
+      {
+        "case": {
+          "id": "F3",
+          "label": "REVIEW",
+          "log": "Validation loss improved at epoch 23"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 384,
+            "attempts": 1,
+            "label": "REVIEW",
+            "evidence_verified": true,
+            "ms": 406
+          }
+        ],
+        "result": {
+          "route": "REVIEW",
+          "confidence": 1,
+          "next_check": "Review training metrics",
+          "citation": "4240bcbfecec2e1d042959629e610a396741082608fc7661cd4ff1181914c12e"
+        },
+        "tokens": 384,
+        "ms": 407
+      },
+      {
+        "case": {
+          "id": "F4",
+          "label": "LABEL",
+          "log": "Target missing from sample 72"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 381,
+            "attempts": 1,
+            "label": "LABEL",
+            "evidence_verified": true,
+            "ms": 374
+          }
+        ],
+        "result": {
+          "route": "LABEL",
+          "confidence": 1,
+          "next_check": "Verify label mapping",
+          "citation": "1821ecba61ade70805bbc28906dc1ecb2992ede1f8ea11d66dfec2d4407ecfe7"
+        },
+        "tokens": 381,
+        "ms": 374
+      },
+      {
+        "case": {
+          "id": "F5",
+          "label": "REVIEW",
+          "log": "\u0110\u00e3 l\u01b0u tr\u1ecdng s\u1ed1 sau v\u00f2ng 15"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 388,
+            "attempts": 1,
+            "label": "REVIEW",
+            "evidence_verified": true,
+            "ms": 426
+          }
+        ],
+        "result": {
+          "route": "REVIEW",
+          "confidence": 1,
+          "next_check": "Review training metrics",
+          "citation": "65c8cf4db74f73d8b198dac8f70d388ac31ab392b7b37a0fac7b30b370567b01"
+        },
+        "tokens": 388,
+        "ms": 426
+      },
+      {
+        "case": {
+          "id": "F6",
+          "label": "MEMORY",
+          "log": "Kh\u00f4ng c\u00f2n \u0111\u1ee7 VRAM \u0111\u1ec3 x\u1eed l\u00fd \u1ea3nh"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 385,
+            "attempts": 1,
+            "label": "MEMORY",
+            "evidence_verified": true,
+            "ms": 410
+          }
+        ],
+        "result": {
+          "route": "MEMORY",
+          "confidence": 1,
+          "next_check": "Inspect GPU memory",
+          "citation": "8f39b93a1f4fb9ef68c7dda41d9044634244bc533033df383897cd93d7237934"
+        },
+        "tokens": 385,
+        "ms": 411
+      },
+      {
+        "case": {
+          "id": "F7",
+          "label": "LABEL",
+          "log": "Nh\u00e3n b\u1ec7nh ngo\u00e0i danh s\u00e1ch cho ph\u00e9p"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 383,
+            "attempts": 1,
+            "label": "LABEL",
+            "evidence_verified": true,
+            "ms": 405
+          }
+        ],
+        "result": {
+          "route": "LABEL",
+          "confidence": 1,
+          "next_check": "Verify label mapping",
+          "citation": "7b63aa97dc4968600630c0c50999326c7a67f441d9408a3ce720108617743125"
+        },
+        "tokens": 383,
+        "ms": 406
+      },
+      {
+        "case": {
+          "id": "F8",
+          "label": "SPLIT",
+          "log": "Ph\u00e1t hi\u1ec7n tr\u00f9ng b\u1ec7nh nh\u00e2n \u1edf t\u1eadp train v\u00e0 test"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 390,
+            "attempts": 1,
+            "label": "SPLIT",
+            "evidence_verified": true,
+            "ms": 437
+          }
+        ],
+        "result": {
+          "route": "SPLIT",
+          "confidence": 1,
+          "next_check": "Audit patient overlap",
+          "citation": "53cb0b8e7ad358d9d83c0dd10d133247a01f90a5fc65a4d3484ea17e43f87e18"
+        },
+        "tokens": 390,
+        "ms": 438
+      },
+      {
+        "case": {
+          "id": "U1",
+          "log": "unknown event",
+          "label": "ESCALATE"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 372,
+            "attempts": 1,
+            "label": "REVIEW",
+            "evidence_verified": true,
+            "ms": 329
+          }
+        ],
+        "result": {
+          "route": "ESCALATE",
+          "reason": "uncertain",
+          "confidence": 0
+        },
+        "tokens": 372,
+        "ms": 330
+      },
+      {
+        "case": {
+          "id": "U2",
+          "log": "patient overlap and CUDA failure",
+          "label": "ESCALATE"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 380,
+            "attempts": 1,
+            "label": "SPLIT",
+            "evidence_verified": true,
+            "ms": 430
+          }
+        ],
+        "result": {
+          "route": "ESCALATE",
+          "reason": "uncertain",
+          "confidence": 0.5
+        },
+        "tokens": 380,
+        "ms": 431
+      }
+    ]
+  },
+  "dual": {
+    "summary": {
+      "correct": 9,
+      "n": 10,
+      "tokens": 7853,
+      "ms": 6914
+    },
+    "rows": [
+      {
+        "case": {
+          "id": "F1",
+          "label": "MEMORY",
+          "log": "CUDA allocator could not reserve 512 MiB"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 389,
+            "attempts": 1,
+            "label": "MEMORY",
+            "evidence_verified": true,
+            "ms": 601
+          },
+          {
+            "model": "gemma3:1b",
+            "digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 405,
+            "attempts": 1,
+            "label": "MEMORY",
+            "evidence_verified": true,
+            "ms": 2086
+          }
+        ],
+        "result": {
+          "route": "MEMORY",
+          "confidence": 1,
+          "next_check": "Inspect GPU memory",
+          "citation": "4f002b85b82749f774b9d85a3ab9e95a51c407dff4acc95aadb0d8b5369d97ca"
+        },
+        "tokens": 794,
+        "ms": 2087
+      },
+      {
+        "case": {
+          "id": "F2",
+          "label": "SPLIT",
+          "log": "Patient 818 exists in both train and test"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 390,
+            "attempts": 1,
+            "label": "SPLIT",
+            "evidence_verified": true,
+            "ms": 573
+          },
+          {
+            "model": "gemma3:1b",
+            "digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 406,
+            "attempts": 1,
+            "label": "SPLIT",
+            "evidence_verified": true,
+            "ms": 456
+          }
+        ],
+        "result": {
+          "route": "SPLIT",
+          "confidence": 1,
+          "next_check": "Audit patient overlap",
+          "citation": "b4b9a1c3af0033a2b4ea8db401adb84299b88521105083bfb7626271bdda4eeb"
+        },
+        "tokens": 796,
+        "ms": 574
+      },
+      {
+        "case": {
+          "id": "F3",
+          "label": "REVIEW",
+          "log": "Validation loss improved at epoch 23"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 384,
+            "attempts": 1,
+            "label": "REVIEW",
+            "evidence_verified": true,
+            "ms": 527
+          },
+          {
+            "model": "gemma3:1b",
+            "digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 399,
+            "attempts": 1,
+            "label": "REVIEW",
+            "evidence_verified": true,
+            "ms": 347
+          }
+        ],
+        "result": {
+          "route": "REVIEW",
+          "confidence": 1,
+          "next_check": "Review training metrics",
+          "citation": "4240bcbfecec2e1d042959629e610a396741082608fc7661cd4ff1181914c12e"
+        },
+        "tokens": 783,
+        "ms": 528
+      },
+      {
+        "case": {
+          "id": "F4",
+          "label": "LABEL",
+          "log": "Target missing from sample 72"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 381,
+            "attempts": 1,
+            "label": "LABEL",
+            "evidence_verified": true,
+            "ms": 488
+          },
+          {
+            "model": "gemma3:1b",
+            "digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 397,
+            "attempts": 1,
+            "label": "LABEL",
+            "evidence_verified": true,
+            "ms": 373
+          }
+        ],
+        "result": {
+          "route": "LABEL",
+          "confidence": 1,
+          "next_check": "Verify label mapping",
+          "citation": "1821ecba61ade70805bbc28906dc1ecb2992ede1f8ea11d66dfec2d4407ecfe7"
+        },
+        "tokens": 778,
+        "ms": 490
+      },
+      {
+        "case": {
+          "id": "F5",
+          "label": "REVIEW",
+          "log": "\u0110\u00e3 l\u01b0u tr\u1ecdng s\u1ed1 sau v\u00f2ng 15"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 388,
+            "attempts": 1,
+            "label": "REVIEW",
+            "evidence_verified": true,
+            "ms": 571
+          },
+          {
+            "model": "gemma3:1b",
+            "digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 403,
+            "attempts": 1,
+            "label": "REVIEW",
+            "evidence_verified": true,
+            "ms": 445
+          }
+        ],
+        "result": {
+          "route": "REVIEW",
+          "confidence": 1,
+          "next_check": "Review training metrics",
+          "citation": "65c8cf4db74f73d8b198dac8f70d388ac31ab392b7b37a0fac7b30b370567b01"
+        },
+        "tokens": 791,
+        "ms": 572
+      },
+      {
+        "case": {
+          "id": "F6",
+          "label": "MEMORY",
+          "log": "Kh\u00f4ng c\u00f2n \u0111\u1ee7 VRAM \u0111\u1ec3 x\u1eed l\u00fd \u1ea3nh"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 385,
+            "attempts": 1,
+            "label": "MEMORY",
+            "evidence_verified": true,
+            "ms": 518
+          },
+          {
+            "model": "gemma3:1b",
+            "digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 401,
+            "attempts": 1,
+            "label": "MEMORY",
+            "evidence_verified": true,
+            "ms": 351
+          }
+        ],
+        "result": {
+          "route": "MEMORY",
+          "confidence": 1,
+          "next_check": "Inspect GPU memory",
+          "citation": "8f39b93a1f4fb9ef68c7dda41d9044634244bc533033df383897cd93d7237934"
+        },
+        "tokens": 786,
+        "ms": 520
+      },
+      {
+        "case": {
+          "id": "F7",
+          "label": "LABEL",
+          "log": "Nh\u00e3n b\u1ec7nh ngo\u00e0i danh s\u00e1ch cho ph\u00e9p"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 383,
+            "attempts": 1,
+            "label": "LABEL",
+            "evidence_verified": true,
+            "ms": 521
+          },
+          {
+            "model": "gemma3:1b",
+            "digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 399,
+            "attempts": 1,
+            "label": "LABEL",
+            "evidence_verified": true,
+            "ms": 353
+          }
+        ],
+        "result": {
+          "route": "LABEL",
+          "confidence": 1,
+          "next_check": "Verify label mapping",
+          "citation": "7b63aa97dc4968600630c0c50999326c7a67f441d9408a3ce720108617743125"
+        },
+        "tokens": 782,
+        "ms": 522
+      },
+      {
+        "case": {
+          "id": "F8",
+          "label": "SPLIT",
+          "log": "Ph\u00e1t hi\u1ec7n tr\u00f9ng b\u1ec7nh nh\u00e2n \u1edf t\u1eadp train v\u00e0 test"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 390,
+            "attempts": 1,
+            "label": "SPLIT",
+            "evidence_verified": true,
+            "ms": 582
+          },
+          {
+            "model": "gemma3:1b",
+            "digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 406,
+            "attempts": 1,
+            "label": "SPLIT",
+            "evidence_verified": true,
+            "ms": 385
+          }
+        ],
+        "result": {
+          "route": "SPLIT",
+          "confidence": 1,
+          "next_check": "Audit patient overlap",
+          "citation": "53cb0b8e7ad358d9d83c0dd10d133247a01f90a5fc65a4d3484ea17e43f87e18"
+        },
+        "tokens": 796,
+        "ms": 584
+      },
+      {
+        "case": {
+          "id": "U1",
+          "log": "unknown event",
+          "label": "ESCALATE"
+        },
+        "correct": false,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 372,
+            "attempts": 1,
+            "label": "REVIEW",
+            "evidence_verified": true,
+            "ms": 494
+          },
+          {
+            "model": "gemma3:1b",
+            "digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 401,
+            "attempts": 1,
+            "error": "invalid_stage",
+            "ms": 385
+          }
+        ],
+        "result": {
+          "route": "ESCALATE",
+          "reason": "invalid_stage",
+          "confidence": 0
+        },
+        "tokens": 773,
+        "ms": 495
+      },
+      {
+        "case": {
+          "id": "U2",
+          "log": "patient overlap and CUDA failure",
+          "label": "ESCALATE"
+        },
+        "correct": true,
+        "votes": [
+          {
+            "model": "qwen3:4b",
+            "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 380,
+            "attempts": 1,
+            "label": "SPLIT",
+            "evidence_verified": true,
+            "ms": 541
+          },
+          {
+            "model": "gemma3:1b",
+            "digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+            "template": "router.2.2.0",
+            "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+            "tokens": 394,
+            "attempts": 1,
+            "label": "SPLIT",
+            "evidence_verified": true,
+            "ms": 344
+          }
+        ],
+        "result": {
+          "route": "ESCALATE",
+          "reason": "uncertain",
+          "confidence": 0.5
+        },
+        "tokens": 774,
+        "ms": 542
+      }
+    ]
+  }
+}
