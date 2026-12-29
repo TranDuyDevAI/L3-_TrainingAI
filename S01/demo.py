@@ -5,14 +5,14 @@ import sys
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-import yaml
+
 
 root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root))
+from S02.loader import discover, instructions
+
 skill = root / ".agents/skills/xray-preflight"
-_, front, body = (skill / "SKILL.md").read_text(encoding="utf8").split("---", 2)
-meta = yaml.safe_load(front)
-if meta["name"] != skill.name:
-    raise ValueError("Skill name must match directory")
+meta, offset = discover()
 audit = dict(pretrained=False, patient_overlap=2, num_outputs=14)
 task = "Can this training run proceed? Check for patient leakage."
 choices = {meta["name"]: meta["description"], "no_match": "No applicable skill"}
@@ -34,6 +34,7 @@ print("\nChoices:", ", ".join(choices))
 print("Model selected:", selected)
 if selected != skill.name:
     raise SystemExit("No skill executed")
+body = instructions(offset)
 script = skill / "scripts/check.py"
 if script.relative_to(root).as_posix() not in body:
     raise ValueError("Missing checker instruction")
