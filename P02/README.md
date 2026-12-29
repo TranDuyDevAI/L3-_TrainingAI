@@ -1,3 +1,5 @@
+[P02 · Bài nộp cập nhật với 5 ví dụ, 2 model và 2 tập kiểm tra](xray/)
+
 [P02 vòng 2 · Prompt, bằng chứng và kết quả Gemma3 1B / Qwen3 4B](xray/README.md)
 
 **Current project → [P02 · X-ray training log routing](xray/README.md)**

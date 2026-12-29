@@ -1,3 +1,50 @@
+# P02 · Kết quả sau góp ý của mentor
+
+[Prompt 5 ví dụ 2.2.0](../../G1/pe18/router.2.2.0.xml) · [Đối chứng không ví dụ 2.0.0](../../G1/pe18/router.2.0.0.xml) · [16 ca cố định](holdout.csv) · [8 ca mới](fresh.csv) · [Mã chạy](compare.py)
+
+Mỗi ví dụ trả JSON có evidence trích toàn bộ log đầu vào và label. Bốn nhãn gồm MEMORY, LABEL, SPLIT, REVIEW. Trong vòng 2 Gemma gán nhầm việc lưu checkpoint thành MEMORY. Bản 2.2.0 thêm một ví dụ REVIEW về checkpoint vào 2.1.0 và giữ nguyên chỉ dẫn. Trong mỗi cặp đối chứng chỉ phần examples thay đổi. Script kiểm tra hash tập chấm và prompt, số ví dụ, trích dẫn và trùng đầu vào.
+
+### Vòng 4 · [64 phản hồi gốc](round4.json)
+
+16 mẫu cũ đã tác động tới việc sửa prompt nên được dùng để kiểm thử hồi quy.
+
+| Model | Prompt | JSON hợp lệ | Đúng nhãn | Đúng evidence | Đạt cả hai |
+|---|---|---:|---:|---:|---:|
+| Gemma3 1B | 2.0.0 | 15/16 | 7/16 | 9/16 | 6/16 |
+| Gemma3 1B | 2.2.0 | 16/16 | 16/16 | 15/16 | 15/16 |
+| Qwen3 4B | 2.0.0 | 16/16 | 13/16 | 16/16 | 13/16 |
+| Qwen3 4B | 2.2.0 | 16/16 | 16/16 | 16/16 | 16/16 |
+
+Hai model cùng đúng nhãn từ 4/16 lên 16/16. Ca 06 đã đúng. Ca 12 Gemma trích định nghĩa MEMORY thay cho log tiếng Việt. Validator tính sai phần evidence và không tự sửa câu trả lời.
+
+### Đánh giá sau khi chốt prompt · [32 phản hồi gốc](fresh.json)
+
+Tám ca mới gồm hai ca mỗi nhãn, có tiếng Anh và tiếng Việt. Không dùng để sửa prompt.
+
+| Model | Prompt | Đúng nhãn | Đúng evidence | Đạt cả hai |
+|---|---|---:|---:|---:|
+| Gemma3 1B | 2.0.0 | 3/8 | 6/8 | 1/8 |
+| Gemma3 1B | 2.2.0 | 8/8 | 8/8 | 8/8 |
+| Qwen3 4B | 2.0.0 | 7/8 | 8/8 | 7/8 |
+| Qwen3 4B | 2.2.0 | 8/8 | 8/8 | 8/8 |
+
+Tập mới còn nhỏ. Cả hai cùng đúng nhãn từ 2/8 lên 8/8.
+
+### Vòng 3 · Phương án đã loại
+
+[Log 64 lượt](round3.json) · [3.0.0](../../G1/pe18/router.3.0.0.xml) · [3.1.0](../../G1/pe18/router.3.1.0.xml). Thay cả chỉ dẫn lẫn ví dụ so với vòng 2 khiến mức trùng nhãn few-shot chỉ còn 13/16. Chọn nhánh 2.2.0 cho bài nộp.
+
+### Tái kiểm tra từ thư mục gốc
+
+~~~powershell
+python P02/xray/compare.py --round4 --verify
+python P02/xray/compare.py --round4 --fresh --verify
+python P02/xray/compare.py --round3 --verify
+python P02/xray/compare.py --verify
+~~~
+
+Bỏ --verify để chạy lại bằng Ollama và ghi đè log tương ứng. Tham số và mã định danh model có trong từng JSON. Phần dưới lưu kết quả trước khi sửa.
+
 # P02 · Phân loại nhật ký huấn luyện XRayAI
 
 ## Vòng 2 · So sánh hai model trên cùng 16 log

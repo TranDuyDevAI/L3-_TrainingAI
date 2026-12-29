@@ -1,0 +1,398 @@
+{
+  "hashes": [
+    "a035a5a5d3ea28d31713b8a45be87eb7ab73508db314dddcacf59d6b959a7fc4",
+    "d90434143be561752a4655f611868f0d882439885c1f38b2724e1b67e6e03082",
+    "f6eb333547ec6978c7e5487da2d3d719faafda73a39f8eaf3d1b676dabd5aeb2",
+    "27673f3b09013ab8038f00326e0a9c6e7bed59d6d122326ca102e647468e132c",
+    "3e4175b41ea56a3b62378e3fc2f7fe11a4cca76abcfb864388330abc613f39b5",
+    "91a415135f84c75b00089c6391bcaf9ce3ef05cca2fa855180c149f1c239590c",
+    "be6aa2082551566b7cff78e0ecfbf2802396c3195474f96b72345daf4880d31a",
+    "e1d8e7996a376d8ab89baea1c0f7432d52df7cd7847da736e268b26d7d9198da",
+    "8d075233cd2c73ce3d1311718b56b58e3323bd72e374d6f05e09fefc4dd51ba9",
+    "1f22f1e6a7b1066f279dcb8b3e5dc10325fd17bb5df076982e652647be1f9cae",
+    "fac24b6295a191089b5a115d0b0e4aa6545f1868d4efe768ffc2eac6f2f4284b",
+    "cce2b39f47274737966d26b43e6e0920b5249ec35aebf0e890ad02e1f36c3b81",
+    "ddf8834fa978203fd1e0034802b234170402b1b12546302645604e595d7f743f",
+    "af1fe8c6a69b3cc817aad22aae96cbd6d7eee84e89e38dd28991468219671ca0",
+    "1d9c4abb1d925acd098e52b4a88d3775fa653219b8da6ef65e0c7ea73a076475",
+    "9469db6f9ae4d45593a3bd317b4242b373212f7affcc5fb68762bce55313ed03",
+    "a61bdd8549b078f9e8fc92b7ce686a0890156a055cbb188744bcfad00c9c5698",
+    "481afca85981107a783d09838676c066220421f6d9d604248ee8ddcfb75d4e01",
+    "435bfd1c63180ae5b25324e221ad082964489568d3c0f11406987136c1602c5e",
+    "4c7c2f7a2aecfdc3a149479532b518e1913f6fa48159ead3059df204de0b2f01",
+    "55083175099bf6ae22653c2478d861c9849b0b41a0713adde0e9535b36862a10",
+    "74de33a49af52c5f4f4a6e49595ce6e890695155bf68ac4969a34eb13e55faa4",
+    "1c792b4026539f489a1977dfd625a06619facc195cc6f9be1401c87b2ccd1362",
+    "14fe5edb5d9d0f804237639dfaa04bd73ff4020959aded01fa007dffb2f667b3",
+    "a1f8397ef86e7f97762bf3807d8df80fade137992d1cc5020ef8bc54e09159e7",
+    "795d062984f3eb60f22f8b4877c389e1e88e6395501d9d0bf74082c438af2a14",
+    "da507f018db59a5899422e035e3d6cbd7a48af6d986cd232c4d3805e8a332001",
+    "44c87687f5954a68a825dc9d5ef603fd16df7602f2e71630837d6ce15f783d68",
+    "a6bf497efb839e0771eb680f1df7bf845626536d20bf3328d1e6b2eed0e223cc",
+    "03e30032d480fd8790720812d9e0b49d347a5ca5cf9f8d2e8ca5736db5819892",
+    "4dfc3857ceaf13548c70a8d2f60166b674cca00d3cbd2174889cd62888b1f4a2",
+    "5950f880663ed46394c554c3b84d5e3b5d48a3bf834f4a440a9c485cea7407e1"
+  ],
+  "holdout": "cf8ea320e6fb817329b337e48f5f46a93daab2160abe94b3a4f2f67a095c2e20",
+  "versions": [
+    "3.0.0",
+    "3.1.0"
+  ],
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 128
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "evidence",
+      "label"
+    ],
+    "properties": {
+      "evidence": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string",
+        "enum": [
+          "SPLIT",
+          "MEMORY",
+          "LABEL",
+          "REVIEW"
+        ]
+      }
+    }
+  },
+  "digests": {
+    "gemma3:1b": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+    "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "answers": {
+    "gemma3:1b": [
+      [
+        {
+          "raw": "{\"evidence\": \"patient overlap across train and validation\", \"label\": \"LABEL\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"patient overlap across train and validation\",\"label\":\"SPLIT\"}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"CUDA out of memory at step 45\", \"label\": \"MEMORY\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"CUDA out of memory at step 45\",\"label\":\"MEMORY\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"unknown finding in metadata row 20\", \"label\": \"LABEL\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"unknown finding in metadata row 20\",\"label\":\"LABEL\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"validation AUROC decreased after epoch 9\", \"label\": \"LABEL\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"validation AUROC decreased after epoch 9\",\"label\":\"REVIEW\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"VRAM exhausted during backward pass\", \"label\": \"MEMORY\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"VRAM exhausted during backward pass\",\"label\":\"MEMORY\"}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"checkpoint saved after epoch 1\", \"label\": \"MEMORY\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"checkpoint saved after epoch 1\",\"label\":\"REVIEW\"}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"same subject in two partitions\", \"label\": \"MEMORY\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"same subject in two partitions\",\"label\":\"SPLIT\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"missing target for image B\", \"label\": \"LABEL\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"missing target for image B\",\"label\":\"SPLIT\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"loss plateau after 6 epochs\", \"label\": \"LABEL\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"loss plateau after 6 epochs\",\"label\":\"MEMORY\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"trùng bệnh nhân giữa hai tập\\n\\n\",\"label\": \"LABEL\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"trùng bệnh nhân giữa hai tập\",\"label\":\"SPLIT\"}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"nhãn không hợp lệ trong CSV\", \"label\": \"LABEL\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"nhãn không hợp lệ trong CSV\",\"label\":\"LABEL\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"hết bộ nhớ GPU khi chạy batch 8\", \"label\": \"MEMORY\" }",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"hết bộ nhớ GPU khi chạy batch 8\",\"label\":\"MEMORY\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"invalid label in training manifest\", \"label\": \"LABEL\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"invalid label in training manifest\",\"label\":\"LABEL\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"split leakage detected in audit\", \"label\": \"LABEL\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"split leakage detected in audit\",\"label\":\"LABEL\"}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"training finished normally\\n\\n}\",\n  \"label\": \"LABEL\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"training finished normally\",\"label\":\"REVIEW\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"GPU allocation failed requesting 256 MiB\",\"label\": \"MEMORY\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"GPU allocation failed requesting 256 MiB\",\"label\":\"MEMORY\" }",
+          "finish": "stop"
+        }
+      ]
+    ],
+    "qwen3:4b": [
+      [
+        {
+          "raw": "{\n  \"evidence\": \"patient overlap across train and validation\",\n  \"label\": \"SPLIT\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"patient overlap across train and validation\",\n  \"label\": \"SPLIT\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"CUDA out of memory at step 45\",\n  \"label\": \"MEMORY\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"CUDA out of memory at step 45\",\n  \"label\": \"MEMORY\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"unknown finding in metadata row 20\",\n  \"label\": \"REVIEW\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"unknown finding in metadata row 2:20\",\n  \"label\": \"LABEL\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"validation AUROC decreased after epoch 9\",\n  \"label\": \"REVIEW\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"validation AUROC decreased after epoch 9\",\n  \"label\": \"REVIEW\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"VRAM exhausted during backward pass\",\n  \"label\": \"MEMORY\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"VRAM exhausted during backward pass\",\n  \"label\": \"MEMORY\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"checkpoint saved after epoch 1\",\n  \"label\": \"REVIEW\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"checkpoint saved after epoch 1\",\n  \"label\": \"REVIEW\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"same subject in two partitions\",\n  \"label\": \"SPLIT\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"same subject in two partitions\",\n  \"label\": \"SPLIT\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"missing target for image B\",\n  \"label\": \"LABEL\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"missing target for image B\",\n  \"label\": \"LABEL\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"loss plateau after 6 epochs\",\n  \"label\": \"REVIEW\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"loss plateau after 6 epochs\",\n  \"label\": \"REVIEW\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"trùng bệnh nhân giữa hai tập\",\n  \"label\": \"SPLIT\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"trùng bệnh nhân giữa hai tập\",\n  \"label\": \"SPLIT\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"nhãn không hợp lệ trong CSV\",\n  \"label\": \"LABEL\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"nhãn không hợp lệ trong CSV\",\n  \"label\": \"LABEL\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"hết bộ nhớ GPU khi chạy batch 8\",\n  \"label\": \"MEMORY\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"hết bộ nhớ GPU khi chạy batch 8\",\n  \"label\": \"MEMORY\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"invalid label in training manifest\",\n  \"label\": \"LABEL\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"invalid label in training manifest\",\n  \"label\": \"LABEL\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"split leakage detected in audit\",\n  \"label\": \"SPLIT\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"split leakage detected in audit\",\n  \"label\": \"SPLIT\"\n  }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"training finished normally\",\n  \"label\": \"REVIEW\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"training finished normally\",\n  \"label\": \"REVIEW\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"GPU allocation failed requesting 256 MiB\",\n  \"label\": \"MEMORY\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"GPU allocation failed requesting 256 MiB\",\n  \"label\": \"MEMORY\"\n}",
+          "finish": "stop"
+        }
+      ]
+    ]
+  }
+}

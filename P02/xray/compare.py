@@ -11,20 +11,26 @@ from evaluate import definitions, render_xml, words
 
 HERE = Path(__file__).resolve().parent
 MODELS = ("gemma3:1b", "qwen3:4b")
-VERSIONS = ("2.0.0", "2.1.0")
+ROUND = 4 if "--round4" in sys.argv else 3 if "--round3" in sys.argv else 2
+VERSIONS = ("2.0.0", "2.2.0") if ROUND == 4 else (f"{ROUND}.0.0", f"{ROUND}.1.0")
 OPTIONS = dict(temperature=0, seed=42, num_predict=128)
 SCHEMA = dict(type="object", additionalProperties=False, required=["evidence", "label"],
               properties={"evidence": {"type": "string"},
                           "label": {"type": "string", "enum": list(definitions)}})
-FILE = HERE / "round2.json"
+FRESH = "--fresh" in sys.argv
+if FRESH and ROUND != 4:
+    raise ValueError("Use --round4 with --fresh")
+FILE = HERE / ("fresh.json" if FRESH else f"round{ROUND}.json")
 
 
 def prompts(log):
     variants = [render_xml("router", v, log=log).replace("\r\n", "\n") for v in VERSIONS]
-    for xml in variants:
+    for index, xml in enumerate(variants):
         if re.sub(r"<examples>.*?</examples>", "<examples></examples>", xml, flags=re.S) != variants[0]:
             raise ValueError("Unexpected change outside examples")
         pairs = ET.fromstring(xml).findall("examples/pair")
+        if len(pairs) != (0, 5 if ROUND >= 3 else 4)[index]:
+            raise ValueError("Wrong example count")
         for pair in pairs:
             if words(log) == words(pair.findtext("input")):
                 raise ValueError("Duplicate example")
@@ -44,9 +50,10 @@ def api(path, body=None):
 
 
 def main():
-    raw = (HERE / "holdout.csv").read_text(encoding="utf8")
+    raw = (HERE / ("fresh.csv" if FRESH else "holdout.csv")).read_text(encoding="utf8")
     digest = hashlib.sha256(raw.encode()).hexdigest()
-    if digest != "cf8ea320e6fb817329b337e48f5f46a93daab2160abe94b3a4f2f67a095c2e20":
+    expected = "8dd3f5d8c9782026afec7c2aa45c0a68658b7d2082b7f6936fb8e66f671e3bf0" if FRESH else "cf8ea320e6fb817329b337e48f5f46a93daab2160abe94b3a4f2f67a095c2e20"
+    if digest != expected:
         raise ValueError("Holdout changed")
     rows = list(csv.DictReader(raw.splitlines()))
     inputs = [prompts(row["log"]) for row in rows]
@@ -77,6 +84,8 @@ def main():
 
 def score(response, row):
     try:
+        if response.get("finish") != "stop":
+            return "INVALID", False, False
         obj = json.loads(response["raw"])
     except json.JSONDecodeError:
         return "INVALID", False, False
@@ -87,6 +96,8 @@ def score(response, row):
 
 
 def summarize(data, rows):
+    if data["options"] != OPTIONS or set(data["answers"]) != set(MODELS):
+        raise ValueError("Unexpected models or options")
     if data["schema"] != SCHEMA or tuple(data["versions"]) != VERSIONS:
         raise ValueError("Different schema or versions")
     columns = []

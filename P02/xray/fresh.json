@@ -1,0 +1,222 @@
+{
+  "hashes": [
+    "5b4b1917b5b8f392cb65c91f7c17e8298d55834e44f7a0a734ea757c6bf82885",
+    "bbe0af5fcb5accfce5cdde0c115674288cd74457fb9f9a43f8855917cf4ff89d",
+    "bd9da9807802c245f930dea556a642ce72b6b460d62568b8839d4b3ba468cb9d",
+    "2962417b84313d918410f561b62dbf15a29227f50971e61d972325869c4665e8",
+    "1a8dd1e7d1b2e1213e519475f69240c54fbbfc0f9d8085eda5520540864c7e24",
+    "6509c64b6271277975be5846503d6b37634ae6d4ee76181744e3bf633c8d1e6a",
+    "5a31ab898391027b295c2f147c49c14612ee5ad64aa5f4a17f6605686b22a556",
+    "52a2e361d7002e241b99436097986b12b653647947f3fb1faa1ffe6f03712245",
+    "4acf54abbc4a981cbc3b7476bb83dcd9b5e156084f0a6c908738c26362a24546",
+    "4a2159a5ac3a5208b70cca4563c325851d53d7f64ed728e46dd6e7fa0b7d42c1",
+    "63af14013a947d504f7646cf93a3d7aeb9d45e952c49755c55be0175df5da046",
+    "59f25ae1abe47c8f6df40783a533e21db9cdb7b5ac5887f43c1783524fa5b0d3",
+    "460ffe294a147155c52b3de70d02d98112a5e7456c1f0fd6eefa4c3295bfe742",
+    "f157c83689c542f4ffeef8741f51eb3c74605178326e80b1a0b46a1f258a4503",
+    "882987f80b759b74527b7a0eb59f9d593e5a710b791a450674dc2021daca939c",
+    "c48696c91dd432fd532ae83a8e17386ee71b0906d13c62099b2ca1038355ddbc"
+  ],
+  "holdout": "8dd3f5d8c9782026afec7c2aa45c0a68658b7d2082b7f6936fb8e66f671e3bf0",
+  "versions": [
+    "2.0.0",
+    "2.2.0"
+  ],
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 128
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "evidence",
+      "label"
+    ],
+    "properties": {
+      "evidence": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string",
+        "enum": [
+          "SPLIT",
+          "MEMORY",
+          "LABEL",
+          "REVIEW"
+        ]
+      }
+    }
+  },
+  "digests": {
+    "gemma3:1b": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+    "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "answers": {
+    "gemma3:1b": [
+      [
+        {
+          "raw": "{\"evidence\": \"<memory=insufficient GPU memory, CUDA allocation or VRAM failure, thiếu bộ nhớ.>\\nCUDA allocator could not reserve 512 MiB\", \"label\": \"MEMORY\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"CUDA allocator could not reserve 512 MiB\",\"label\":\"MEMORY\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"Patient 818 exists in both train and test\", \"label\": \"MEMORY\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"Patient 818 exists in both train and test\",\"label\":\"SPLIT\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"Validation loss improved at epoch 23\", \"label\": \"SPLIT\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"Validation loss improved at epoch 23\",\"label\":\"REVIEW\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"Target missing from sample 72\", \"label\": \"MEMORY\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"Target missing from sample 72\",\"label\":\"LABEL\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"Đã lưu trọng số sau vòng 15\", \"label\": \"MEMORY\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"Đã lưu trọng số sau vòng 15\",\"label\":\"REVIEW\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"MEMORY = insufficient GPU memory, CUDA allocation or VRAM failure, thiếu bộ nhớ.\", \"label\": \"MEMORY\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"Không còn đủ VRAM để xử lý ảnh\",\"label\":\"MEMORY\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"Nhãn bệnh ngoài danh sách cho phép\", \"label\": \"LABEL\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"Nhãn bệnh ngoài danh sách cho phép\",\"label\":\"LABEL\" }",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\"evidence\": \"Phát hiện trùng bệnh nhân ở tập train và test\", \"label\": \"REVIEW\"}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\"evidence\":\"Phát hiện trùng bệnh nhân ở tập train và test\",\"label\":\"SPLIT\" }",
+          "finish": "stop"
+        }
+      ]
+    ],
+    "qwen3:4b": [
+      [
+        {
+          "raw": "{\n  \"evidence\": \"CUDA allocator could not reserve 512 MiB\",\n  \"label\": \"MEMORY\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"CUDA allocator could not reserve 512 MiB\",\n  \"label\": \"MEMORY\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"Patient 818 exists in both train and test\",\n  \"label\": \"SPLIT\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"Patient 818 exists in both train and test\",\n  \"label\": \"SPLIT\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"Validation loss improved at epoch 23\",\n  \"label\": \"REVIEW\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"Validation loss improved at epoch 23\",\n  \"label\": \"REVIEW\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"Target missing from sample 72\",\n  \"label\": \"LABEL\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"Target missing from sample 72\",\n  \"label\": \"LABEL\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"Đã lưu trọng số sau vòng 15\",\n  \"label\": \"REVIEW\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"Đã lưu trọng số sau vòng 15\",\n  \"label\": \"REVIEW\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"Không còn đủ VRAM để xử lý ảnh\",\n  \"label\": \"LABEL\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"Không còn đủ VRAM để xử lý ảnh\",\n  \"label\": \"MEMORY\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"Nhãn bệnh ngoài danh sách cho phép\",\n  \"label\": \"LABEL\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"Nhãn bệnh ngoài danh sách cho phép\",\n  \"label\": \"LABEL\"\n}",
+          "finish": "stop"
+        }
+      ],
+      [
+        {
+          "raw": "{\n  \"evidence\": \"Phát hiện trùng bệnh nhân ở tập train và test\",\n  \"label\": \"SPLIT\"\n}",
+          "finish": "stop"
+        },
+        {
+          "raw": "{\n  \"evidence\": \"Phát hiện trùng bệnh nhân ở tập train và test\",\n  \"label\": \"SPLIT\"\n}",
+          "finish": "stop"
+        }
+      ]
+    ]
+  }
+}

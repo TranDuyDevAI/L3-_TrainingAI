@@ -10,7 +10,7 @@ from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent
-RELEASES = {("preflight", "1.0.0"), ("metrics", "1.0.0"),
+RELEASES = {("router", "2.2.0"), ("router", "3.0.0"), ("router", "3.1.0"), ("preflight", "1.0.0"), ("metrics", "1.0.0"),
             ("router", "1.0.0"), ("router", "1.1.0"), ("router", "2.0.0"), ("router", "2.1.0")}
 
 

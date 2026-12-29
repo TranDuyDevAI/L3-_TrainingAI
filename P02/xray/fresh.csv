@@ -1,0 +1,9 @@
+id,label,log
+F1,MEMORY,CUDA allocator could not reserve 512 MiB
+F2,SPLIT,Patient 818 exists in both train and test
+F3,REVIEW,Validation loss improved at epoch 23
+F4,LABEL,Target missing from sample 72
+F5,REVIEW,Đã lưu trọng số sau vòng 15
+F6,MEMORY,Không còn đủ VRAM để xử lý ảnh
+F7,LABEL,Nhãn bệnh ngoài danh sách cho phép
+F8,SPLIT,Phát hiện trùng bệnh nhân ở tập train và test
