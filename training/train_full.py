@@ -30,6 +30,7 @@ from torch.utils.data import DataLoader, TensorDataset
 from torchvision.models import densenet121
 
 import transfer
+import augmentation
 from monitor import Stage, clock
 from pilot import ROOT, DEVICE, SEED, SIZE, metrics
 from audit_nih import lines, audit
@@ -164,7 +165,12 @@ def main():
     parser.add_argument("--agent-choice", choices=list(agents.OPTIONS))
     parser.add_argument("--trial", type=int, choices=range(1, len(autotune.TRIALS)+1))
     parser.add_argument("--parent", type=int, default=0)
+    parser.add_argument("--augment", action="store_true", help="Separate ImageNet run with train-only intensity augmentation")
     args = parser.parse_args()
+    if args.augment:
+        if args.trial or args.refine or args.extend:
+            parser.error("Augmentation uses a separate transfer run")
+        args.transfer = True
     if args.agent_choice and not args.trial:
         parser.error("Agent selection requires a trial")
     if args.trial:
@@ -214,15 +220,26 @@ def main():
         if gate != {"decision": "READY", "issues": []}:
             raise ValueError(gate)
     print("READY | train", n, "| validation", len(y)-n, "| test excluded | overlap 0")
-    counts = y[:n].sum(0)
+    train_y = y[:n]
+    if args.augment:
+        folder = ROOT / "data" / ("transfer_smoke" if args.smoke else "transfer320")
+        if args.check and not (folder / (key + ".npy")).exists():
+            raise ValueError("Cache unavailable for read-only check")
+        if not args.check:
+            folder.mkdir(exist_ok=True, parents=True)
+        x = cache(paths, key, folder, size)
+        keep, quality = augmentation.clean(x, n, train_y)
+        train_y = train_y[keep]
+        print("Cache quality", quality)
+    counts = train_y.sum(0)
     if not args.smoke and (counts == 0).any():
         raise ValueError("Missing training class")
     if args.check and not (args.extend or args.refine or args.trial):
-        ids, effective, weights = plan(y[:n], SEED + 1, fraction)
+        ids, effective, weights = plan(train_y, SEED + 1, fraction)
         print("Epoch 1: label | original positives | sampled positives" + ("" if exp else " | pos_weight"))
         for label, old, new, weight in zip(LABELS, counts, effective, weights):
             print(f"{label:20} {int(old):6} {int(new):6}" + ("" if exp else f" {weight:.3f}"))
-        print("No Finding:", int((y[:n].sum(1) == 0).sum()), "->", int((y[:n][ids].sum(1) == 0).sum()))
+        print("No Finding:", int((train_y.sum(1) == 0).sum()), "->", int((train_y[ids].sum(1) == 0).sum()))
         print("Total draws", len(ids), "unique", ids.unique().numel(), "max repeats", ids.bincount().max().item())
         print("All-negative validation label accuracy:", 1-y[n:].mean().item())
         print("Validation positive counts:", y[n:].sum(0).int().tolist())
@@ -232,6 +249,9 @@ def main():
     if exp:
         out = ROOT / "data" / ("transfer_smoke" if args.smoke else "transfer320")
     cache_dir = out
+    if args.augment:
+        out = ROOT / "data" / ("augmented_clean_smoke" if args.smoke else "augmented320")
+
     if args.trial:
         out = autotune.folder(args.trial, args.smoke, bool(args.agent_choice))
     if args.refine:
@@ -250,6 +270,9 @@ def main():
     if exp:
         config.update(transfer=exp, weights="IMAGENET1K_V1", loss="ASL")
     patience = exp["patience"] if exp else 4
+    if args.augment:
+        config["augmentation"] = augmentation.POLICY
+        config["keep_hash"] = hashlib.sha256(keep.numpy().tobytes()).hexdigest()
     floor = 0 if exp else 10
     if args.trial:
         parent = autotune.folder(args.parent, args.smoke, bool(args.agent_choice))
@@ -321,17 +344,21 @@ def main():
     if len(history) == end:
         print("Already complete. See", out)
         return
-    x = cache(paths, key, cache_dir, size)
+    if not args.augment:
+        x = cache(paths, key, cache_dir, size)
     dataset = TensorDataset(x[:n], y[:n])
+    if args.augment:
+        (out / "quality.json").write_text(json.dumps(quality, indent=2))
+        dataset = torch.utils.data.Subset(dataset, keep.tolist())
     valid = DataLoader(TensorDataset(x[n:], y[n:]), batch_size=args.batch, pin_memory=True)
     best = max((h["macro_ap"] for h in history), default=-1)
     for epoch in range(len(history)+1, end+1):
         torch.manual_seed(SEED + epoch)
-        ids, effective, weights = plan(y[:n], SEED + epoch, fraction)
+        ids, effective, weights = plan(train_y, SEED + epoch, fraction)
         draws = len(ids)
         train = DataLoader(dataset, sampler=ids.tolist(), batch_size=args.batch, pin_memory=True)
         loss_fn = transfer.AsymmetricLoss(exp) if exp else nn.BCEWithLogitsLoss(pos_weight=weights.to(DEVICE))
-        print(f"Train: {n} unique images, {draws} draws, {len(train)} batches")
+        print(f"Train: {len(dataset)} unique images, {draws} draws, {len(train)} batches")
         initial = model.classifier.weight.detach().clone()
         torch.cuda.reset_peak_memory_stats()
         start = time.monotonic()
@@ -345,6 +372,8 @@ def main():
             for step, (batch, target) in enumerate(train, 1):
                 optimizer.zero_grad(set_to_none=True)
                 features = prepare(batch, True)
+                if args.augment:
+                    features = augmentation.enhance(features)
                 if normalize:
                     features = normalize(features)
                 with torch.autocast("cuda", dtype=torch.bfloat16):

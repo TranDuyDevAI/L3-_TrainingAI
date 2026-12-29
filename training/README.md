@@ -131,3 +131,13 @@ Mở Ollama với qwen3:4b đã tải và chạy AGENTS_320.bat sau REFINE_320. 
 4. Host giữ checkpoint tốt nhất theo Macro AP. Dừng theo cùng quy tắc AUTO_320 sau 3 vòng không tăng tích lũy 0,001 hoặc 6 cấu hình. Windows báo khi kết thúc hoặc lỗi. Không có đánh giá trên test trong vòng lặp.
 
 Trong data/agents320 xem status.json, plan1.json, trial1.log và trial1/review.json. Tạo STOP trong đó để tạm dừng sau epoch. Đổi tên STOP rồi mở lại launcher để tiếp tục. Kế hoạch và nhận xét được dùng lại khi đầu vào khớp. Để thử trên tập nhỏ có refine_smoke, chạy python -B training/autotune.py --agents --smoke trong môi trường train. Kết quả ở data/agents_smoke.
+
+## TRAIN_AUGMENT_320 · Làm sạch dữ liệu và tăng cường ảnh
+
+Chạy `TRAIN_AUGMENT_320.bat --check` để kiểm tra cache 320 hiện có. Mở `TRAIN_AUGMENT_320.bat` để fine-tune từ ImageNet theo config.yaml, ghi checkpoint vào data/augmented320 và resume từ last.pth của chính thư mục này. Đánh giá sau train bằng `python -B training/evaluate_thresholds.py --augment`. Không dùng lại trọng số đã học trên nhóm trùng từ các thí nghiệm cũ.
+
+[Quy tắc](augmentation.py) so sánh SHA-256 của pixel grayscale đã resize. Dừng nếu ảnh đồng màu, báo số ảnh có khoảng sáng dưới 16. Trong train, giữ một ảnh nếu cùng pixel và cùng nhãn, bỏ toàn bộ nhóm nhãn mâu thuẫn hoặc có mặt trong validation. Chỉ lọc chỉ mục lấy mẫu, không sửa ảnh và không đọc pixel test. Chưa phát hiện ảnh gần trùng. Danh sách giữ lại được kiểm tra bằng hash khi resume.
+
+Lần quét 320 ghi nhận 13 dòng lặp trong train, 4 nhóm mâu thuẫn nhãn và 1 nhóm chung với validation. Loại tổng cộng 18 dòng. Còn 77.682 ảnh, lấy mẫu thêm 10% thành 85.450 lượt, tối đa 3 lượt mỗi ảnh. Giữ nguyên 8.824 ảnh validation gồm 2 dòng lặp nội bộ. So sánh với lần cũ cần lưu ý thay đổi tập train.
+
+Sau biến đổi hình học và tương phản cũ, mỗi ảnh train có 65% khả năng áp dụng gamma 0,88–1,12 và dịch độ sáng tối đa 0,035 trên thang 0–1. Xác suất thêm nhiễu Gaussian độc lập 25%, độ lệch chuẩn 0,012. Giữ hướng trái phải và chuẩn hóa ImageNet như cũ. Không tăng cường validation. Chỉnh POLICY trước khi bắt đầu thí nghiệm mới.

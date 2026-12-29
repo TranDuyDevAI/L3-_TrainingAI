@@ -77,8 +77,9 @@ def main():
     mode.add_argument("--extended", action="store_true")
     mode.add_argument("--transfer", action="store_true")
     mode.add_argument("--refine", action="store_true")
+    mode.add_argument("--augment", action="store_true")
     args = parser.parse_args()
-    if args.refine:
+    if args.refine or args.augment:
         args.transfer = True
     os.chdir(ROOT)
     base = ROOT / "data/full4070"
@@ -87,6 +88,8 @@ def main():
         out = base = ROOT / "data/transfer320"
     if args.refine:
         out = ROOT / "data/refine320"
+    if args.augment:
+        out = ROOT / "data/augmented320"
     state = torch.load(out / "best.pth", weights_only=True, map_location="cpu")
     cfg = state["config"].get("transfer")
     if bool(cfg) != args.transfer:
