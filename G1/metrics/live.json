@@ -1,0 +1,39 @@
+[
+  {
+    "route": "lookup",
+    "lines": [
+      "a val_auc=0.87"
+    ],
+    "model": "qwen3:4b",
+    "think": true,
+    "tokens": 567,
+    "finish": "stop",
+    "answer": {
+      "status": "ok",
+      "evidence": [
+        "a val_auc=0.87"
+      ],
+      "value": 0.87
+    }
+  },
+  {
+    "route": "compare",
+    "lines": [
+      "a val_auc=0.71",
+      "b val_auc=0.79"
+    ],
+    "model": "qwen3:4b",
+    "think": true,
+    "tokens": 592,
+    "finish": "stop",
+    "answer": {
+      "status": "ok",
+      "evidence": [
+        "a val_auc=0.71",
+        "b val_auc=0.79"
+      ],
+      "value": 0.08
+    },
+    "audit": "<audit><thinking kind=\"verification\" rule=\"b-minus-a\">[\"a val_auc=0.71\", \"b val_auc=0.79\"]</thinking><answer>{\"status\": \"ok\", \"evidence\": [\"a val_auc=0.71\", \"b val_auc=0.79\"], \"value\": 0.08}</answer></audit>"
+  }
+]

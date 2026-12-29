@@ -1,3 +1,20 @@
+# Mục 9 · PE07 và PE08
+
+[24 phản hồi để chọn mức](ollama_results.json) · [Bộ chọn và gọi Ollama](route.py) · [Hai lượt chạy mới](live.json) · [Kiểm thử](test_route.py)
+
+Bộ chọn chấm lại từng phản hồi từ dữ liệu gốc, loại đầu ra bị cắt và kiểm tra đủ hai mức trên mỗi ca. Mỗi tác vụ ưu tiên số câu đúng, sau đó ít lỗi hơn, cuối cùng ít token sinh hơn. Không dùng điểm của bộ quy tắc để đặt mức cho Qwen3 4B.
+
+| Tác vụ | Tắt think | Bật think | Chọn | Ca mới sau khi chọn |
+|---|---|---|---|---|
+| lookup | 4/6 · 208 token | 5/6 · 5.240 token | Bật | 0,87 đúng · 567 token · không ghi XML |
+| compare | 1/6 · 240 token | 3/6 · 5.508 token | Bật | 0,79 − 0,71 = 0,08 đúng · 592 token · có XML |
+
+Hai tuyến được chấm riêng và cùng chọn bật theo tiêu chí trên. Bật think tốn khoảng 24 lần số token đầu ra trên tập chọn mức. Bốn ca chạm giới hạn 1.024 token. Hai lượt mới chỉ kiểm tra luồng áp dụng, chưa đủ để ước lượng độ chính xác tổng quát.
+
+Chỉ phép so sánh cần đối soát. Sau khi validator kiểm tra nguồn và phép trừ, host tạo thẻ `<thinking kind="verification" rule="b-minus-a">` chứa hai dòng nguồn và `<answer>` chứa JSON kết quả. Đây là bằng chứng do host tạo. Không lưu suy luận nội bộ của model.
+
+Chạy `python G1/metrics/route.py` với Ollama để áp dụng lựa chọn và làm mới live.json. Chạy `python -m unittest discover -s G1/metrics` để kiểm tra ngoại tuyến. Xem chi tiết tập chọn mức ở G1-09 bên dưới.
+
 # XRayAI · Đọc chỉ số validation từ nhật ký
 
 [Prompt, schema và kiểm tra](report.py) · [12 ca đánh giá và hai mức xử lý](evaluate.py) · [Kiểm thử](test_metrics.py)
