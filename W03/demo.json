@@ -1,0 +1,28 @@
+{
+  "id": "3f7f7f565c48bfc8553501c59824ea8e6d307cc8ea1daf4e0d36921a33de07c0",
+  "trace": "eee1a1e3a2a7472ea95a7c9c27d46a9a",
+  "mode": "single",
+  "created": 1798511646.3961432,
+  "status": "done",
+  "votes": [
+    {
+      "model": "qwen3:4b",
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "template": "router.2.2.0",
+      "sha256": "ccad0bdcecc33db1922e3df849111f1fac1c11522ce52dfef7bd284c5fdc9013",
+      "tokens": 385,
+      "attempts": 1,
+      "label": "MEMORY",
+      "evidence_verified": true,
+      "ms": 697
+    }
+  ],
+  "result": {
+    "route": "MEMORY",
+    "confidence": 1,
+    "next_check": "Inspect GPU memory",
+    "citation": "f1d2a6f21301d299f7a58dc16ed9dcc7bf55c822f6a79c84d2572fadc2509d99"
+  },
+  "tokens": 385,
+  "ms": 926
+}
