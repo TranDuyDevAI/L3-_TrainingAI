@@ -14,15 +14,15 @@ from train_full import (DEVICE, ROOT, LABELS, inventory, cache, prepare, nn, lin
                         densenet121, metrics)
 
 
-def tune(y, p):
+def tune(y, p, beta=1):
     thresholds = np.full(y.shape[1], 0.5)
     for j in range(y.shape[1]):
         if y[:, j].sum() < 30:
             continue
         grid = np.arange(1, 100) / 100
         guesses = p[:, j, None] >= grid
-        f1 = 2 * (guesses * y[:, j, None]).sum(0) / (guesses.sum(0) + y[:, j].sum())
-        thresholds[j] = grid[np.argmax(f1)]
+        fb = (1 + beta**2) * (guesses * y[:, j, None]).sum(0) / (guesses.sum(0) + beta**2 * y[:, j].sum())
+        thresholds[j] = grid[np.argmax(fb)]
     return thresholds
 
 
@@ -30,6 +30,44 @@ def score(y, guess):
     prec, rec, f1, _ = precision_recall_fscore_support(y, guess, average="macro", zero_division=0)
     return dict(macro_precision=float(prec), macro_recall=float(rec), macro_f1=float(f1),
                 label_accuracy=float((guess == y).mean()), exact_match=float((guess == y).all(1).mean()))
+
+
+def audit(y, p, groups, names):
+    if (p.shape != y.shape or len(names) != p.shape[1] or len(groups) != len(y)
+            or not np.isfinite(p).all() or not ((p >= 0) & (p <= 1)).all()
+            or not np.isin(y, [0, 1]).all()):
+        raise ValueError("Invalid scores or labels")
+    guesses = {"fixed": p >= .5, "grouped_oof": np.zeros_like(y, dtype=bool),
+               "f2_oof": np.zeros_like(y, dtype=bool)}
+    folds = []
+    seen = np.zeros(len(y), dtype=int)
+    for fit, held in GroupKFold(5).split(y, groups=groups):
+        if set(groups[fit]) & set(groups[held]):
+            raise ValueError("Group overlap")
+        seen[held] += 1
+        fold = dict(held_images=len(held), held_patients=len(set(groups[held])))
+        for key, beta in [("grouped_oof", 1), ("f2_oof", 2)]:
+            cut = tune(y[fit], p[fit], beta)
+            guesses[key][held] = p[held] >= cut
+            fold[key] = dict(zip(names, cut.tolist()))
+        folds.append(fold)
+    if not (seen == 1).all():
+        raise ValueError("Incomplete validation")
+    details = {}
+    for j, label in enumerate(names):
+        row = dict(positives=int(y[:, j].sum()))
+        for key, guess in guesses.items():
+            tp = int((guess[:, j] * y[:, j]).sum())
+            fp = int(guess[:, j].sum()) - tp
+            fn = row["positives"] - tp
+            row[key] = dict(tp=tp, fp=fp, fn=fn, precision=tp/max(tp+fp, 1),
+                            recall=tp/max(tp+fn, 1), f1=2*tp/max(2*tp+fp+fn, 1))
+        details[label] = row
+    return dict(images=len(y), patients=len(set(groups)), folds=folds, details=details,
+                **{key: score(y, guess) for key, guess in guesses.items()},
+                all_negative=score(y, np.zeros_like(y)),
+                candidate_thresholds=dict(zip(names, tune(y, p).tolist())),
+                candidate_f2=dict(zip(names, tune(y, p, 2).tolist())))
 
 
 @torch.inference_mode()
@@ -71,15 +109,8 @@ def main():
     p = torch.cat([model(normalize(prepare(b, False))).sigmoid().cpu() for b in x.split(cfg["batch_size"] if cfg else 32)]).numpy()
     ids = {r["Image Index"]: r["Patient ID"] for r in csv.DictReader(lines("Data_Entry_2017.csv"))}
     groups = np.array([ids[f.name] for f in paths[n:]])
-    pred = np.zeros_like(y, dtype=bool)
-    for fit, held in GroupKFold(5).split(y, groups=groups):
-        if set(groups[fit]) & set(groups[held]):
-            raise ValueError("Group overlap")
-        pred[held] = p[held] >= tune(y[fit], p[fit])
-    result = dict(epoch=state["epoch"], **metrics(y, p, LABELS), fixed=score(y, p >= .5),
-                  grouped_oof=score(y, pred), all_negative=score(y, np.zeros_like(y)),
-                  candidate_thresholds=dict(zip(LABELS, tune(y, p).tolist())))
-    print({k:v for k,v in result.items() if k not in ("per_label", "candidate_thresholds")})
+    result = dict(epoch=state["epoch"], **metrics(y, p, LABELS), **audit(y, p, groups, LABELS))
+    print({k:v for k,v in result.items() if k in ("epoch","fixed","grouped_oof","f2_oof","macro_ap","macro_auc","patients")})
     (out / "thresholds.json").write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
 
 
