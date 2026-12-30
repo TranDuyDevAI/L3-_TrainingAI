@@ -1,0 +1,14 @@
+{
+  "contract_id": "XR-320-01",
+  "status": "verified",
+  "best_trial": 3,
+  "max_trial_ap": 0.27638476881303425,
+  "best_ap": 0.27777256607035644,
+  "delta_pp": -0.138780,
+  "decision": "retain_incumbent",
+  "mismatches": [],
+  "evidence": {
+    "A01/snapshot.json": "cc41641aa826d4cdbc3be962501d19f24bde7090260b33c620e1dc4923f14b4a",
+    "A05/memory.json": "48a88ef0b9a97847640828489aa84b1a20a37791af5f70562a36a3df9dcbc757"
+  }
+}
