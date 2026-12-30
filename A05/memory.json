@@ -1,0 +1,10 @@
+{
+  "run": "AUTO_320",
+  "source": "A01/snapshot.json",
+  "stop": "plateau",
+  "trial_beats_best": "no",
+  "best_ap": 0.27777256607035644,
+  "max_trial_ap": 0.27638476881303425,
+  "best_epoch": 5,
+  "decision": "retain_incumbent"
+}
