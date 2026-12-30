@@ -1,0 +1,126 @@
+{
+  "mode": "plan",
+  "agent": {
+    "goal": "Explain why AUTO_320 stopped and check whether any trial beat the best AP.",
+    "turns": 3,
+    "tokens": 506,
+    "elapsed": 8.389253400004236,
+    "events": [
+      {
+        "turn": 1,
+        "model": "qwen3:4b",
+        "cap": 96,
+        "available": [
+          "summary",
+          "trials"
+        ],
+        "usage": [
+          91,
+          17
+        ],
+        "provider_stop": "stop",
+        "action": "summary",
+        "answer": "pending",
+        "stop_reason": "tool_use",
+        "tool_result": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        }
+      },
+      {
+        "turn": 2,
+        "model": "qwen3:4b",
+        "cap": 96,
+        "available": [
+          "trials"
+        ],
+        "usage": [
+          148,
+          18
+        ],
+        "provider_stop": "stop",
+        "action": "trials",
+        "answer": "pending",
+        "stop_reason": "tool_use",
+        "tool_result": [
+          0.27579332976905524,
+          0.2747575549742603,
+          0.27638476881303425
+        ]
+      },
+      {
+        "turn": 3,
+        "model": "qwen3:4b",
+        "cap": 96,
+        "available": [
+          "finish"
+        ],
+        "usage": [
+          214,
+          18
+        ],
+        "provider_stop": "stop",
+        "action": "finish",
+        "answer": "plateau",
+        "stop_reason": "end_turn"
+      }
+    ],
+    "facts": {
+      "summary": {
+        "status": "plateau",
+        "stale": 3,
+        "best_epoch": 5,
+        "best_ap": 0.27777256607035644
+      },
+      "trials": [
+        0.27579332976905524,
+        0.2747575549742603,
+        0.27638476881303425
+      ]
+    },
+    "feedback": "Read missing tool or finish. Do not repeat.",
+    "result": {
+      "reason": "plateau",
+      "best_epoch": 5,
+      "best_ap": 0.27777256607035644,
+      "max_trial_ap": 0.27638476881303425,
+      "source": "A01/snapshot.json"
+    },
+    "status": "done",
+    "reason": "verified",
+    "limits": {
+      "turns": 6,
+      "tokens": 12000,
+      "seconds": 180
+    }
+  },
+  "plan": {
+    "action": "export_report",
+    "target": "auto320_report.json",
+    "model": "qwen3:4b",
+    "evidence": {
+      "summary": {
+        "status": "plateau",
+        "stale": 3,
+        "best_epoch": 5,
+        "best_ap": 0.27777256607035644
+      },
+      "trials": [
+        0.27579332976905524,
+        0.2747575549742603,
+        0.27638476881303425
+      ]
+    },
+    "result": {
+      "reason": "plateau",
+      "best_epoch": 5,
+      "best_ap": 0.27777256607035644,
+      "max_trial_ap": 0.27638476881303425,
+      "source": "A01/snapshot.json"
+    }
+  },
+  "plan_id": "a4d1d79038ce5186f48aed0d3d709f082acd63f4063e267401e67250bc071274",
+  "status": "planned"
+}

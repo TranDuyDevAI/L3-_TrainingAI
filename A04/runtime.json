@@ -1,0 +1,8 @@
+{
+  "controller": "A01.loop",
+  "model": "qwen3:4b",
+  "limits": {"turns": 6, "tokens": 12000, "seconds": 180},
+  "default_mode": "plan",
+  "model_tools": {"summary": "read", "trials": "read"},
+  "host_only": {"export_report": "execute_with_approval_create_only"}
+}
