@@ -1,18 +1,38 @@
 # O01 · Điều phối phân tích AUTO_320
 
-[Controller](controller.py) · [Trace từng tuyến](routes.json) · [Đối chứng với một lần gọi](../O03/results.json) · [Giới hạn](../O02/README.md) · [Cách chấm](../O03/README.md)
+**[Code điều phối](controller.py) · [Log một phiên chia việc cho hai worker](routes.json#L187) · [Toàn bộ trình tự thử nghiệm](routes.json) · [Kiểm thử](test_routes.py)**
 
-## Lựa chọn kiến trúc
+## Thử routing đơn trước
 
-Yêu cầu đơn có đường đi cố định. Router nhận tên tác vụ và chỉ gọi một worker để tiết kiệm token. Với yêu cầu tổng hợp, host Python lập danh sách hai worker từ [A07](../A07/delegate.py), chia ngữ cảnh rồi gộp các câu trả lời qua bộ chấm. Kết quả vòng trước quyết định worker nào cần sửa. Danh sách worker đóng giúp giới hạn tài nguyên và ngăn điều phối đệ quy. Dùng một worker tại một thời điểm để giới hạn tải lên máy chạy Ollama.
+[Demo](demo.py) chạy trên cùng một [snapshot](../A01/snapshot.json) với Qwen3:4b qua Ollama. Mỗi tuyến có step, trace_id và started_utc. Có thể kiểm tra thứ tự trực tiếp trong log.
 
-|Tuyến|Worker và dữ liệu|Đầu ra|
-|---|---|---|
-|status|stop_reader đọc status và stale|reason|
-|ranking|trial_ranker đọc số thứ tự và điểm AP đã đổi thang|trial đánh số từ 1|
-|review|Cả hai nhận yêu cầu riêng|Hai trường đã kiểm chứng, hoặc phần hợp lệ|
-|Khác|Không gọi model|escalate|
+|Bước|Tuyến|Worker thực thi|Kết quả|Token|
+|---|---|---|---|---:|
+|1|status|stop_reader|plateau|56|
+|2|ranking|trial_ranker|Lượt 3|109|
+|3|unknown|Không gọi model|escalate|0|
+|4|review|stop_reader rồi trial_ranker|plateau và lượt 3|165|
 
-Mỗi claim giữ tên worker, câu trả lời và đường dẫn JSON trong dữ liệu đầu vào. Với [snapshot gốc](../A01/snapshot.json), trạng thái là plateau và lượt 3 có Macro AP cao nhất trong ba lần thử. Host không tự điền phần còn thiếu. Khi không có kết quả đáng tin cậy, host trả escalate.
+Routing theo tên tác vụ đủ đáp ứng câu hỏi đơn và tránh gọi worker thừa. Khi cần cả hai kết quả, host chia ngữ cảnh, dùng chung ngân sách và chỉ yêu cầu sửa phần sai. Cách này cho phép giữ phần đã xác minh khi worker còn lại lỗi. Hai worker chạy tuần tự để hạn chế tải GPU.
 
-Chạy từ gốc repo với Ollama và qwen3:4b bằng `python -B -m O01.demo`. Dùng `python -B -m O03.evaluate` để chạy tuyến review và đối chứng.
+## Đọc log review
+
+- plan liệt kê hai worker. assignments ghi nhiệm vụ, tên trường đầu vào, đầu ra và vòng giao việc.
+- stop_reader đọc status và stale. trial_ranker nhận các điểm AP đã đổi thang từ [A07](../A07/delegate.py). claims gắn mỗi câu trả lời với nguồn /summary/status hoặc /trials/2 (chỉ số từ 0).
+- summary chỉ gộp kết quả đã qua [bộ chấm](../O03/grader.py). AUTO_320 dừng ở trạng thái plateau và lượt 3 có Macro AP cao nhất trong ba lượt thử. Phiên này đạt verified sau hai lần gọi, không retry. Xem budget.events để đối chiếu token và độ trễ.
+- Nếu một nhánh lỗi, summary chỉ chứa phần đã xác minh và trạng thái là partial. Nếu không có phần hợp lệ, host trả escalate.
+
+## Giới hạn cứng
+
+MAX_WORKERS = 2 giới hạn số worker trong một kế hoạch. Cấu hình [fanout](../O02/budget.py) chỉ có thể hạ trần hiệu dụng. concurrency = 1 giới hạn số lời gọi đồng thời. Test đưa worker thứ ba vào kế hoạch và đặt fanout = 99 vẫn nhận capacity trước khi gọi model. Test khác xác nhận fanout = 1 chặn kế hoạch hai worker. Các ca ép giới hạn là kiểm thử ngoại tuyến.
+
+## Tái hiện từ thư mục gốc
+
+Lệnh đầu cập nhật log và cần Ollama có qwen3:4b. Lệnh thứ hai kiểm tra log và các tình huống biên ngoại tuyến.
+
+~~~powershell
+python -B -m O01.demo
+python -B -m unittest discover -s O01 -v
+~~~
+
+[Đối chứng một lần gọi ở O03](../O03/results.json) là thử nghiệm riêng.

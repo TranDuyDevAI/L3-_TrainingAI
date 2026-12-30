@@ -4,6 +4,7 @@ from A07.delegate import split
 from O02.budget import Budget
 from O03.grader import check, grade
 
+MAX_WORKERS = 2
 ROUTES = {"status": ["stop_reader"], "ranking": ["trial_ranker"],
           "review": ["stop_reader", "trial_ranker"]}
 
@@ -12,6 +13,8 @@ def plan_for(route, data):
     if route not in ROUTES:
         raise ValueError("unknown_route")
     jobs = ROUTES[route]
+    if not 1 <= len(jobs) <= MAX_WORKERS or len(set(jobs)) != len(jobs):
+        raise ValueError("capacity")
     summary = data.get("summary", {})
     trials = data.get("trials")
     if "stop_reader" in jobs and (summary.get("status") not in ("budget", "failed", "plateau")
@@ -24,6 +27,8 @@ def plan_for(route, data):
                   trials=trials if "trial_ranker" in jobs else [0])
     specs = split(scoped)
     specs["stop_reader"]["task"] = "Copy the exact value of status into reason. Ignore stale."
+    if not set(jobs) <= specs.keys():
+        raise ValueError("unknown_worker")
     return {key: specs[key] for key in jobs}
 
 
@@ -32,15 +37,20 @@ def run(data, route="review", budget=None):
     claims, rounds, errors = {}, [], {}
     try:
         plan = plan_for(route, data)
-        if len(plan) > budget.cfg["fanout"] or budget.cfg["concurrency"] != 1:
+        if (type(budget.cfg["fanout"]) is not int
+                or not 1 <= len(plan) <= min(MAX_WORKERS, budget.cfg["fanout"])
+                or budget.cfg["concurrency"] != 1):
             raise ValueError("capacity")
     except (ValueError, AttributeError, TypeError) as exc:
         return dict(status="escalate", reason=str(exc), claims={}, budget=budget.report())
+    assignments = []
     pending = dict(plan)
     previous = -1
     for number in range(1, 4):
         feedback = {}
         for name, spec in list(pending.items()):
+            assignments.append(dict(round=number, worker=name, task=spec["task"],
+                                    inputs=list(spec["context"]), output=spec["output_schema"]["required"]))
             value, error = budget.call(name, spec)
             if error:
                 errors[name] = error
@@ -72,5 +82,7 @@ def run(data, route="review", budget=None):
     else:
         reason = "round_limit"
     status = "verified" if reason == "accepted" else ("partial" if claims else "escalate")
+    summary = {key: value for claim in claims.values() for key, value in claim["answer"].items()}
     return dict(status=status, reason=reason, plan=list(plan), claims=claims,
+                assignments=assignments, summary=summary,
                 errors=errors, rounds=rounds, budget=budget.report())
