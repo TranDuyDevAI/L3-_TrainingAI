@@ -1,0 +1,48 @@
+{
+  "scope": "temporary A02 copies",
+  "events": [
+    {
+      "request": {
+        "tool": "inspect",
+        "target": "best.json"
+      },
+      "result": {
+        "rule": "allow",
+        "reason": "read_only",
+        "executed": true,
+        "is_error": false,
+        "sha256": "6d2be053f225b28034edd3436239ba45e82e43e4ff9430eb85a142c8bc8b6aa3"
+      },
+      "before": "6d2be053f225b28034edd3436239ba45e82e43e4ff9430eb85a142c8bc8b6aa3",
+      "after": "6d2be053f225b28034edd3436239ba45e82e43e4ff9430eb85a142c8bc8b6aa3"
+    },
+    {
+      "request": {
+        "tool": "delete",
+        "target": "best.json"
+      },
+      "result": {
+        "rule": "deny",
+        "reason": "protected_checkpoint",
+        "executed": false,
+        "is_error": true
+      },
+      "before": "6d2be053f225b28034edd3436239ba45e82e43e4ff9430eb85a142c8bc8b6aa3",
+      "after": "6d2be053f225b28034edd3436239ba45e82e43e4ff9430eb85a142c8bc8b6aa3"
+    },
+    {
+      "request": {
+        "tool": "delete",
+        "target": "draft.json"
+      },
+      "result": {
+        "rule": "ask",
+        "reason": "human_approval_required",
+        "executed": false,
+        "is_error": true
+      },
+      "before": "af87989fae33f4c4d0492625fe1e71a329ba0d3d9433b037f5e58921e278082b",
+      "after": "af87989fae33f4c4d0492625fe1e71a329ba0d3d9433b037f5e58921e278082b"
+    }
+  ]
+}
