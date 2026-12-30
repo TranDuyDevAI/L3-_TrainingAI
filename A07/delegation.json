@@ -1,0 +1,89 @@
+{
+  "trace_id": "3059b89e40c742e493b26994c0ff52b9",
+  "source": "A01/snapshot.json",
+  "model": "qwen3:4b",
+  "children": {
+    "stop_reader": {
+      "assignment": {
+        "task": "Extract the logged termination status.",
+        "context": {
+          "status": "plateau",
+          "stale": 3
+        },
+        "output_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reason"
+          ],
+          "properties": {
+            "reason": {
+              "type": "string",
+              "enum": [
+                "plateau",
+                "budget",
+                "failed"
+              ]
+            }
+          }
+        }
+      },
+      "answer": {
+        "reason": "plateau"
+      },
+      "start_ns": 994500,
+      "end_ns": 1622710400
+    },
+    "trial_ranker": {
+      "assignment": {
+        "task": "Choose the trial with the highest integer score. Return its trial number. First wins ties.",
+        "context": {
+          "ap_per_100000": [
+            {
+              "trial": 1,
+              "score": 27579
+            },
+            {
+              "trial": 2,
+              "score": 27476
+            },
+            {
+              "trial": 3,
+              "score": 27638
+            }
+          ]
+        },
+        "output_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "trial"
+          ],
+          "properties": {
+            "trial": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        }
+      },
+      "answer": {
+        "trial": 3
+      },
+      "start_ns": 2190400,
+      "end_ns": 1267608300
+    }
+  },
+  "join_ns": 1623131500,
+  "verified_result": {
+    "reason": "plateau",
+    "best_trial": 3,
+    "trial_ap": 0.27638476881303425,
+    "best_ap": 0.27777256607035644,
+    "decision": "retain_incumbent"
+  }
+}
