@@ -1,0 +1,309 @@
+{
+  "model": "qwen3:4b",
+  "missing_model_name": "o02-missing-demo:latest",
+  "source": "A01/snapshot.json",
+  "runs": {
+    "missing_model": {
+      "status": "partial",
+      "reason": "worker_failure",
+      "plan": [
+        "stop_reader",
+        "trial_ranker"
+      ],
+      "claims": {
+        "stop_reader": {
+          "worker": "stop_reader",
+          "answer": {
+            "reason": "plateau"
+          },
+          "evidence": "/summary/status"
+        }
+      },
+      "assignments": [
+        {
+          "round": 1,
+          "worker": "stop_reader",
+          "task": "Copy the exact value of status into reason. Ignore stale.",
+          "inputs": [
+            "status",
+            "stale"
+          ],
+          "output": [
+            "reason"
+          ]
+        },
+        {
+          "round": 1,
+          "worker": "trial_ranker",
+          "task": "Choose the trial with the highest integer score. Return its trial number. First wins ties.",
+          "inputs": [
+            "ap_per_100000"
+          ],
+          "output": [
+            "trial"
+          ]
+        }
+      ],
+      "summary": {
+        "reason": "plateau"
+      },
+      "errors": {
+        "trial_ranker": "404"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "rubric": {
+            "accuracy": 30.0,
+            "coverage": 0,
+            "evidence": 7.5,
+            "score": 37.5
+          },
+          "feedback": {}
+        }
+      ],
+      "budget": {
+        "limits": {
+          "seconds": 60,
+          "call_seconds": 20,
+          "steps": 6,
+          "tokens": 6000,
+          "credits": 7200,
+          "retries": 1,
+          "fanout": 2,
+          "concurrency": 1
+        },
+        "steps": 2,
+        "charged_tokens": 476,
+        "credits": 551,
+        "retries": 0,
+        "events": [
+          {
+            "worker": "stop_reader",
+            "attempt": 1,
+            "circuit": "closed",
+            "ms": 1877.95,
+            "usage": [
+              45,
+              11
+            ]
+          },
+          {
+            "worker": "trial_ranker",
+            "attempt": 1,
+            "circuit": "closed",
+            "ms": 230.26,
+            "reserved": 420,
+            "error": 404,
+            "category": "permanent"
+          }
+        ],
+        "elapsed_ms": 2108.5
+      }
+    },
+    "injected_timeout": {
+      "status": "verified",
+      "reason": "accepted",
+      "plan": [
+        "stop_reader",
+        "trial_ranker"
+      ],
+      "claims": {
+        "stop_reader": {
+          "worker": "stop_reader",
+          "answer": {
+            "reason": "plateau"
+          },
+          "evidence": "/summary/status"
+        },
+        "trial_ranker": {
+          "worker": "trial_ranker",
+          "answer": {
+            "trial": 3
+          },
+          "evidence": "/trials/2"
+        }
+      },
+      "assignments": [
+        {
+          "round": 1,
+          "worker": "stop_reader",
+          "task": "Copy the exact value of status into reason. Ignore stale.",
+          "inputs": [
+            "status",
+            "stale"
+          ],
+          "output": [
+            "reason"
+          ]
+        },
+        {
+          "round": 1,
+          "worker": "trial_ranker",
+          "task": "Choose the trial with the highest integer score. Return its trial number. First wins ties.",
+          "inputs": [
+            "ap_per_100000"
+          ],
+          "output": [
+            "trial"
+          ]
+        }
+      ],
+      "summary": {
+        "reason": "plateau",
+        "trial": 3
+      },
+      "errors": {},
+      "rounds": [
+        {
+          "round": 1,
+          "rubric": {
+            "accuracy": 60.0,
+            "coverage": 25,
+            "evidence": 15.0,
+            "score": 100.0
+          },
+          "feedback": {}
+        }
+      ],
+      "budget": {
+        "limits": {
+          "seconds": 60,
+          "call_seconds": 20,
+          "steps": 6,
+          "tokens": 6000,
+          "credits": 7200,
+          "retries": 1,
+          "fanout": 2,
+          "concurrency": 1
+        },
+        "steps": 3,
+        "charged_tokens": 585,
+        "credits": 672,
+        "retries": 1,
+        "events": [
+          {
+            "worker": "stop_reader",
+            "attempt": 1,
+            "circuit": "closed",
+            "ms": 463.64,
+            "usage": [
+              45,
+              11
+            ]
+          },
+          {
+            "worker": "trial_ranker",
+            "attempt": 1,
+            "circuit": "closed",
+            "ms": 0.01,
+            "reserved": 420,
+            "error": "timeout",
+            "category": "transient",
+            "wait_seconds": 0.22496998399723137
+          },
+          {
+            "worker": "trial_ranker",
+            "attempt": 2,
+            "circuit": "closed",
+            "ms": 565.41,
+            "usage": [
+              97,
+              12
+            ]
+          }
+        ],
+        "elapsed_ms": 1254.48
+      }
+    },
+    "one_step": {
+      "status": "partial",
+      "reason": "worker_failure",
+      "plan": [
+        "stop_reader",
+        "trial_ranker"
+      ],
+      "claims": {
+        "stop_reader": {
+          "worker": "stop_reader",
+          "answer": {
+            "reason": "plateau"
+          },
+          "evidence": "/summary/status"
+        }
+      },
+      "assignments": [
+        {
+          "round": 1,
+          "worker": "stop_reader",
+          "task": "Copy the exact value of status into reason. Ignore stale.",
+          "inputs": [
+            "status",
+            "stale"
+          ],
+          "output": [
+            "reason"
+          ]
+        },
+        {
+          "round": 1,
+          "worker": "trial_ranker",
+          "task": "Choose the trial with the highest integer score. Return its trial number. First wins ties.",
+          "inputs": [
+            "ap_per_100000"
+          ],
+          "output": [
+            "trial"
+          ]
+        }
+      ],
+      "summary": {
+        "reason": "plateau"
+      },
+      "errors": {
+        "trial_ranker": "steps_budget"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "rubric": {
+            "accuracy": 30.0,
+            "coverage": 0,
+            "evidence": 7.5,
+            "score": 37.5
+          },
+          "feedback": {}
+        }
+      ],
+      "budget": {
+        "limits": {
+          "seconds": 60,
+          "call_seconds": 20,
+          "steps": 1,
+          "tokens": 6000,
+          "credits": 7200,
+          "retries": 1,
+          "fanout": 2,
+          "concurrency": 1
+        },
+        "steps": 1,
+        "charged_tokens": 56,
+        "credits": 67,
+        "retries": 0,
+        "events": [
+          {
+            "worker": "stop_reader",
+            "attempt": 1,
+            "circuit": "closed",
+            "ms": 441.13,
+            "usage": [
+              45,
+              11
+            ]
+          }
+        ],
+        "elapsed_ms": 441.26
+      }
+    }
+  }
+}

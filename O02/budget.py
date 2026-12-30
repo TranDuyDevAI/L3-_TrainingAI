@@ -14,6 +14,15 @@ MODEL = "qwen3:4b"
 LIMITS = dict(seconds=60, call_seconds=20, steps=6, tokens=6000,
               credits=7200, retries=1, fanout=2, concurrency=1)
 CAP = 64
+READ_ONLY = frozenset({"stop_reader", "trial_ranker", "single"})
+
+
+def classify(error):
+    if error in (429, "timeout", "connection") or (type(error) is int and 500 <= error <= 599):
+        return "transient"
+    if type(error) is int and 400 <= error <= 499:
+        return "permanent"
+    return "invalid_response"
 
 
 def request(body, timeout):
@@ -24,8 +33,10 @@ def request(body, timeout):
             obj = json.load(response)
     except HTTPError as exc:
         return dict(error=exc.code, retry_after=exc.headers.get("Retry-After"))
-    except (TimeoutError, URLError):
+    except TimeoutError:
         return dict(error="timeout")
+    except URLError as exc:
+        return dict(error="timeout" if isinstance(exc.reason, TimeoutError) else "connection")
     if obj.get("done_reason") != "stop":
         return dict(error="incomplete")
     return dict(text=obj["response"], usage=[obj["prompt_eval_count"], obj["eval_count"]])
@@ -74,6 +85,7 @@ class Breakers:
 class Budget:
     def __init__(self, backend=local, breakers=None, **limits):
         self.cfg = dict(LIMITS, **limits)
+        self.cfg["retries"] = min(LIMITS["retries"], self.cfg["retries"])
         self.backend = backend
         self.breakers = breakers or Breakers()
         self.start = time.monotonic()
@@ -88,7 +100,17 @@ class Budget:
                     credits=self.credits, retries=self.retries, events=self.events,
                     elapsed_ms=round(1000 * (time.monotonic() - self.start), 2))
 
+    def capacity_error(self, reserve):
+        for key, need in (("steps", len(self.events)+1), ("tokens", self.tokens+reserve),
+                          ("credits", self.credits+reserve+CAP)):
+            if need > self.cfg[key]:
+                return key + "_budget"
+        return None
+
     def call(self, worker, spec):
+        if worker not in READ_ONLY:
+            return None, "operation_denied"
+        attempt = 0
         prompt = spec["task"] + " Return JSON only. /no_think\n" + json.dumps(spec["context"])
         body = dict(model=MODEL, stream=False, think=False, prompt=prompt,
                     format=spec["output_schema"], options=dict(seed=42, temperature=0, num_predict=CAP))
@@ -97,16 +119,26 @@ class Budget:
             circuit = self.breakers.state(worker)
             if circuit == "open":
                 return None, "circuit_open"
-            for key, need in (("steps", len(self.events)+1), ("tokens", self.tokens+reserve),
-                              ("credits", self.credits+reserve+CAP)):
-                if need > self.cfg[key]:
-                    return None, key + "_budget"
+            blocked = self.capacity_error(reserve)
+            if blocked:
+                return None, blocked
             timeout = min(self.remaining(), self.cfg["call_seconds"])
             if timeout <= 0:
                 return None, "deadline"
             started = time.monotonic()
-            result = self.backend(body, timeout)
-            event = dict(worker=worker, circuit=circuit, ms=round((time.monotonic()-started)*1000, 2))
+            if attempt:
+                self.retries += 1
+            attempt += 1
+            try:
+                result = self.backend(body, timeout)
+            except TimeoutError:
+                result = dict(error="timeout")
+            except ConnectionError:
+                result = dict(error="connection")
+            if not isinstance(result, dict):
+                result = dict(error="invalid_response")
+            event = dict(worker=worker, attempt=attempt, circuit=circuit,
+                         ms=round((time.monotonic()-started)*1000, 2))
             self.events.append(event)
             usage = result.get("usage")
             if (isinstance(usage, list) and len(usage) == 2
@@ -120,7 +152,9 @@ class Budget:
                 event["reserved"] = reserve
                 result.setdefault("error", "missing_usage")
             error = result.get("error")
-            transient = error in (429, "timeout") or (type(error) is int and 500 <= error <= 599)
+            transient = classify(error) == "transient"
+            if error:
+                event.update(error=error, category=classify(error))
             self.breakers.record(worker, transient)
             if self.remaining() <= 0 or self.tokens > self.cfg["tokens"] or self.credits > self.cfg["credits"]:
                 return None, "budget_exhausted"
@@ -129,14 +163,17 @@ class Budget:
                     return json.loads(result["text"]), None
                 except (ValueError, TypeError, KeyError):
                     return None, "invalid_json"
-            event["error"] = error
             if not transient or self.retries >= self.cfg["retries"]:
                 return None, str(error)
+            blocked = self.capacity_error(reserve)
+            if blocked:
+                return None, blocked
+            if self.breakers.state(worker) == "open":
+                return None, "circuit_open"
             delay = retry_delay(result.get("retry_after"), self.retries)
             if delay >= self.remaining():
                 return None, "retry_after_deadline"
             event["wait_seconds"] = delay
-            self.retries += 1
             time.sleep(delay)
 
 
