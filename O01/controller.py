@@ -1,0 +1,76 @@
+"""Route a known query or coordinate a composite AUTO_320 review."""
+import math
+from A07.delegate import split
+from O02.budget import Budget
+from O03.grader import check, grade
+
+ROUTES = {"status": ["stop_reader"], "ranking": ["trial_ranker"],
+          "review": ["stop_reader", "trial_ranker"]}
+
+
+def plan_for(route, data):
+    if route not in ROUTES:
+        raise ValueError("unknown_route")
+    jobs = ROUTES[route]
+    summary = data.get("summary", {})
+    trials = data.get("trials")
+    if "stop_reader" in jobs and (summary.get("status") not in ("budget", "failed", "plateau")
+                                  or type(summary.get("stale")) is not int or summary["stale"] < 0):
+        raise ValueError("invalid_summary")
+    if "trial_ranker" in jobs and (not isinstance(trials, list) or not 1 <= len(trials) <= 100
+            or any(type(x) not in (int, float) or not math.isfinite(x) or not 0 <= x <= 1 for x in trials)):
+        raise ValueError("invalid_trials")
+    scoped = dict(summary=summary if "stop_reader" in jobs else dict(status="", stale=0),
+                  trials=trials if "trial_ranker" in jobs else [0])
+    specs = split(scoped)
+    specs["stop_reader"]["task"] = "Copy the exact value of status into reason. Ignore stale."
+    return {key: specs[key] for key in jobs}
+
+
+def run(data, route="review", budget=None):
+    budget = budget or Budget()
+    claims, rounds, errors = {}, [], {}
+    try:
+        plan = plan_for(route, data)
+        if len(plan) > budget.cfg["fanout"] or budget.cfg["concurrency"] != 1:
+            raise ValueError("capacity")
+    except (ValueError, AttributeError, TypeError) as exc:
+        return dict(status="escalate", reason=str(exc), claims={}, budget=budget.report())
+    pending = dict(plan)
+    previous = -1
+    for number in range(1, 4):
+        feedback = {}
+        for name, spec in list(pending.items()):
+            value, error = budget.call(name, spec)
+            if error:
+                errors[name] = error
+                del pending[name]
+                continue
+            claim, problem = check(name, value, data)
+            if problem:
+                if name == "stop_reader":
+                    problem = "Read only this status field and copy its value unchanged into reason."
+                feedback[name] = problem
+                pending[name] = dict(plan[name], task=plan[name]["task"] + " " + problem)
+                if name == "stop_reader":
+                    pending[name]["context"] = {"status": data["summary"]["status"]}
+            else:
+                claims[name] = claim
+                del pending[name]
+        rubric = grade(plan, claims)
+        rounds.append(dict(round=number, rubric=rubric, feedback=feedback))
+        if rubric["score"] >= 95:
+            reason = "accepted"
+            break
+        if not pending:
+            reason = "worker_failure"
+            break
+        if rubric["score"] <= previous:
+            reason = "no_improvement"
+            break
+        previous = rubric["score"]
+    else:
+        reason = "round_limit"
+    status = "verified" if reason == "accepted" else ("partial" if claims else "escalate")
+    return dict(status=status, reason=reason, plan=list(plan), claims=claims,
+                errors=errors, rounds=rounds, budget=budget.report())

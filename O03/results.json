@@ -1,0 +1,667 @@
+{
+  "model": "qwen3:4b",
+  "totals": {
+    "baseline": {
+      "correct": 4,
+      "steps": 5,
+      "charged_tokens": 624,
+      "credits": 711,
+      "elapsed_ms": 4266.47
+    },
+    "orchestrated": {
+      "correct": 5,
+      "steps": 10,
+      "charged_tokens": 802,
+      "credits": 910,
+      "elapsed_ms": 4756.27
+    }
+  },
+  "cases": [
+    {
+      "name": "AUTO_320",
+      "data": {
+        "summary": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        },
+        "trials": [
+          0.27579332976905524,
+          0.2747575549742603,
+          0.27638476881303425
+        ]
+      },
+      "gold": {
+        "reason": "plateau",
+        "trial": 3
+      },
+      "baseline": {
+        "answer": {
+          "reason": "plateau",
+          "trial": 1
+        },
+        "error": null,
+        "budget": {
+          "limits": {
+            "seconds": 60,
+            "call_seconds": 20,
+            "steps": 6,
+            "tokens": 6000,
+            "credits": 7200,
+            "retries": 1,
+            "fanout": 2,
+            "concurrency": 1
+          },
+          "steps": 1,
+          "charged_tokens": 187,
+          "credits": 205,
+          "retries": 0,
+          "events": [
+            {
+              "worker": "single",
+              "circuit": "closed",
+              "ms": 2022.03,
+              "usage": [
+                169,
+                18
+              ]
+            }
+          ],
+          "elapsed_ms": 2022.13
+        }
+      },
+      "orchestrated": {
+        "status": "verified",
+        "reason": "accepted",
+        "plan": [
+          "stop_reader",
+          "trial_ranker"
+        ],
+        "claims": {
+          "stop_reader": {
+            "worker": "stop_reader",
+            "answer": {
+              "reason": "plateau"
+            },
+            "evidence": "/summary/status"
+          },
+          "trial_ranker": {
+            "worker": "trial_ranker",
+            "answer": {
+              "trial": 3
+            },
+            "evidence": "/trials/2"
+          }
+        },
+        "errors": {},
+        "rounds": [
+          {
+            "round": 1,
+            "rubric": {
+              "accuracy": 60.0,
+              "coverage": 25,
+              "evidence": 15.0,
+              "score": 100.0
+            },
+            "feedback": {}
+          }
+        ],
+        "budget": {
+          "limits": {
+            "seconds": 60,
+            "call_seconds": 20,
+            "steps": 6,
+            "tokens": 6000,
+            "credits": 7200,
+            "retries": 1,
+            "fanout": 2,
+            "concurrency": 1
+          },
+          "steps": 2,
+          "charged_tokens": 165,
+          "credits": 188,
+          "retries": 0,
+          "events": [
+            {
+              "worker": "stop_reader",
+              "circuit": "closed",
+              "ms": 494.97,
+              "usage": [
+                45,
+                11
+              ]
+            },
+            {
+              "worker": "trial_ranker",
+              "circuit": "closed",
+              "ms": 601.7,
+              "usage": [
+                97,
+                12
+              ]
+            }
+          ],
+          "elapsed_ms": 1096.92
+        }
+      },
+      "single_ok": false,
+      "multi_ok": true
+    },
+    {
+      "name": "tie",
+      "data": {
+        "summary": {
+          "status": "budget",
+          "stale": 0
+        },
+        "trials": [
+          0.3,
+          0.8,
+          0.8
+        ]
+      },
+      "gold": {
+        "reason": "budget",
+        "trial": 2
+      },
+      "baseline": {
+        "answer": {
+          "reason": "budget",
+          "trial": 2
+        },
+        "error": null,
+        "budget": {
+          "limits": {
+            "seconds": 60,
+            "call_seconds": 20,
+            "steps": 6,
+            "tokens": 6000,
+            "credits": 7200,
+            "retries": 1,
+            "fanout": 2,
+            "concurrency": 1
+          },
+          "steps": 1,
+          "charged_tokens": 106,
+          "credits": 123,
+          "retries": 0,
+          "events": [
+            {
+              "worker": "single",
+              "circuit": "closed",
+              "ms": 579.64,
+              "usage": [
+                89,
+                17
+              ]
+            }
+          ],
+          "elapsed_ms": 579.71
+        }
+      },
+      "orchestrated": {
+        "status": "verified",
+        "reason": "accepted",
+        "plan": [
+          "stop_reader",
+          "trial_ranker"
+        ],
+        "claims": {
+          "stop_reader": {
+            "worker": "stop_reader",
+            "answer": {
+              "reason": "budget"
+            },
+            "evidence": "/summary/status"
+          },
+          "trial_ranker": {
+            "worker": "trial_ranker",
+            "answer": {
+              "trial": 2
+            },
+            "evidence": "/trials/1"
+          }
+        },
+        "errors": {},
+        "rounds": [
+          {
+            "round": 1,
+            "rubric": {
+              "accuracy": 60.0,
+              "coverage": 25,
+              "evidence": 15.0,
+              "score": 100.0
+            },
+            "feedback": {}
+          }
+        ],
+        "budget": {
+          "limits": {
+            "seconds": 60,
+            "call_seconds": 20,
+            "steps": 6,
+            "tokens": 6000,
+            "credits": 7200,
+            "retries": 1,
+            "fanout": 2,
+            "concurrency": 1
+          },
+          "steps": 2,
+          "charged_tokens": 161,
+          "credits": 181,
+          "retries": 0,
+          "events": [
+            {
+              "worker": "stop_reader",
+              "circuit": "closed",
+              "ms": 439.16,
+              "usage": [
+                44,
+                10
+              ]
+            },
+            {
+              "worker": "trial_ranker",
+              "circuit": "closed",
+              "ms": 437.45,
+              "usage": [
+                97,
+                10
+              ]
+            }
+          ],
+          "elapsed_ms": 876.81
+        }
+      },
+      "single_ok": true,
+      "multi_ok": true
+    },
+    {
+      "name": "close",
+      "data": {
+        "summary": {
+          "status": "failed",
+          "stale": 1
+        },
+        "trials": [
+          0.500001,
+          0.500002
+        ]
+      },
+      "gold": {
+        "reason": "failed",
+        "trial": 2
+      },
+      "baseline": {
+        "answer": {
+          "reason": "failed",
+          "trial": 2
+        },
+        "error": null,
+        "budget": {
+          "limits": {
+            "seconds": 60,
+            "call_seconds": 20,
+            "steps": 6,
+            "tokens": 6000,
+            "credits": 7200,
+            "retries": 1,
+            "fanout": 2,
+            "concurrency": 1
+          },
+          "steps": 1,
+          "charged_tokens": 111,
+          "credits": 128,
+          "retries": 0,
+          "events": [
+            {
+              "worker": "single",
+              "circuit": "closed",
+              "ms": 538.93,
+              "usage": [
+                94,
+                17
+              ]
+            }
+          ],
+          "elapsed_ms": 538.99
+        }
+      },
+      "orchestrated": {
+        "status": "verified",
+        "reason": "accepted",
+        "plan": [
+          "stop_reader",
+          "trial_ranker"
+        ],
+        "claims": {
+          "stop_reader": {
+            "worker": "stop_reader",
+            "answer": {
+              "reason": "failed"
+            },
+            "evidence": "/summary/status"
+          },
+          "trial_ranker": {
+            "worker": "trial_ranker",
+            "answer": {
+              "trial": 2
+            },
+            "evidence": "/trials/1"
+          }
+        },
+        "errors": {},
+        "rounds": [
+          {
+            "round": 1,
+            "rubric": {
+              "accuracy": 60.0,
+              "coverage": 25,
+              "evidence": 15.0,
+              "score": 100.0
+            },
+            "feedback": {}
+          }
+        ],
+        "budget": {
+          "limits": {
+            "seconds": 60,
+            "call_seconds": 20,
+            "steps": 6,
+            "tokens": 6000,
+            "credits": 7200,
+            "retries": 1,
+            "fanout": 2,
+            "concurrency": 1
+          },
+          "steps": 2,
+          "charged_tokens": 148,
+          "credits": 168,
+          "retries": 0,
+          "events": [
+            {
+              "worker": "stop_reader",
+              "circuit": "closed",
+              "ms": 409.33,
+              "usage": [
+                44,
+                10
+              ]
+            },
+            {
+              "worker": "trial_ranker",
+              "circuit": "closed",
+              "ms": 456.74,
+              "usage": [
+                84,
+                10
+              ]
+            }
+          ],
+          "elapsed_ms": 866.33
+        }
+      },
+      "single_ok": true,
+      "multi_ok": true
+    },
+    {
+      "name": "first",
+      "data": {
+        "summary": {
+          "status": "plateau",
+          "stale": 4
+        },
+        "trials": [
+          0.95,
+          0.4,
+          0.6
+        ]
+      },
+      "gold": {
+        "reason": "plateau",
+        "trial": 1
+      },
+      "baseline": {
+        "answer": {
+          "reason": "plateau",
+          "trial": 1
+        },
+        "error": null,
+        "budget": {
+          "limits": {
+            "seconds": 60,
+            "call_seconds": 20,
+            "steps": 6,
+            "tokens": 6000,
+            "credits": 7200,
+            "retries": 1,
+            "fanout": 2,
+            "concurrency": 1
+          },
+          "steps": 1,
+          "charged_tokens": 109,
+          "credits": 127,
+          "retries": 0,
+          "events": [
+            {
+              "worker": "single",
+              "circuit": "closed",
+              "ms": 568.04,
+              "usage": [
+                91,
+                18
+              ]
+            }
+          ],
+          "elapsed_ms": 568.12
+        }
+      },
+      "orchestrated": {
+        "status": "verified",
+        "reason": "accepted",
+        "plan": [
+          "stop_reader",
+          "trial_ranker"
+        ],
+        "claims": {
+          "stop_reader": {
+            "worker": "stop_reader",
+            "answer": {
+              "reason": "plateau"
+            },
+            "evidence": "/summary/status"
+          },
+          "trial_ranker": {
+            "worker": "trial_ranker",
+            "answer": {
+              "trial": 1
+            },
+            "evidence": "/trials/0"
+          }
+        },
+        "errors": {},
+        "rounds": [
+          {
+            "round": 1,
+            "rubric": {
+              "accuracy": 60.0,
+              "coverage": 25,
+              "evidence": 15.0,
+              "score": 100.0
+            },
+            "feedback": {}
+          }
+        ],
+        "budget": {
+          "limits": {
+            "seconds": 60,
+            "call_seconds": 20,
+            "steps": 6,
+            "tokens": 6000,
+            "credits": 7200,
+            "retries": 1,
+            "fanout": 2,
+            "concurrency": 1
+          },
+          "steps": 2,
+          "charged_tokens": 165,
+          "credits": 188,
+          "retries": 0,
+          "events": [
+            {
+              "worker": "stop_reader",
+              "circuit": "closed",
+              "ms": 432.29,
+              "usage": [
+                45,
+                11
+              ]
+            },
+            {
+              "worker": "trial_ranker",
+              "circuit": "closed",
+              "ms": 539.17,
+              "usage": [
+                97,
+                12
+              ]
+            }
+          ],
+          "elapsed_ms": 971.85
+        }
+      },
+      "single_ok": true,
+      "multi_ok": true
+    },
+    {
+      "name": "middle",
+      "data": {
+        "summary": {
+          "status": "budget",
+          "stale": 0
+        },
+        "trials": [
+          0.741,
+          0.742,
+          0.74
+        ]
+      },
+      "gold": {
+        "reason": "budget",
+        "trial": 2
+      },
+      "baseline": {
+        "answer": {
+          "reason": "budget",
+          "trial": 2
+        },
+        "error": null,
+        "budget": {
+          "limits": {
+            "seconds": 60,
+            "call_seconds": 20,
+            "steps": 6,
+            "tokens": 6000,
+            "credits": 7200,
+            "retries": 1,
+            "fanout": 2,
+            "concurrency": 1
+          },
+          "steps": 1,
+          "charged_tokens": 111,
+          "credits": 128,
+          "retries": 0,
+          "events": [
+            {
+              "worker": "single",
+              "circuit": "closed",
+              "ms": 557.44,
+              "usage": [
+                94,
+                17
+              ]
+            }
+          ],
+          "elapsed_ms": 557.52
+        }
+      },
+      "orchestrated": {
+        "status": "verified",
+        "reason": "accepted",
+        "plan": [
+          "stop_reader",
+          "trial_ranker"
+        ],
+        "claims": {
+          "stop_reader": {
+            "worker": "stop_reader",
+            "answer": {
+              "reason": "budget"
+            },
+            "evidence": "/summary/status"
+          },
+          "trial_ranker": {
+            "worker": "trial_ranker",
+            "answer": {
+              "trial": 2
+            },
+            "evidence": "/trials/1"
+          }
+        },
+        "errors": {},
+        "rounds": [
+          {
+            "round": 1,
+            "rubric": {
+              "accuracy": 60.0,
+              "coverage": 25,
+              "evidence": 15.0,
+              "score": 100.0
+            },
+            "feedback": {}
+          }
+        ],
+        "budget": {
+          "limits": {
+            "seconds": 60,
+            "call_seconds": 20,
+            "steps": 6,
+            "tokens": 6000,
+            "credits": 7200,
+            "retries": 1,
+            "fanout": 2,
+            "concurrency": 1
+          },
+          "steps": 2,
+          "charged_tokens": 163,
+          "credits": 185,
+          "retries": 0,
+          "events": [
+            {
+              "worker": "stop_reader",
+              "circuit": "closed",
+              "ms": 401.42,
+              "usage": [
+                44,
+                10
+              ]
+            },
+            {
+              "worker": "trial_ranker",
+              "circuit": "closed",
+              "ms": 542.75,
+              "usage": [
+                97,
+                12
+              ]
+            }
+          ],
+          "elapsed_ms": 944.36
+        }
+      },
+      "single_ok": true,
+      "multi_ok": true
+    }
+  ]
+}
