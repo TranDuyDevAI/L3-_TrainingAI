@@ -17,7 +17,7 @@ Mục tiêu là tìm nguyên nhân dừng và xác định có lần thử nào 
 
 ## Lỗi phát hiện trong thử nghiệm
 
-Khi đưa danh sách số thập phân dài, model từng chọn lượt 1. Host từ chối kết quả. Phiên bản hiện tại gắn chỉ số và đưa điểm nguyên bằng AP nhân 100.000 rồi làm tròn. Nếu làm tròn khiến hai lượt bằng điểm, host vẫn kiểm tra theo AP gốc và từ chối lựa chọn sai. Test wrong_rank tái hiện lỗi chọn nhầm.
+Khi đưa danh sách số thập phân dài, model từng chọn lượt 1. Host từ chối kết quả. Phiên bản hiện tại gắn chỉ số và đưa điểm nguyên bằng AP nhân 100.000 rồi làm tròn. Từ [M01](../M01/README.md), khi các AP khác nhau bị làm tròn thành cùng điểm, host tăng độ chính xác của điểm nguyên trước khi giao việc và vẫn kiểm tra theo AP gốc. Test wrong_rank tái hiện lỗi chọn nhầm.
 
 ## Chạy từ thư mục gốc
 

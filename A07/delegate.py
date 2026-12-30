@@ -3,6 +3,7 @@ import json
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -20,13 +21,21 @@ def job(task, data, key, kind, choices):
 def split(data):
     summary = data["summary"]
     trials = data["trials"]
+    scores = [round(ap * 100000) for ap in trials]
+    unit = "ap_per_100000"
+    if len(set(scores)) < len(set(trials)):
+        # Preserve order when distinct APs round to the same integer.
+        values = [Decimal(str(ap)) for ap in trials]
+        places = max(5, max(-v.as_tuple().exponent for v in values))
+        scores = [int(v.scaleb(places)) for v in values]
+        unit = f"ap_per_{10 ** places}"
     return {
         "stop_reader": job("Extract the logged termination status.",
                            {"status": summary["status"], "stale": summary["stale"]},
                            "reason", "string", ["plateau", "budget", "failed"]),
         "trial_ranker": job("Choose the trial with the highest integer score. Return its trial number. First wins ties.",
-                            {"ap_per_100000": [{"trial": i, "score": round(ap * 100000)}
-                                                for i, ap in enumerate(trials, 1)]}, "trial", "integer",
+                            {unit: [{"trial": i, "score": score}
+                                    for i, score in enumerate(scores, 1)]}, "trial", "integer",
                             list(range(1, len(trials) + 1))),
     }
 
