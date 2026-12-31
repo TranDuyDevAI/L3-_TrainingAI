@@ -12,6 +12,7 @@ from A01 import loop
 
 # Expected host stop and number of tool reads actually completed.
 CASES = {
+    "short_generation": ("max_tokens", 0),
     "normal": ("verified", 2),
     "one_turn": ("max_turns", 1),
     "unknown_tool": ("invalid_output", 0),
@@ -20,7 +21,13 @@ CASES = {
     "repeat_read": ("repeat", 2),
     "no_usage": ("missing_usage", 0),
 }
-LIVE = {"normal", "one_turn"}
+LIVE = {"normal", "one_turn", "short_generation"}
+TAXONOMY = {
+    "verified": "success", "max_tokens": "generation_truncated",
+    "max_turns": "turn_budget", "invalid_output": "schema",
+    "invalid_arguments": "arguments", "deadline": "timeout",
+    "repeat": "loop", "missing_usage": "accounting",
+}
 
 
 def fixture(case):
@@ -43,6 +50,9 @@ def observe(case):
     def measured(*args):
         start = time.perf_counter()
         try:
+            if case == "short_generation":
+                text, cap, timeout, available = args
+                return loop.bounded_call(text, min(cap, 1), timeout, available)
             return loop.bounded_call(*args) if case in LIVE else fixture(case)
         finally:
             timings.append(round((time.perf_counter() - start) * 1000, 4))
@@ -59,7 +69,7 @@ def observe(case):
         turns.append(dict(turn=event["turn"], action=event.get("action"),
                           tool=event["action"] if executed else None,
                           input_tokens=inp, output_tokens=out, call_ms=latency,
-                          stop_reason=reason))
+                          provider_stop=event.get("provider_stop"), stop_reason=reason))
     passed = (state["reason"] == expected
               and sum(t["tool"] is not None for t in turns) == reads
               and state["status"] == ("done" if expected == "verified" else "partial"))
@@ -69,6 +79,8 @@ def observe(case):
                 turns=turns, total_ms=round(state["elapsed"] * 1000, 4),
                 tokens=state["tokens"] if all(t["input_tokens"] is not None for t in turns) else None,
                 status=state["status"], stop_reason=state["reason"],
+                category=TAXONOMY.get(state["reason"], "unclassified"),
+                limits=dict(limits, num_predict=1 if case == "short_generation" else 96),
                 expected=expected, passed=passed)
 
 

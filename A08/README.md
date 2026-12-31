@@ -1,15 +1,16 @@
 # A08 · Theo dõi agent XRayAI điều tra AUTO_320
 
-[7 trace chi tiết](traces.json) · [Bộ đo và ca đánh giá](observe.py) · [Kiểm thử hồi quy](test_observe.py) · [Vòng lặp gốc](../A01/loop.py)
+[8 trace chi tiết](traces.json) · [Bộ đo và ca đánh giá](observe.py) · [Kiểm thử hồi quy](test_observe.py) · [Vòng lặp gốc](../A01/loop.py)
 
-## Hai lần chạy Qwen3:4b qua Ollama
+## Ba lần chạy Qwen3:4b qua Ollama
 
 |Ca|Lượt|Token đầu vào + đầu ra|Thời gian toàn phiên|Kết quả|
 |---|---:|---:|---:|---|
-|normal|3|506|3.209,21 ms|verified, đọc summary và trials rồi kết luận|
-|one_turn|1|108|576,05 ms|max_turns, chỉ đọc một tool và trả kết quả chưa hoàn tất|
+|short_generation|1|92|441,77 ms|max_tokens, dừng trước khi gọi tool|
+|normal|3|506|1.415,96 ms|verified, đọc summary và trials rồi kết luận|
+|one_turn|1|108|476,70 ms|max_turns, chỉ đọc một tool và trả kết quả chưa hoàn tất|
 
-Giới hạn một lượt được đặt chủ động. Đây là một ca kiểm tra ngân sách đạt yêu cầu. Hai lần đo này chưa đủ để ước lượng độ trễ điển hình.
+Giới hạn một lượt được đặt chủ động. Đây là một ca kiểm tra ngân sách đạt yêu cầu. Ba lần đo này chưa đủ để ước lượng độ trễ điển hình.
 
 ## Phân loại lỗi và cách tái hiện
 
@@ -37,3 +38,13 @@ Lệnh đầu cần Ollama và qwen3:4b, ghi lại traces.json với ID và th�
 python -B A08/observe.py
 python -B -m unittest discover -s A08 -v
 ~~~
+
+## Phân loại từ phản hồi Ollama thật
+
+|Ca|Bằng chứng|Phân loại và xử lý|
+|---|---|---|
+|short_generation|Chủ động đặt num_predict=1. Ollama trả length sau 91 token vào và 1 token ra.|generation_truncated → max_tokens. Giữ partial, bỏ JSON chưa đủ, không chạy tool. Kiểm tra ngân sách trước khi tăng giới hạn.|
+|one_turn|Đặt giới hạn một lượt. Ollama trả stop, host đã đọc một tool.|turn_budget → max_turns. Chưa đủ bằng chứng, giữ partial và xem lại số lượt.|
+|normal|Hai lượt đọc và một lượt kết luận.|success → verified. Chỉ chấp nhận sau khi đối chiếu dữ liệu.|
+
+Đây là các thử nghiệm có kiểm soát trên Ollama cục bộ. `passed=true` xác nhận agent xử lý đúng tình huống, kể cả khi tác vụ chưa hoàn tất. Trường `category` lấy từ lý do dừng quan sát được. [Kiểm thử](test_observe.py) đối chiếu phản hồi đã lưu và kiểm tra lại năm ca mô phỏng.

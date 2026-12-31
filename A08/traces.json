@@ -1,7 +1,36 @@
 [
   {
-    "trace_id": "74e04cb4e00645848c4ebf0a33631268",
-    "started_utc": "2026-12-30T07:56:07.483780+00:00",
+    "trace_id": "99c14396d98f437f8b4da804c61d5eea",
+    "started_utc": "2026-12-31T04:19:37.042382+00:00",
+    "case": "short_generation",
+    "source": "ollama",
+    "model": "qwen3:4b",
+    "turns": [
+      {
+        "turn": 1,
+        "action": null,
+        "tool": null,
+        "input_tokens": 91,
+        "output_tokens": 1,
+        "call_ms": 441.7264,
+        "provider_stop": "length",
+        "stop_reason": "max_tokens"
+      }
+    ],
+    "total_ms": 441.7678,
+    "tokens": 92,
+    "status": "partial",
+    "stop_reason": "max_tokens",
+    "category": "generation_truncated",
+    "limits": {
+      "num_predict": 1
+    },
+    "expected": "max_tokens",
+    "passed": true
+  },
+  {
+    "trace_id": "d6f3c9acda6143e3854f28a507be9184",
+    "started_utc": "2026-12-31T04:19:37.484214+00:00",
     "case": "normal",
     "source": "ollama",
     "model": "qwen3:4b",
@@ -12,7 +41,8 @@
         "tool": "summary",
         "input_tokens": 91,
         "output_tokens": 17,
-        "call_ms": 1979.7764,
+        "call_ms": 468.5043,
+        "provider_stop": "stop",
         "stop_reason": "tool_use"
       },
       {
@@ -21,7 +51,8 @@
         "tool": "trials",
         "input_tokens": 148,
         "output_tokens": 18,
-        "call_ms": 649.8151,
+        "call_ms": 486.1216,
+        "provider_stop": "stop",
         "stop_reason": "tool_use"
       },
       {
@@ -30,20 +61,25 @@
         "tool": null,
         "input_tokens": 214,
         "output_tokens": 18,
-        "call_ms": 579.3082,
+        "call_ms": 461.1626,
+        "provider_stop": "stop",
         "stop_reason": "end_turn"
       }
     ],
-    "total_ms": 3209.2052,
+    "total_ms": 1415.9643,
     "tokens": 506,
     "status": "done",
     "stop_reason": "verified",
+    "category": "success",
+    "limits": {
+      "num_predict": 96
+    },
     "expected": "verified",
     "passed": true
   },
   {
-    "trace_id": "5390e7aa880d4136bbf434e81860b8a6",
-    "started_utc": "2026-12-30T07:56:10.693094+00:00",
+    "trace_id": "c1cf815d588e4a30b543b8c0e82d68b3",
+    "started_utc": "2026-12-31T04:19:38.900257+00:00",
     "case": "one_turn",
     "source": "ollama",
     "model": "qwen3:4b",
@@ -54,20 +90,26 @@
         "tool": "summary",
         "input_tokens": 91,
         "output_tokens": 17,
-        "call_ms": 575.9714,
+        "call_ms": 476.6499,
+        "provider_stop": "stop",
         "stop_reason": "tool_use"
       }
     ],
-    "total_ms": 576.0493,
+    "total_ms": 476.7028,
     "tokens": 108,
     "status": "partial",
     "stop_reason": "max_turns",
+    "category": "turn_budget",
+    "limits": {
+      "turns": 1,
+      "num_predict": 96
+    },
     "expected": "max_turns",
     "passed": true
   },
   {
-    "trace_id": "2d04c6b19754498f99fc432cb661f932",
-    "started_utc": "2026-12-30T07:56:11.269249+00:00",
+    "trace_id": "fd3ac7b3d72a4ff79780929efb4c09f0",
+    "started_utc": "2026-12-31T04:19:39.377026+00:00",
     "case": "unknown_tool",
     "source": "fixture",
     "model": null,
@@ -79,19 +121,24 @@
         "input_tokens": 1,
         "output_tokens": 1,
         "call_ms": 0.0083,
+        "provider_stop": "stop",
         "stop_reason": "invalid_output"
       }
     ],
-    "total_ms": 0.0501,
+    "total_ms": 0.0396,
     "tokens": 2,
     "status": "partial",
     "stop_reason": "invalid_output",
+    "category": "schema",
+    "limits": {
+      "num_predict": 96
+    },
     "expected": "invalid_output",
     "passed": true
   },
   {
-    "trace_id": "b730e479453f44a6b2cb239ee7ebaaea",
-    "started_utc": "2026-12-30T07:56:11.269340+00:00",
+    "trace_id": "88832188ccf44e928c32ddd55be5a79e",
+    "started_utc": "2026-12-31T04:19:39.377101+00:00",
     "case": "bad_args",
     "source": "fixture",
     "model": null,
@@ -102,20 +149,25 @@
         "tool": null,
         "input_tokens": 1,
         "output_tokens": 1,
-        "call_ms": 0.0059,
+        "call_ms": 0.0048,
+        "provider_stop": "stop",
         "stop_reason": "invalid_arguments"
       }
     ],
-    "total_ms": 0.0237,
+    "total_ms": 0.0269,
     "tokens": 2,
     "status": "partial",
     "stop_reason": "invalid_arguments",
+    "category": "arguments",
+    "limits": {
+      "num_predict": 96
+    },
     "expected": "invalid_arguments",
     "passed": true
   },
   {
-    "trace_id": "6561cd1f73a44b7db071a626b147caef",
-    "started_utc": "2026-12-30T07:56:11.269385+00:00",
+    "trace_id": "2f9b93e061674646b8502e52d3538510",
+    "started_utc": "2026-12-31T04:19:39.377154+00:00",
     "case": "timeout",
     "source": "fixture",
     "model": null,
@@ -126,20 +178,25 @@
         "tool": null,
         "input_tokens": null,
         "output_tokens": null,
-        "call_ms": 0.004,
+        "call_ms": 0.0027,
+        "provider_stop": null,
         "stop_reason": "deadline"
       }
     ],
-    "total_ms": 0.0127,
+    "total_ms": 0.0126,
     "tokens": null,
     "status": "partial",
     "stop_reason": "deadline",
+    "category": "timeout",
+    "limits": {
+      "num_predict": 96
+    },
     "expected": "deadline",
     "passed": true
   },
   {
-    "trace_id": "42cf267446fa475cb6ec0bdf5630eeed",
-    "started_utc": "2026-12-30T07:56:11.269416+00:00",
+    "trace_id": "a1e907dd840c4858b28ef8b6a3d2e9ac",
+    "started_utc": "2026-12-31T04:19:39.377190+00:00",
     "case": "repeat_read",
     "source": "fixture",
     "model": null,
@@ -150,7 +207,8 @@
         "tool": "summary",
         "input_tokens": 1,
         "output_tokens": 1,
-        "call_ms": 0.0031,
+        "call_ms": 0.004,
+        "provider_stop": "stop",
         "stop_reason": "tool_use"
       },
       {
@@ -159,7 +217,8 @@
         "tool": "summary",
         "input_tokens": 1,
         "output_tokens": 1,
-        "call_ms": 0.003,
+        "call_ms": 0.0035,
+        "provider_stop": "stop",
         "stop_reason": "tool_use"
       },
       {
@@ -168,20 +227,25 @@
         "tool": null,
         "input_tokens": 1,
         "output_tokens": 1,
-        "call_ms": 0.0021,
+        "call_ms": 0.0028,
+        "provider_stop": "stop",
         "stop_reason": "repeat"
       }
     ],
-    "total_ms": 0.0543,
+    "total_ms": 0.0627,
     "tokens": 6,
     "status": "partial",
     "stop_reason": "repeat",
+    "category": "loop",
+    "limits": {
+      "num_predict": 96
+    },
     "expected": "repeat",
     "passed": true
   },
   {
-    "trace_id": "1f0b731d8202410fbce3053d37d46fea",
-    "started_utc": "2026-12-30T07:56:11.269498+00:00",
+    "trace_id": "38de83b7934e450997f30565964ea231",
+    "started_utc": "2026-12-31T04:19:39.377278+00:00",
     "case": "no_usage",
     "source": "fixture",
     "model": null,
@@ -192,14 +256,19 @@
         "tool": null,
         "input_tokens": null,
         "output_tokens": null,
-        "call_ms": 0.0005,
+        "call_ms": 0.024,
+        "provider_stop": null,
         "stop_reason": "missing_usage"
       }
     ],
-    "total_ms": 0.0064,
+    "total_ms": 0.0367,
     "tokens": null,
     "status": "partial",
     "stop_reason": "missing_usage",
+    "category": "accounting",
+    "limits": {
+      "num_predict": 96
+    },
     "expected": "missing_usage",
     "passed": true
   }

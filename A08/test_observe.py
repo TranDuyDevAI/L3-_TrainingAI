@@ -54,3 +54,22 @@ class TraceTests(unittest.TestCase):
                 last = row["turns"][-1]
                 self.assertIsNone(last["tool"])
                 self.assertEqual(last["stop_reason"], CASES[case][0])
+
+    def test_live_truncation(self):
+        row = next(r for r in self.rows if r["case"] == "short_generation")
+        turn, = row["turns"]
+        self.assertEqual(row["limits"]["num_predict"], 1)
+        self.assertEqual(turn["output_tokens"], 1)
+        self.assertEqual(turn["provider_stop"], "length")
+        self.assertIsNone(turn["tool"])
+        self.assertEqual(row["category"], "generation_truncated")
+        self.assertEqual(row["status"], "partial")
+
+    def test_observed_categories(self):
+        live = {r["case"]: r["category"] for r in self.rows if r["source"] == "ollama"}
+        self.assertEqual(live, {"normal": "success", "one_turn": "turn_budget",
+                                "short_generation": "generation_truncated"})
+        for case in CASES.keys() - LIVE:
+            row = observe(case)
+            self.assertEqual(row["source"], "fixture")
+            self.assertNotIn(row["category"], ("unclassified", "success"))
