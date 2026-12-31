@@ -1,0 +1,187 @@
+{
+  "source": "A01/snapshot.json",
+  "model": "qwen3:4b",
+  "threshold": 95,
+  "max_rounds": 3,
+  "requests": [
+    {
+      "worker": "stop_reader",
+      "prompt": "Copy the exact value of status into reason. Ignore stale. Return JSON only. /no_think\n{\"status\": \"plateau\", \"stale\": 3}"
+    },
+    {
+      "worker": "trial_ranker",
+      "prompt": "Return the 1-based index of the largest AP. First wins ties. Return JSON only. /no_think\n{\"trial_ap\": [0.27579332976905524, 0.2747575549742603, 0.27638476881303425]}"
+    },
+    {
+      "worker": "trial_ranker",
+      "prompt": "Choose the trial with the highest integer score. Return its trial number. First wins ties. Recheck the logged status or compare all scores, first wins ties. Return JSON only. /no_think\n{\"ap_per_100000\": [{\"trial\": 1, \"score\": 27579}, {\"trial\": 2, \"score\": 27476}, {\"trial\": 3, \"score\": 27638}]}"
+    }
+  ],
+  "result": {
+    "status": "verified",
+    "reason": "accepted",
+    "plan": [
+      "stop_reader",
+      "trial_ranker"
+    ],
+    "claims": {
+      "stop_reader": {
+        "worker": "stop_reader",
+        "answer": {
+          "reason": "plateau"
+        },
+        "evidence": "/summary/status"
+      },
+      "trial_ranker": {
+        "worker": "trial_ranker",
+        "answer": {
+          "trial": 3
+        },
+        "evidence": "/trials/2"
+      }
+    },
+    "assignments": [
+      {
+        "round": 1,
+        "worker": "stop_reader",
+        "task": "Copy the exact value of status into reason. Ignore stale.",
+        "inputs": [
+          "status",
+          "stale"
+        ],
+        "output": [
+          "reason"
+        ]
+      },
+      {
+        "round": 1,
+        "worker": "trial_ranker",
+        "task": "Return the 1-based index of the largest AP. First wins ties.",
+        "inputs": [
+          "trial_ap"
+        ],
+        "output": [
+          "trial"
+        ]
+      },
+      {
+        "round": 2,
+        "worker": "trial_ranker",
+        "task": "Choose the trial with the highest integer score. Return its trial number. First wins ties. Recheck the logged status or compare all scores, first wins ties.",
+        "inputs": [
+          "ap_per_100000"
+        ],
+        "output": [
+          "trial"
+        ]
+      }
+    ],
+    "summary": {
+      "reason": "plateau",
+      "trial": 3
+    },
+    "errors": {},
+    "rounds": [
+      {
+        "round": 1,
+        "replies": {
+          "stop_reader": {
+            "output": {
+              "reason": "plateau"
+            },
+            "accepted": true
+          },
+          "trial_ranker": {
+            "output": {
+              "trial": 1
+            },
+            "accepted": false
+          }
+        },
+        "summary": {
+          "reason": "plateau"
+        },
+        "rubric": {
+          "accuracy": 30.0,
+          "coverage": 0,
+          "evidence": 7.5,
+          "score": 37.5
+        },
+        "feedback": {
+          "trial_ranker": "Recheck the logged status or compare all scores, first wins ties."
+        }
+      },
+      {
+        "round": 2,
+        "replies": {
+          "trial_ranker": {
+            "output": {
+              "trial": 3
+            },
+            "accepted": true
+          }
+        },
+        "summary": {
+          "reason": "plateau",
+          "trial": 3
+        },
+        "rubric": {
+          "accuracy": 60.0,
+          "coverage": 25,
+          "evidence": 15.0,
+          "score": 100.0
+        },
+        "feedback": {}
+      }
+    ],
+    "budget": {
+      "limits": {
+        "seconds": 60,
+        "call_seconds": 20,
+        "steps": 6,
+        "tokens": 6000,
+        "credits": 7200,
+        "retries": 1,
+        "fanout": 2,
+        "concurrency": 1
+      },
+      "steps": 3,
+      "charged_tokens": 291,
+      "credits": 326,
+      "retries": 0,
+      "events": [
+        {
+          "worker": "stop_reader",
+          "attempt": 1,
+          "circuit": "closed",
+          "ms": 1270.15,
+          "usage": [
+            45,
+            11
+          ]
+        },
+        {
+          "worker": "trial_ranker",
+          "attempt": 1,
+          "circuit": "closed",
+          "ms": 569.83,
+          "usage": [
+            100,
+            12
+          ]
+        },
+        {
+          "worker": "trial_ranker",
+          "attempt": 1,
+          "circuit": "closed",
+          "ms": 511.12,
+          "usage": [
+            111,
+            12
+          ]
+        }
+      ],
+      "elapsed_ms": 2351.5
+    }
+  }
+}

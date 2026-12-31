@@ -2,7 +2,7 @@
 import math
 from A07.delegate import split
 from O02.budget import Budget
-from O03.grader import check, grade
+from O03.grader import check, grade, aggregate, MAX_ROUNDS, THRESHOLD
 
 MAX_WORKERS = 2
 ROUTES = {"status": ["stop_reader"], "ranking": ["trial_ranker"],
@@ -32,7 +32,7 @@ def plan_for(route, data):
     return {key: specs[key] for key in jobs}
 
 
-def run(data, route="review", budget=None):
+def run(data, route="review", budget=None, *, raw_first_rank=False):
     budget = budget or Budget()
     claims, rounds, errors = {}, [], {}
     try:
@@ -45,9 +45,14 @@ def run(data, route="review", budget=None):
         return dict(status="escalate", reason=str(exc), claims={}, budget=budget.report())
     assignments = []
     pending = dict(plan)
+    if raw_first_rank and "trial_ranker" in pending:
+        # O03 demonstration: reproduce the original A07 raw-AP prompt for round one.
+        pending["trial_ranker"] = dict(plan["trial_ranker"],
+            task="Return the 1-based index of the largest AP. First wins ties.",
+            context={"trial_ap": data["trials"]})
     previous = -1
-    for number in range(1, 4):
-        feedback = {}
+    for number in range(1, MAX_ROUNDS + 1):
+        feedback, replies = {}, {}
         for name, spec in list(pending.items()):
             assignments.append(dict(round=number, worker=name, task=spec["task"],
                                     inputs=list(spec["context"]), output=spec["output_schema"]["required"]))
@@ -57,6 +62,12 @@ def run(data, route="review", budget=None):
                 del pending[name]
                 continue
             claim, problem = check(name, value, data)
+            # Record only bounded schema fields, never arbitrary model text.
+            key = spec["output_schema"]["required"][0]
+            valid = (type(value) is dict and set(value) == {key}
+                     and type(value[key]) in (int, str)
+                     and value[key] in spec["output_schema"]["properties"][key]["enum"])
+            replies[name] = dict(output=value if valid else None, accepted=claim is not None)
             if problem:
                 if name == "stop_reader":
                     problem = "Read only this status field and copy its value unchanged into reason."
@@ -68,8 +79,9 @@ def run(data, route="review", budget=None):
                 claims[name] = claim
                 del pending[name]
         rubric = grade(plan, claims)
-        rounds.append(dict(round=number, rubric=rubric, feedback=feedback))
-        if rubric["score"] >= 95:
+        rounds.append(dict(round=number, replies=replies, summary=aggregate(claims),
+                           rubric=rubric, feedback=feedback))
+        if rubric["score"] >= THRESHOLD:
             reason = "accepted"
             break
         if not pending:
@@ -82,7 +94,7 @@ def run(data, route="review", budget=None):
     else:
         reason = "round_limit"
     status = "verified" if reason == "accepted" else ("partial" if claims else "escalate")
-    summary = {key: value for claim in claims.values() for key, value in claim["answer"].items()}
+    summary = aggregate(claims)
     return dict(status=status, reason=reason, plan=list(plan), claims=claims,
                 assignments=assignments, summary=summary,
                 errors=errors, rounds=rounds, budget=budget.report())

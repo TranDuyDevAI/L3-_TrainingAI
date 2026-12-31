@@ -1,11 +1,22 @@
 """Independent deterministic evaluator against raw observations."""
+MAX_ROUNDS = 3
+THRESHOLD = 95
+
+
+def aggregate(claims):
+    """Project only the validated worker fields. Never fill gaps from the source."""
+    return {key: value for claim in claims.values() for key, value in claim["answer"].items()}
+
+
 def check(name, answer, data):
     if name == "stop_reader":
         key, expected, path = "reason", data["summary"]["status"], "/summary/status"
-    else:
+    elif name == "trial_ranker":
         key = "trial"
         expected = max(range(len(data["trials"])), key=data["trials"].__getitem__) + 1
         path = f"/trials/{expected - 1}"
+    else:
+        return None, "Unknown worker."
     if type(answer) is not dict or set(answer) != {key} or type(answer[key]) != type(expected):
         return None, "Return exactly the requested field and type."
     if answer[key] != expected:
