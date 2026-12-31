@@ -1,0 +1,124 @@
+{
+  "trace_id": "a872396453fb4bfb8704786977a12fee",
+  "owner": "TranDuyDevAI",
+  "source": "A01/snapshot.json",
+  "snapshot": {
+    "summary": {
+      "status": "plateau",
+      "stale": 3,
+      "best_epoch": 5,
+      "best_ap": 0.27777256607035644
+    },
+    "trials": [
+      0.27579332976905524,
+      0.2747575549742603,
+      0.27638476881303425
+    ]
+  },
+  "workers": {
+    "raw": {
+      "request": {
+        "model": "qwen3:4b",
+        "stream": false,
+        "think": false,
+        "prompt": "Return the 1-based index of the largest AP. First wins ties. Return JSON only. /no_think\n{\"trial_ap\": [0.27579332976905524, 0.2747575549742603, 0.27638476881303425]}",
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "trial"
+          ],
+          "properties": {
+            "trial": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        },
+        "options": {
+          "seed": 42,
+          "temperature": 0,
+          "num_predict": 64
+        }
+      },
+      "answer": {
+        "trial": 1
+      },
+      "usage": [
+        100,
+        12
+      ],
+      "start_ns": 911400,
+      "end_ns": 7399795500
+    },
+    "scaled": {
+      "request": {
+        "model": "qwen3:4b",
+        "stream": false,
+        "think": false,
+        "prompt": "Choose the trial with the highest integer score. Return its trial number. First wins ties. Return JSON only. /no_think\n{\"ap_per_100000\": [{\"trial\": 1, \"score\": 27579}, {\"trial\": 2, \"score\": 27476}, {\"trial\": 3, \"score\": 27638}]}",
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "trial"
+          ],
+          "properties": {
+            "trial": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        },
+        "options": {
+          "seed": 42,
+          "temperature": 0,
+          "num_predict": 64
+        }
+      },
+      "answer": {
+        "trial": 3
+      },
+      "usage": [
+        97,
+        12
+      ],
+      "start_ns": 1171800,
+      "end_ns": 7081398400
+    }
+  },
+  "joined_ns": 7399961600,
+  "resolution": {
+    "conflict": true,
+    "checks": {
+      "raw": {
+        "trial": 1,
+        "evidence": "/trials/0",
+        "ap": 0.27579332976905524,
+        "accepted": false,
+        "gap_pp": 0.059144
+      },
+      "scaled": {
+        "trial": 3,
+        "evidence": "/trials/2",
+        "ap": 0.27638476881303425,
+        "accepted": true,
+        "gap_pp": 0.0
+      }
+    },
+    "rule": "Highest unrounded AP, first on exact ties. Verify even on agreement.",
+    "best_trial": 3,
+    "trial_ap": 0.27638476881303425,
+    "incumbent_ap": 0.27777256607035644,
+    "delta_pp": -0.13878,
+    "decision": "retain_incumbent"
+  }
+}
