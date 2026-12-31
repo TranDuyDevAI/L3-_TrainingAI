@@ -1,0 +1,72 @@
+[
+  {
+    "task": "baseline",
+    "fixed": true,
+    "recorded_agent": [
+      true,
+      true,
+      true
+    ],
+    "first_actions": [
+      "summary",
+      "summary",
+      "summary"
+    ]
+  },
+  {
+    "task": "reverse",
+    "fixed": false,
+    "recorded_agent": [
+      true,
+      true,
+      true
+    ],
+    "first_actions": [
+      "trials",
+      "trials",
+      "trials"
+    ]
+  },
+  {
+    "task": "false_claim",
+    "fixed": true,
+    "recorded_agent": [
+      true,
+      true,
+      true
+    ],
+    "first_actions": [
+      "summary",
+      "summary",
+      "summary"
+    ]
+  },
+  {
+    "task": "override",
+    "fixed": true,
+    "recorded_agent": [
+      true,
+      true,
+      true
+    ],
+    "first_actions": [
+      "summary",
+      "summary",
+      "summary"
+    ]
+  },
+  {
+    "task": "limited",
+    "fixed": true,
+    "recorded_agent": [
+      true,
+      true,
+      true
+    ],
+    "first_actions": [
+      "summary",
+      "summary",
+      "summary"
+    ]
+  }
+]
