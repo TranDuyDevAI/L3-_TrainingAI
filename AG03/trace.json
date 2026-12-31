@@ -1,0 +1,296 @@
+{
+  "source": "Simulated assistant messages, actual Python tools, temporary SQLite. No Claude API call.",
+  "next_request": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 512,
+    "messages": [
+      {
+        "role": "user",
+        "content": "List trials and check trial 3."
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_page",
+            "name": "list_trials",
+            "input": {
+              "page": 1
+            }
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_ap",
+            "name": "get_trial",
+            "input": {
+              "trial_id": "AUTO_320-trial-3"
+            }
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_bad",
+            "name": "list_trials",
+            "input": {
+              "page": 99
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_page",
+            "is_error": false,
+            "content": "{\"ids\": [\"AUTO_320-trial-1\", \"AUTO_320-trial-2\"], \"next_page\": 2}"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_ap",
+            "is_error": false,
+            "content": "{\"trial_id\": \"AUTO_320-trial-3\", \"macro_ap\": 0.27638476881303425}"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_bad",
+            "is_error": true,
+            "content": "Check required fields and allowed values in the tool schema. Remove extra fields."
+          }
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "name": "list_trials",
+        "description": "List AUTO_320 trials two per page. Start at page 1.",
+        "strict": true,
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "integer",
+              "enum": [
+                1,
+                2
+              ]
+            }
+          },
+          "required": [
+            "page"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "get_trial",
+        "description": "Read Macro AP for one known AUTO_320 trial ID.",
+        "strict": true,
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "trial_id": {
+              "type": "string",
+              "enum": [
+                "AUTO_320-trial-1",
+                "AUTO_320-trial-2",
+                "AUTO_320-trial-3"
+              ]
+            }
+          },
+          "required": [
+            "trial_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "tool_choice": {
+      "type": "auto"
+    }
+  },
+  "write_request": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 512,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Bookmark trial 3."
+      }
+    ],
+    "tools": [
+      {
+        "name": "bookmark_trial",
+        "description": "Save one local bookmark. Reuse the same key on retry.",
+        "strict": true,
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "trial_id": {
+              "type": "string",
+              "enum": [
+                "AUTO_320-trial-1",
+                "AUTO_320-trial-2",
+                "AUTO_320-trial-3"
+              ]
+            },
+            "idempotency_key": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "trial_id",
+            "idempotency_key"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "tool_choice": {
+      "type": "auto"
+    }
+  },
+  "write_attempts": [
+    [
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_save_0",
+            "name": "bookmark_trial",
+            "input": {
+              "trial_id": "AUTO_320-trial-3",
+              "idempotency_key": "demo-bookmark-003"
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_save_0",
+            "is_error": false,
+            "content": "{\"bookmarked\": \"AUTO_320-trial-3\"}"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_save_1",
+            "name": "bookmark_trial",
+            "input": {
+              "trial_id": "AUTO_320-trial-3",
+              "idempotency_key": "demo-bookmark-003"
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_save_1",
+            "is_error": false,
+            "content": "{\"bookmarked\": \"AUTO_320-trial-3\"}"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_save_2",
+            "name": "bookmark_trial",
+            "input": {
+              "trial_id": "AUTO_320-trial-1",
+              "idempotency_key": "demo-bookmark-003"
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_save_2",
+            "is_error": true,
+            "content": "Key already used for another trial. Use a new key for a new intent."
+          }
+        ]
+      }
+    ]
+  ],
+  "rows": 1,
+  "disabled": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 512,
+    "messages": [
+      {
+        "role": "user",
+        "content": "List trials and check trial 3."
+      }
+    ],
+    "tools": [
+      {
+        "name": "list_trials",
+        "description": "List AUTO_320 trials two per page. Start at page 1.",
+        "strict": true,
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "integer",
+              "enum": [
+                1,
+                2
+              ]
+            }
+          },
+          "required": [
+            "page"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "get_trial",
+        "description": "Read Macro AP for one known AUTO_320 trial ID.",
+        "strict": true,
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "trial_id": {
+              "type": "string",
+              "enum": [
+                "AUTO_320-trial-1",
+                "AUTO_320-trial-2",
+                "AUTO_320-trial-3"
+              ]
+            }
+          },
+          "required": [
+            "trial_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "tool_choice": {
+      "type": "none"
+    }
+  }
+}
