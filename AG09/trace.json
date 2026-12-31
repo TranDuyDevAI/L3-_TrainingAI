@@ -1,0 +1,91 @@
+{
+  "first": {
+    "run_id": "AUTO_320-demo",
+    "status": "paused",
+    "events": [
+      [
+        "investigate",
+        "committed"
+      ],
+      [
+        "publish_report",
+        "committed"
+      ]
+    ],
+    "state": {
+      "improved": false,
+      "report": "retain_incumbent"
+    },
+    "checkpoints": [
+      "investigate",
+      "publish_report"
+    ],
+    "effects": [
+      "publish_report"
+    ]
+  },
+  "resumed": {
+    "run_id": "AUTO_320-demo",
+    "status": "done",
+    "events": [
+      [
+        "investigate",
+        "skipped"
+      ],
+      [
+        "publish_report",
+        "skipped"
+      ],
+      [
+        "record_review",
+        "committed"
+      ]
+    ],
+    "state": {
+      "improved": false,
+      "report": "retain_incumbent",
+      "audit": "report_created"
+    },
+    "checkpoints": [
+      "investigate",
+      "publish_report",
+      "record_review"
+    ],
+    "effects": [
+      "publish_report",
+      "record_review"
+    ]
+  },
+  "replay": {
+    "run_id": "AUTO_320-demo",
+    "status": "done",
+    "events": [
+      [
+        "investigate",
+        "skipped"
+      ],
+      [
+        "publish_report",
+        "skipped"
+      ],
+      [
+        "record_review",
+        "skipped"
+      ]
+    ],
+    "state": {
+      "improved": false,
+      "report": "retain_incumbent",
+      "audit": "report_created"
+    },
+    "checkpoints": [
+      "investigate",
+      "publish_report",
+      "record_review"
+    ],
+    "effects": [
+      "publish_report",
+      "record_review"
+    ]
+  }
+}
