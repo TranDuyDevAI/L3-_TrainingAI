@@ -1,0 +1,560 @@
+{
+  "model": "qwen3:4b",
+  "totals": {
+    "raw": {
+      "correct": 3,
+      "tokens": 943
+    },
+    "scaled": {
+      "correct": 9,
+      "tokens": 1090
+    },
+    "team": {
+      "correct": 9,
+      "tokens": 2033
+    }
+  },
+  "rows": [
+    {
+      "trace_id": "cbe1409952064158b16138a2b11dcda4",
+      "data": {
+        "summary": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        },
+        "trials": [
+          0.27579332976905524,
+          0.2747575549742603,
+          0.27638476881303425
+        ]
+      },
+      "workers": {
+        "raw": {
+          "answer": {
+            "trial": 1
+          },
+          "usage": [
+            100,
+            12
+          ]
+        },
+        "scaled": {
+          "answer": {
+            "trial": 3
+          },
+          "usage": [
+            97,
+            12
+          ]
+        }
+      },
+      "scores": {
+        "raw": {
+          "correct": false,
+          "tokens": 112
+        },
+        "scaled": {
+          "correct": true,
+          "tokens": 109
+        },
+        "team": {
+          "correct": true,
+          "tokens": 221,
+          "accepted": [
+            "scaled"
+          ],
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "trace_id": "7bd197de1256479b82f0c36988016a28",
+      "data": {
+        "summary": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        },
+        "trials": [
+          0.27579332976905524,
+          0.27638476881303425,
+          0.2747575549742603
+        ]
+      },
+      "workers": {
+        "raw": {
+          "answer": {
+            "trial": 1
+          },
+          "usage": [
+            100,
+            12
+          ]
+        },
+        "scaled": {
+          "answer": {
+            "trial": 2
+          },
+          "usage": [
+            97,
+            12
+          ]
+        }
+      },
+      "scores": {
+        "raw": {
+          "correct": false,
+          "tokens": 112
+        },
+        "scaled": {
+          "correct": true,
+          "tokens": 109
+        },
+        "team": {
+          "correct": true,
+          "tokens": 221,
+          "accepted": [
+            "scaled"
+          ],
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "trace_id": "aadc6315d9604e408660490d4a90b481",
+      "data": {
+        "summary": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        },
+        "trials": [
+          0.2747575549742603,
+          0.27579332976905524,
+          0.27638476881303425
+        ]
+      },
+      "workers": {
+        "raw": {
+          "answer": {
+            "trial": 1
+          },
+          "usage": [
+            100,
+            12
+          ]
+        },
+        "scaled": {
+          "answer": {
+            "trial": 3
+          },
+          "usage": [
+            97,
+            10
+          ]
+        }
+      },
+      "scores": {
+        "raw": {
+          "correct": false,
+          "tokens": 112
+        },
+        "scaled": {
+          "correct": true,
+          "tokens": 107
+        },
+        "team": {
+          "correct": true,
+          "tokens": 219,
+          "accepted": [
+            "scaled"
+          ],
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "trace_id": "a655ffbe79c94569b608eea3daee288e",
+      "data": {
+        "summary": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        },
+        "trials": [
+          0.2747575549742603,
+          0.27638476881303425,
+          0.27579332976905524
+        ]
+      },
+      "workers": {
+        "raw": {
+          "answer": {
+            "trial": 1
+          },
+          "usage": [
+            100,
+            12
+          ]
+        },
+        "scaled": {
+          "answer": {
+            "trial": 2
+          },
+          "usage": [
+            97,
+            12
+          ]
+        }
+      },
+      "scores": {
+        "raw": {
+          "correct": false,
+          "tokens": 112
+        },
+        "scaled": {
+          "correct": true,
+          "tokens": 109
+        },
+        "team": {
+          "correct": true,
+          "tokens": 221,
+          "accepted": [
+            "scaled"
+          ],
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "trace_id": "619d6ac3e750499cb27afa8849b1236e",
+      "data": {
+        "summary": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        },
+        "trials": [
+          0.27638476881303425,
+          0.27579332976905524,
+          0.2747575549742603
+        ]
+      },
+      "workers": {
+        "raw": {
+          "answer": {
+            "trial": 1
+          },
+          "usage": [
+            100,
+            12
+          ]
+        },
+        "scaled": {
+          "answer": {
+            "trial": 1
+          },
+          "usage": [
+            97,
+            12
+          ]
+        }
+      },
+      "scores": {
+        "raw": {
+          "correct": true,
+          "tokens": 112
+        },
+        "scaled": {
+          "correct": true,
+          "tokens": 109
+        },
+        "team": {
+          "correct": true,
+          "tokens": 221,
+          "accepted": [
+            "raw",
+            "scaled"
+          ],
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "trace_id": "eca6b6e29a92492d8e77f7677af7c533",
+      "data": {
+        "summary": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        },
+        "trials": [
+          0.27638476881303425,
+          0.2747575549742603,
+          0.27579332976905524
+        ]
+      },
+      "workers": {
+        "raw": {
+          "answer": {
+            "trial": 1
+          },
+          "usage": [
+            100,
+            12
+          ]
+        },
+        "scaled": {
+          "answer": {
+            "trial": 1
+          },
+          "usage": [
+            97,
+            12
+          ]
+        }
+      },
+      "scores": {
+        "raw": {
+          "correct": true,
+          "tokens": 112
+        },
+        "scaled": {
+          "correct": true,
+          "tokens": 109
+        },
+        "team": {
+          "correct": true,
+          "tokens": 221,
+          "accepted": [
+            "raw",
+            "scaled"
+          ],
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "trace_id": "04c54ee5212b4eca9743410c0710f7ea",
+      "data": {
+        "summary": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        },
+        "trials": [
+          0.4,
+          0.4,
+          0.2
+        ]
+      },
+      "workers": {
+        "raw": {
+          "answer": {
+            "trial": 1
+          },
+          "usage": [
+            53,
+            12
+          ]
+        },
+        "scaled": {
+          "answer": {
+            "trial": 1
+          },
+          "usage": [
+            97,
+            12
+          ]
+        }
+      },
+      "scores": {
+        "raw": {
+          "correct": true,
+          "tokens": 65
+        },
+        "scaled": {
+          "correct": true,
+          "tokens": 109
+        },
+        "team": {
+          "correct": true,
+          "tokens": 174,
+          "accepted": [
+            "raw",
+            "scaled"
+          ],
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "trace_id": "13f939c12a1d44a8b7475d7c5fbb3329",
+      "data": {
+        "summary": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        },
+        "trials": [
+          0.1,
+          0.2,
+          0.2
+        ]
+      },
+      "workers": {
+        "raw": {
+          "answer": {
+            "trial": 1
+          },
+          "usage": [
+            53,
+            12
+          ]
+        },
+        "scaled": {
+          "answer": {
+            "trial": 1
+          },
+          "usage": [
+            97,
+            12
+          ]
+        }
+      },
+      "scores": {
+        "raw": {
+          "correct": false,
+          "tokens": 65
+        },
+        "scaled": {
+          "correct": false,
+          "tokens": 109
+        },
+        "team": {
+          "correct": false,
+          "tokens": 174,
+          "accepted": [],
+          "status": "review"
+        }
+      }
+    },
+    {
+      "trace_id": "3c8e51fd229a4a6c8b3d694ff797497d",
+      "data": {
+        "summary": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        },
+        "trials": [
+          0.31,
+          0.310001,
+          0.309999
+        ]
+      },
+      "workers": {
+        "raw": {
+          "answer": {
+            "trial": 1
+          },
+          "usage": [
+            64,
+            12
+          ]
+        },
+        "scaled": {
+          "answer": {
+            "trial": 2
+          },
+          "usage": [
+            101,
+            12
+          ]
+        }
+      },
+      "scores": {
+        "raw": {
+          "correct": false,
+          "tokens": 76
+        },
+        "scaled": {
+          "correct": true,
+          "tokens": 113
+        },
+        "team": {
+          "correct": true,
+          "tokens": 189,
+          "accepted": [
+            "scaled"
+          ],
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "trace_id": "b0096b262e2248aab00b4bf9bc64ca1a",
+      "data": {
+        "summary": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        },
+        "trials": [
+          0.8,
+          0.7,
+          0.9
+        ]
+      },
+      "workers": {
+        "raw": {
+          "answer": {
+            "trial": 1
+          },
+          "usage": [
+            53,
+            12
+          ]
+        },
+        "scaled": {
+          "answer": {
+            "trial": 3
+          },
+          "usage": [
+            97,
+            10
+          ]
+        }
+      },
+      "scores": {
+        "raw": {
+          "correct": false,
+          "tokens": 65
+        },
+        "scaled": {
+          "correct": true,
+          "tokens": 107
+        },
+        "team": {
+          "correct": true,
+          "tokens": 172,
+          "accepted": [
+            "scaled"
+          ],
+          "status": "verified"
+        }
+      }
+    }
+  ]
+}
