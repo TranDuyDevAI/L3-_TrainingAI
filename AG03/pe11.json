@@ -1,0 +1,291 @@
+{
+  "mode": "offline SDK MockTransport, no upstream API call",
+  "sdk": "2.25.0",
+  "endpoint": "POST /v1/messages",
+  "requests": [
+    {
+      "max_tokens": 512,
+      "messages": [
+        {
+          "role": "user",
+          "content": "List page 1 of AUTO_320 trials."
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "tool_choice": {
+        "type": "auto"
+      },
+      "tools": [
+        {
+          "name": "list_trials",
+          "description": "List AUTO_320 trials two per page. Start at page 1.",
+          "strict": true,
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "required": [
+              "page"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_trial",
+          "description": "Read Macro AP for one known AUTO_320 trial ID.",
+          "strict": true,
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "type": "string",
+                "enum": [
+                  "AUTO_320-trial-1",
+                  "AUTO_320-trial-2",
+                  "AUTO_320-trial-3"
+                ]
+              }
+            },
+            "required": [
+              "trial_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    {
+      "max_tokens": 512,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Reply OK without using tools."
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "tool_choice": {
+        "type": "none"
+      },
+      "tools": [
+        {
+          "name": "list_trials",
+          "description": "List AUTO_320 trials two per page. Start at page 1.",
+          "strict": true,
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "required": [
+              "page"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_trial",
+          "description": "Read Macro AP for one known AUTO_320 trial ID.",
+          "strict": true,
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "type": "string",
+                "enum": [
+                  "AUTO_320-trial-1",
+                  "AUTO_320-trial-2",
+                  "AUTO_320-trial-3"
+                ]
+              }
+            },
+            "required": [
+              "trial_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    {
+      "max_tokens": 512,
+      "messages": [
+        {
+          "role": "user",
+          "content": "List page 1 of AUTO_320 trials."
+        }
+      ],
+      "model": "claude-sonnet-5-5",
+      "tool_choice": {
+        "type": "auto"
+      },
+      "tools": [
+        {
+          "name": "list_trials",
+          "description": "List AUTO_320 trials two per page. Start at page 1.",
+          "strict": true,
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "required": [
+              "page"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_trial",
+          "description": "Read Macro AP for one known AUTO_320 trial ID.",
+          "strict": true,
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "type": "string",
+                "enum": [
+                  "AUTO_320-trial-1",
+                  "AUTO_320-trial-2",
+                  "AUTO_320-trial-3"
+                ]
+              }
+            },
+            "required": [
+              "trial_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    {
+      "max_tokens": 512,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Reply OK without using tools."
+        }
+      ],
+      "model": "claude-sonnet-5-5",
+      "tool_choice": {
+        "type": "none"
+      },
+      "tools": [
+        {
+          "name": "list_trials",
+          "description": "List AUTO_320 trials two per page. Start at page 1.",
+          "strict": true,
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "required": [
+              "page"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_trial",
+          "description": "Read Macro AP for one known AUTO_320 trial ID.",
+          "strict": true,
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "trial_id": {
+                "type": "string",
+                "enum": [
+                  "AUTO_320-trial-1",
+                  "AUTO_320-trial-2",
+                  "AUTO_320-trial-3"
+                ]
+              }
+            },
+            "required": [
+              "trial_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  ],
+  "blocked_before_send": [
+    {
+      "model": "claude-opus-5-5",
+      "case": "any",
+      "reason": "Forced or missing tool choice"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "case": "tool",
+      "reason": "Forced or missing tool choice"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "case": "strict_false",
+      "reason": "Every client tool must be strict"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "case": "strict_missing",
+      "reason": "Every client tool must be strict"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "case": "override",
+      "reason": "Request overrides are not allowed"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "case": "any",
+      "reason": "Forced or missing tool choice"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "case": "tool",
+      "reason": "Forced or missing tool choice"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "case": "strict_false",
+      "reason": "Every client tool must be strict"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "case": "strict_missing",
+      "reason": "Every client tool must be strict"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "case": "override",
+      "reason": "Request overrides are not allowed"
+    }
+  ]
+}

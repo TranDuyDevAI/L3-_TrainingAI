@@ -14,13 +14,25 @@ Demo cục bộ dùng [snapshot AUTO_320](../A01/snapshot.json). Các khối ass
 
 ## 7 · PE11
 
-Hàm payload luôn đặt strict=true trên các tool được khai báo, dùng auto khi có thể gọi và [none khi tắt](trace.json#L238). Không dùng any hoặc ép theo tên. Test tạo payload cho hai tên model trong đề bài. Đây là kiểm tra cấu hình ngoại tuyến, chưa xác minh model ID, quyền tài khoản hay khả năng máy chủ chấp nhận request.
+**[Log 4 request và 10 ca bị chặn](pe11.json) · [Bộ gửi qua SDK](pe11.py) · [Kiểm thử](check_pe11.py)**
 
-Tài liệu Anthropic về [kết quả song song](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use), [tool choice](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) và [strict tool use](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
+Host dùng cùng hàm payload cho cả hai model. Với auto, model được quyền chọn gọi tool hoặc trả lời trực tiếp. Với none, host tắt gọi tool. Mỗi tool có strict=true để ràng buộc đầu vào theo schema nếu model gọi tool. Hàm send chặn cấu hình ép gọi và các trường có thể ghi đè request trước khi gọi SDK.
 
-Từ gốc repo với Python có jsonschema, chạy
+|Model|auto + strict|none + strict|Bị chặn trước khi gửi|
+|---|---|---|---|
+|claude-opus-5-5|Đạt|Đạt|any, tool, strict=false, thiếu strict, extra_body|
+|claude-sonnet-5-5|Đạt|Đạt|any, tool, strict=false, thiếu strict, extra_body|
+
+SDK Anthropic 2.25.0 tạo POST /v1/messages. MockTransport đọc lại JSON đã được SDK tuần tự hóa, đối chiếu với payload đầu vào và trả phản hồi giả lập. Test kiểm tra trực tiếp nội dung request, không kiểm tra khả năng suy luận hay quyền truy cập model trên máy chủ Anthropic. File log chỉ chứa body thử nghiệm và kết quả chặn, không ghi header.
+
+[Quy tắc tool choice](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) · [Strict tool use](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) · [Trả kết quả song song](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use)
+
+Từ thư mục gốc, trong môi trường Python riêng, chạy kiểm tra ngoại tuyến sau khi cài thư viện.
 
 ~~~powershell
-python -B -m AG03.demo
-python -B -m unittest discover -s AG03 -v
+python -m pip install -r AG03/requirements-pe11.txt
+python -B -m AG03.pe11
+python -B -m unittest AG03.check_pe11 AG03.test_host -v
 ~~~
+
+Lệnh tùy chọn `python -B -m AG03.pe11 --live` cần ANTHROPIC_API_KEY từ môi trường và quyền truy cập cả hai model. Lệnh gửi bốn yêu cầu có tính phí tới Anthropic và in tóm tắt phản hồi. Không thực thi tool được đề xuất. Kết quả live chưa có trong bài này.
