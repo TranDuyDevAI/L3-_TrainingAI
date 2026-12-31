@@ -1,0 +1,25 @@
+{
+  "model": "qwen3:4b",
+  "window": 1024,
+  "threshold": 0.75,
+  "used": 813,
+  "compacted": true,
+  "before": {
+    "answer": "plateau",
+    "input_tokens": 800,
+    "output_tokens": 13,
+    "prefix_sha256": "ebcf32c804704d31a5c9d7da09efcde0bb997ea36f4cbbbcdd744989cb4aedce"
+  },
+  "after": {
+    "answer": "no",
+    "input_tokens": 188,
+    "output_tokens": 10,
+    "prefix_sha256": "ebcf32c804704d31a5c9d7da09efcde0bb997ea36f4cbbbcdd744989cb4aedce"
+  },
+  "control": {
+    "answer": "no",
+    "input_tokens": 807,
+    "output_tokens": 10,
+    "prefix_sha256": "ebcf32c804704d31a5c9d7da09efcde0bb997ea36f4cbbbcdd744989cb4aedce"
+  }
+}
