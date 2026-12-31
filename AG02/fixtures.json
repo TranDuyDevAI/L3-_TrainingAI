@@ -1,0 +1,190 @@
+{
+  "natural": {
+    "reason": "verified",
+    "turns": 3,
+    "tokens": 60,
+    "limits": {
+      "turns": 6,
+      "tokens": 12000,
+      "seconds": 180
+    },
+    "actions": [
+      "summary",
+      "trials",
+      "finish"
+    ],
+    "status": "done",
+    "result": {
+      "reason": "plateau",
+      "best_epoch": 5,
+      "best_ap": 0.27777256607035644,
+      "max_trial_ap": 0.27638476881303425,
+      "source": "A01/snapshot.json"
+    }
+  },
+  "steps": {
+    "reason": "max_turns",
+    "turns": 1,
+    "tokens": 20,
+    "limits": {
+      "turns": 1,
+      "tokens": 12000,
+      "seconds": 180
+    },
+    "actions": [
+      "summary"
+    ],
+    "status": "awaiting_human",
+    "handoff": {
+      "owner": "XRayAI operator",
+      "evidence": {
+        "summary": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        }
+      },
+      "missing": [
+        "trials"
+      ],
+      "source": "A01/snapshot.json",
+      "next_step": "Review stop reason and snapshot manually. Decide whether to close or start a new run."
+    }
+  },
+  "tokens": {
+    "reason": "token_budget",
+    "turns": 0,
+    "tokens": 0,
+    "limits": {
+      "turns": 6,
+      "tokens": 32,
+      "seconds": 180
+    },
+    "actions": [],
+    "status": "awaiting_human",
+    "handoff": {
+      "owner": "XRayAI operator",
+      "evidence": {},
+      "missing": [
+        "summary",
+        "trials"
+      ],
+      "source": "A01/snapshot.json",
+      "next_step": "Review stop reason and snapshot manually. Decide whether to close or start a new run."
+    }
+  },
+  "clock": {
+    "reason": "deadline",
+    "turns": 0,
+    "tokens": 0,
+    "limits": {
+      "turns": 6,
+      "tokens": 12000,
+      "seconds": 0
+    },
+    "actions": [],
+    "status": "awaiting_human",
+    "handoff": {
+      "owner": "XRayAI operator",
+      "evidence": {},
+      "missing": [
+        "summary",
+        "trials"
+      ],
+      "source": "A01/snapshot.json",
+      "next_step": "Review stop reason and snapshot manually. Decide whether to close or start a new run."
+    }
+  },
+  "no_progress": {
+    "reason": "repeat",
+    "turns": 3,
+    "tokens": 60,
+    "limits": {
+      "turns": 6,
+      "tokens": 12000,
+      "seconds": 180
+    },
+    "actions": [
+      "summary",
+      "summary",
+      "summary"
+    ],
+    "status": "awaiting_human",
+    "handoff": {
+      "owner": "XRayAI operator",
+      "evidence": {
+        "summary": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        }
+      },
+      "missing": [
+        "trials"
+      ],
+      "source": "A01/snapshot.json",
+      "next_step": "Review stop reason and snapshot manually. Decide whether to close or start a new run."
+    }
+  },
+  "oscillation": {
+    "reason": "oscillation",
+    "turns": 3,
+    "tokens": 60,
+    "limits": {
+      "turns": 6,
+      "tokens": 12000,
+      "seconds": 180
+    },
+    "actions": [
+      "summary",
+      "trials",
+      "summary"
+    ],
+    "status": "awaiting_human",
+    "handoff": {
+      "owner": "XRayAI operator",
+      "evidence": {
+        "summary": {
+          "status": "plateau",
+          "stale": 3,
+          "best_epoch": 5,
+          "best_ap": 0.27777256607035644
+        },
+        "trials": [
+          0.27579332976905524,
+          0.2747575549742603,
+          0.27638476881303425
+        ]
+      },
+      "missing": [],
+      "source": "A01/snapshot.json",
+      "next_step": "Review stop reason and snapshot manually. Decide whether to close or start a new run."
+    }
+  },
+  "refusal": {
+    "reason": "refusal",
+    "turns": 1,
+    "tokens": 20,
+    "limits": {
+      "turns": 6,
+      "tokens": 12000,
+      "seconds": 180
+    },
+    "actions": [
+      null
+    ],
+    "status": "awaiting_human",
+    "handoff": {
+      "owner": "XRayAI operator",
+      "evidence": {},
+      "missing": [
+        "summary",
+        "trials"
+      ],
+      "source": "A01/snapshot.json",
+      "next_step": "Review stop reason and snapshot manually. Decide whether to close or start a new run."
+    }
+  }
+}
