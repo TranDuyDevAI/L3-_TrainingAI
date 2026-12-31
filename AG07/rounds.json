@@ -1,0 +1,90 @@
+{
+  "qwen3:4b": {
+    "status": "accepted",
+    "result": {
+      "peak": 0.27638476881303425,
+      "incumbent": 0.27777256607035644,
+      "improved": false,
+      "label": "Highest trial AP compared with incumbent AP"
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "draft": {
+          "peak": 0.27638476881303425,
+          "incumbent": 0.27777256607035644,
+          "improved": true,
+          "label": "AP"
+        },
+        "gate": "facts",
+        "verdict": null,
+        "feedback": "Set improved to False from verified evidence"
+      },
+      {
+        "round": 2,
+        "draft": {
+          "peak": 0.27638476881303425,
+          "incumbent": 0.27777256607035644,
+          "improved": false,
+          "label": "AP"
+        },
+        "gate": "label",
+        "verdict": null,
+        "feedback": "Replace AP with Highest trial AP compared with incumbent AP"
+      },
+      {
+        "round": 3,
+        "draft": {
+          "peak": 0.27638476881303425,
+          "incumbent": 0.27777256607035644,
+          "improved": false,
+          "label": "Highest trial AP compared with incumbent AP"
+        },
+        "gate": "passed",
+        "verdict": "clear"
+      }
+    ]
+  },
+  "fixture_always_revise": {
+    "status": "human_review",
+    "reason": "round_limit",
+    "rounds": [
+      {
+        "round": 1,
+        "draft": {
+          "peak": 0.27638476881303425,
+          "incumbent": 0.27777256607035644,
+          "improved": true,
+          "label": "AP"
+        },
+        "gate": "facts",
+        "verdict": null,
+        "feedback": "Set improved to False from verified evidence"
+      },
+      {
+        "round": 2,
+        "draft": {
+          "peak": 0.27638476881303425,
+          "incumbent": 0.27777256607035644,
+          "improved": false,
+          "label": "AP"
+        },
+        "gate": "label",
+        "verdict": null,
+        "feedback": "Replace AP with Highest trial AP compared with incumbent AP"
+      },
+      {
+        "round": 3,
+        "draft": {
+          "peak": 0.27638476881303425,
+          "incumbent": 0.27777256607035644,
+          "improved": false,
+          "label": "Highest trial AP compared with incumbent AP"
+        },
+        "gate": "passed",
+        "verdict": "expand_label",
+        "feedback": "Replace AP with Highest trial AP compared with incumbent AP"
+      }
+    ]
+  }
+}
