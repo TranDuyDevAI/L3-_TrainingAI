@@ -27,3 +27,11 @@ Lệnh đầu cần Ollama và qwen3:4b, cập nhật log khi thành công. Lệ
 python -B A07/delegate.py
 python -B -m unittest discover -s A07 -v
 ~~~
+
+## Kiểm tra log dài trong tiến trình riêng
+
+[Phân công và kết quả](audit.json) · [Worker và bộ xác minh](audit.py) · [24 lượt nguồn](../A03/runs.json) · [Test](test_audit.py)
+
+Chạy `python -B A07/audit.py` từ gốc repo với Ollama. Host khởi tạo một tiến trình con, giới hạn 180 giây. Agent con đọc 8 nhóm log A03 (15 lượt Ollama và 9 lượt mô phỏng), mỗi nhóm 3 lượt trong một yêu cầu Qwen3:4b riêng. Tổng 11.152 token đầu vào qua 8 yêu cầu, mỗi yêu cầu có cửa sổ 4.096 token. Agent trả về lý do dừng theo thứ tự và số token, không chuyển lịch sử vào hội thoại chính.
+
+Host dùng Python so sánh từng đáp án với `state.reason` gốc trước khi tổng hợp. Kết quả gồm 12 verified, 6 max_turns, 3 invalid_output và 3 deadline. Thiếu nhóm hoặc sai một lý do đều chặn kết quả. SHA-256 xác định file nguồn và PID phân biệt hai tiến trình.
