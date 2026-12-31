@@ -1,0 +1,202 @@
+{
+  "normal": {
+    "plans": [
+      {
+        "goal": "Compare AUTO_320 trials to incumbent",
+        "steps": [
+          {
+            "name": "summary",
+            "source": "A01/snapshot.json",
+            "done_when": "valid_summary"
+          },
+          {
+            "name": "trials",
+            "source": "A01/snapshot.json",
+            "done_when": "valid_aps"
+          },
+          {
+            "name": "compare",
+            "source": "facts",
+            "done_when": "matches_evidence"
+          }
+        ],
+        "revision": 0
+      }
+    ],
+    "events": [
+      {
+        "step": "summary",
+        "revision": 0,
+        "error": null
+      },
+      {
+        "step": "trials",
+        "revision": 0,
+        "error": null
+      },
+      {
+        "step": "compare",
+        "revision": 0,
+        "error": null
+      }
+    ],
+    "facts": {
+      "summary": {
+        "status": "plateau",
+        "stale": 3,
+        "best_epoch": 5,
+        "best_ap": 0.27777256607035644
+      },
+      "trials": [
+        0.27579332976905524,
+        0.2747575549742603,
+        0.27638476881303425
+      ],
+      "compare": false
+    },
+    "status": "done"
+  },
+  "injected_missing_trials": {
+    "plans": [
+      {
+        "goal": "Compare AUTO_320 trials to incumbent",
+        "steps": [
+          {
+            "name": "summary",
+            "source": "A01/snapshot.json",
+            "done_when": "valid_summary"
+          },
+          {
+            "name": "trials",
+            "source": "A01/snapshot.json",
+            "done_when": "valid_aps"
+          },
+          {
+            "name": "compare",
+            "source": "facts",
+            "done_when": "matches_evidence"
+          }
+        ],
+        "revision": 0
+      },
+      {
+        "goal": "Compare AUTO_320 trials to incumbent",
+        "steps": [
+          {
+            "name": "summary",
+            "source": "A01/snapshot.json",
+            "done_when": "valid_summary"
+          },
+          {
+            "name": "trials",
+            "source": "A02/checkpoint.json",
+            "done_when": "valid_aps"
+          },
+          {
+            "name": "compare",
+            "source": "facts",
+            "done_when": "matches_evidence"
+          }
+        ],
+        "revision": 1
+      }
+    ],
+    "events": [
+      {
+        "step": "summary",
+        "revision": 0,
+        "error": null
+      },
+      {
+        "step": "trials",
+        "revision": 0,
+        "error": "valid_aps"
+      },
+      {
+        "step": "trials",
+        "revision": 1,
+        "error": null
+      },
+      {
+        "step": "compare",
+        "revision": 1,
+        "error": null
+      }
+    ],
+    "facts": {
+      "summary": {
+        "status": "plateau",
+        "stale": 3,
+        "best_epoch": 5,
+        "best_ap": 0.27777256607035644
+      },
+      "trials": [
+        0.27579332976905524,
+        0.2747575549742603,
+        0.27638476881303425
+      ],
+      "compare": false
+    },
+    "status": "done"
+  },
+  "unavailable": {
+    "plans": [
+      {
+        "goal": "Compare AUTO_320 trials to incumbent",
+        "steps": [
+          {
+            "name": "summary",
+            "source": "A01/snapshot.json",
+            "done_when": "valid_summary"
+          },
+          {
+            "name": "trials",
+            "source": "A01/snapshot.json",
+            "done_when": "valid_aps"
+          },
+          {
+            "name": "compare",
+            "source": "facts",
+            "done_when": "matches_evidence"
+          }
+        ],
+        "revision": 0
+      },
+      {
+        "goal": "Compare AUTO_320 trials to incumbent",
+        "steps": [
+          {
+            "name": "summary",
+            "source": "A02/checkpoint.json",
+            "done_when": "valid_summary"
+          },
+          {
+            "name": "trials",
+            "source": "A02/checkpoint.json",
+            "done_when": "valid_aps"
+          },
+          {
+            "name": "compare",
+            "source": "facts",
+            "done_when": "matches_evidence"
+          }
+        ],
+        "revision": 1
+      }
+    ],
+    "events": [
+      {
+        "step": "summary",
+        "revision": 0,
+        "error": "KeyError"
+      },
+      {
+        "step": "summary",
+        "revision": 1,
+        "error": "KeyError"
+      }
+    ],
+    "facts": {},
+    "status": "review"
+  }
+}
