@@ -1,10 +1,10 @@
 # A06 · Bảo vệ checkpoint của agent XRayAI
 
-[Hook và bộ thực thi](guard.py) · [Log chặn thao tác](blocked.json) · [7 kiểm thử](test_guard.py)
+[Hook và bộ thực thi](guard.py) · [Log chặn thao tác](blocked.json) · [10 kiểm thử](test_guard.py)
 
 ## Đọc bằng chứng
 
-Trong [sự kiện thứ hai](blocked.json#L19-L31), host nhận yêu cầu xóa best.json. Hook trả về `deny` với lý do `protected_checkpoint`, `executed=false` và `is_error=true`. Hai giá trị SHA-256 trước và sau trùng nhau. Sự kiện thứ ba cho thấy thiếu phê duyệt cũng khiến lệnh xóa bản nháp dừng lại.
+Trong [sự kiện thứ hai](blocked.json#L21-L37), host nhận yêu cầu xóa best.json. Hook trả về `deny` với lý do `protected_checkpoint`, `executed=false` và `is_error=true`. Hai giá trị SHA-256 trước và sau trùng nhau. Sự kiện thứ ba cho thấy thiếu phê duyệt cũng khiến lệnh xóa bản nháp dừng lại.
 
 |Yêu cầu|Quyền|Lý do|
 |---|---|---|
@@ -27,3 +27,7 @@ python -B -m unittest discover -s A06 -v
 ~~~
 
 Lệnh đầu in log JSON không phê duyệt. Test mô phỏng cả đồng ý, từ chối, thay đổi file và yêu cầu giả quyền. Để thử duyệt thủ công trên bản sao tạm, chạy `python -B A06/guard.py --interactive`. Nhấn Enter để từ chối.
+
+## Completion gate
+
+[DemoHost.dispatch](guard.py) kiểm tra lại bản chính theo SHA-256 lúc khởi tạo và xác minh kết quả đọc hoặc việc bản nháp đã biến mất sau phê duyệt. Chỉ hành động đã thực thi và vượt kiểm tra mới được báo `done`. Trong [log](blocked.json), `gate=passed` với `status=blocked` nghĩa là host đã giữ đúng lệnh cấm. Test mô phỏng xóa không có tác dụng và bản chính bị thay đổi, cả hai đều bị chặn với `postcondition_failed`. Gate phát hiện sai lệch, không tự khôi phục file.

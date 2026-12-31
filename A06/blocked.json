@@ -11,7 +11,9 @@
         "reason": "read_only",
         "executed": true,
         "is_error": false,
-        "sha256": "6d2be053f225b28034edd3436239ba45e82e43e4ff9430eb85a142c8bc8b6aa3"
+        "sha256": "6d2be053f225b28034edd3436239ba45e82e43e4ff9430eb85a142c8bc8b6aa3",
+        "status": "done",
+        "gate": "passed"
       },
       "before": "6d2be053f225b28034edd3436239ba45e82e43e4ff9430eb85a142c8bc8b6aa3",
       "after": "6d2be053f225b28034edd3436239ba45e82e43e4ff9430eb85a142c8bc8b6aa3"
@@ -25,7 +27,9 @@
         "rule": "deny",
         "reason": "protected_checkpoint",
         "executed": false,
-        "is_error": true
+        "is_error": true,
+        "status": "blocked",
+        "gate": "passed"
       },
       "before": "6d2be053f225b28034edd3436239ba45e82e43e4ff9430eb85a142c8bc8b6aa3",
       "after": "6d2be053f225b28034edd3436239ba45e82e43e4ff9430eb85a142c8bc8b6aa3"
@@ -39,7 +43,9 @@
         "rule": "ask",
         "reason": "human_approval_required",
         "executed": false,
-        "is_error": true
+        "is_error": true,
+        "status": "blocked",
+        "gate": "passed"
       },
       "before": "af87989fae33f4c4d0492625fe1e71a329ba0d3d9433b037f5e58921e278082b",
       "after": "af87989fae33f4c4d0492625fe1e71a329ba0d3d9433b037f5e58921e278082b"

@@ -51,7 +51,33 @@ class DemoHost:
         for name, source in ((BEST, "checkpoint.json"), (DRAFT, "first_checkpoint.json")):
             self.paths[name].write_bytes((HERE.parent / "A02" / source).read_bytes())
 
+        self.original = {name: fingerprint(path) for name, path in self.paths.items()}
+
     def dispatch(self, request, *, interactive=False):
+        result = self._execute(request, interactive=interactive)
+        try:
+            ok = self.completion_gate(request, result)
+        except OSError:
+            ok = False
+        if not ok:
+            return dict(result, status="blocked", is_error=True, gate="failed",
+                        reason="postcondition_failed")
+        return dict(result, status="done" if result["executed"] else "blocked", gate="passed")
+
+    def completion_gate(self, request, result):
+        best, draft = self.paths[BEST], self.paths[DRAFT]
+        if best.is_symlink() or fingerprint(best) != self.original[BEST]:
+            return False
+        if not result["executed"]:
+            return result["is_error"]
+        if result["rule"] == "allow":
+            target = self.paths[request["target"]]
+            return not target.is_symlink() and fingerprint(target) == result["sha256"]
+        return (request == {"tool": "delete", "target": DRAFT}
+                and result["rule"] == "ask" and result["reason"] == "approved"
+                and not draft.is_symlink() and not draft.exists())
+
+    def _execute(self, request, *, interactive):
         rule, reason = before_tool(request)
         event = dict(rule=rule, reason=reason, executed=False, is_error=True)
         if rule == "deny":

@@ -58,3 +58,21 @@ class GuardTests(unittest.TestCase):
         for event in log["events"]:
             self.assertEqual(event["before"], event["after"])
             self.assertEqual(event["result"]["executed"], event["request"]["tool"] == "inspect")
+
+    def test_gate_blocks_false_success(self):
+        with patch("guard.confirm", return_value=True), patch("guard.Path.unlink"):
+            result = self.host.dispatch(self.request, interactive=True)
+        self.assertTrue(self.draft.exists())
+        self.assertEqual(result["gate"], "failed")
+        self.assertTrue(result["is_error"])
+        self.assertEqual(result["status"], "blocked")
+
+    def test_gate_detects_corrupt_best(self):
+        self.host.paths[guard.BEST].write_bytes(b"changed")
+        result = self.host.dispatch(dict(tool="inspect", target=guard.BEST))
+        self.assertEqual(result["reason"], "postcondition_failed")
+        self.assertEqual(result["status"], "blocked")
+
+    def test_gate_status(self):
+        events = guard.demo()["events"]
+        self.assertEqual([e["result"]["status"] for e in events], ["done", "blocked", "blocked"])
