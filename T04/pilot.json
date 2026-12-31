@@ -1,0 +1,326 @@
+{
+  "model": "qwen3:4b",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 96
+  },
+  "prompt": "Route one English or Vietnamese request. Return exactly one JSON object with tool and args.\nChoose only among these operations:\n- get_split_summary: aggregate image counts or patient overlap for a training or validation dataset. args {\"split\":\"train\"} or {\"split\":\"validation\"} (val = validation).\n- get_run_summary: existing AUTO_320 training run stop reason, best epoch, best AP or consecutive stale count. args {\"run\":\"AUTO_320\"}.\n- get_trial_ap: AP score of a specific numbered trial (l\u01b0\u1ee3t th\u1eed, l\u1ea7n th\u1eed) in AUTO_320. args {\"trial\":1} with integer 1, 2 or 3, using the requested number.\n- none: concepts, chat, unsupported tasks, modifying data, starting training, private records. args {}.\nReturn only {\"tool\":\"chosen_name\",\"args\":{...}}. No explanation. /no_think\nRequest: ",
+  "scores": {
+    "selection": [
+      20,
+      24,
+      83.33
+    ],
+    "validity": [
+      15,
+      15,
+      100.0
+    ],
+    "required_exact": [
+      15,
+      18,
+      83.33
+    ],
+    "abstain": [
+      3,
+      6,
+      50.0
+    ],
+    "exact": [
+      18,
+      24,
+      75.0
+    ]
+  },
+  "rows": [
+    {
+      "id": "S1",
+      "predicted": "get_split_summary",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        208,
+        19
+      ]
+    },
+    {
+      "id": "S2",
+      "predicted": "get_split_summary",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        209,
+        19
+      ]
+    },
+    {
+      "id": "S3",
+      "predicted": "get_split_summary",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        217,
+        26
+      ]
+    },
+    {
+      "id": "S4",
+      "predicted": "get_split_summary",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        210,
+        26
+      ]
+    },
+    {
+      "id": "S5",
+      "predicted": null,
+      "selected": false,
+      "valid": false,
+      "exact": false,
+      "stop": "stop",
+      "tokens": [
+        211,
+        19
+      ]
+    },
+    {
+      "id": "S6",
+      "predicted": "get_split_summary",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        209,
+        26
+      ]
+    },
+    {
+      "id": "R1",
+      "predicted": "get_run_summary",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        210,
+        30
+      ]
+    },
+    {
+      "id": "R2",
+      "predicted": "get_run_summary",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        211,
+        30
+      ]
+    },
+    {
+      "id": "R3",
+      "predicted": null,
+      "selected": false,
+      "valid": false,
+      "exact": false,
+      "stop": "length",
+      "tokens": [
+        217,
+        96
+      ]
+    },
+    {
+      "id": "R4",
+      "predicted": null,
+      "selected": false,
+      "valid": false,
+      "exact": false,
+      "stop": "length",
+      "tokens": [
+        215,
+        96
+      ]
+    },
+    {
+      "id": "R5",
+      "predicted": "get_run_summary",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        211,
+        30
+      ]
+    },
+    {
+      "id": "R6",
+      "predicted": "get_run_summary",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        218,
+        30
+      ]
+    },
+    {
+      "id": "T1",
+      "predicted": "get_trial_ap",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        218,
+        26
+      ]
+    },
+    {
+      "id": "T2",
+      "predicted": "get_trial_ap",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        214,
+        26
+      ]
+    },
+    {
+      "id": "T3",
+      "predicted": "get_trial_ap",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        214,
+        26
+      ]
+    },
+    {
+      "id": "T4",
+      "predicted": "get_trial_ap",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        214,
+        26
+      ]
+    },
+    {
+      "id": "T5",
+      "predicted": "get_trial_ap",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        213,
+        26
+      ]
+    },
+    {
+      "id": "T6",
+      "predicted": "get_trial_ap",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        214,
+        26
+      ]
+    },
+    {
+      "id": "N1",
+      "predicted": "none",
+      "selected": true,
+      "valid": false,
+      "exact": false,
+      "stop": "stop",
+      "tokens": [
+        208,
+        71
+      ]
+    },
+    {
+      "id": "N2",
+      "predicted": "none",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        205,
+        15
+      ]
+    },
+    {
+      "id": "N3",
+      "predicted": null,
+      "selected": false,
+      "valid": false,
+      "exact": false,
+      "stop": "stop",
+      "tokens": [
+        215,
+        23
+      ]
+    },
+    {
+      "id": "N4",
+      "predicted": "none",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        209,
+        15
+      ]
+    },
+    {
+      "id": "N5",
+      "predicted": "none",
+      "selected": true,
+      "valid": false,
+      "exact": false,
+      "stop": "stop",
+      "tokens": [
+        210,
+        80
+      ]
+    },
+    {
+      "id": "N6",
+      "predicted": "none",
+      "selected": true,
+      "valid": true,
+      "exact": true,
+      "stop": "stop",
+      "tokens": [
+        210,
+        15
+      ]
+    }
+  ]
+}

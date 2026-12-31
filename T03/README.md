@@ -27,4 +27,4 @@ python -m pip install mcp==1.30.0 jsonschema
 python -B -m T03.test_permissions
 ~~~
 
-Một phương thức unittest chạy tuần tự 7 ca host và 7 ca server. Mỗi dòng stdout tương ứng một ca. Bài này chưa đo độ chính xác chọn tool của model trên tập có nhãn.
+Một phương thức unittest chạy tuần tự 7 ca host và 7 ca server. Mỗi dòng stdout tương ứng một ca. Xem [kết quả đo độ chính xác chọn tool trên 24 câu có nhãn](../T04/README.md) ở mục 4.
