@@ -17,3 +17,6 @@ Chạy: `python -B -m unittest W01.test_router W02.test_evaluate W03.test_app G7
 
 ## local-v2 bổ sung
 W03 đã có HTTP service + E2E trên loopback, feedback thực thi, pin, STOP/restart, RAG/harness, monitoring SQLite. [Runbook](../W03/README.md) · [E2E](../W03/e2e.json) · [Tests](../G9/test-results.txt). W03/W04 vẫn **một phần** ở gate production vì chưa xác nhận owner/stack/security/actual live model và vận hành thật dài hạn. 
+
+## Bổ sung W03/W04
+Đã có [diễn tập restart/secret rotation/STOP/fallback](../W04/rehearsal.json), [audit SQLite read-only](../W04/audit.py), [tests](../W04/test_rehearsal.py). Chi phí token thực cũ được tách riêng khỏi reference mới; nếu có tariff + wattage thì báo estimate, không khai tiền điện thật. Mentor xác nhận approved stack/owner/production độc lập với tự đánh giá.

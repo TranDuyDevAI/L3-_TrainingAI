@@ -1,0 +1,55 @@
+{
+  "scope": "actual HTTP, SQLite, secret rotation, kill switch and reference fallback; no live Ollama or production deployment",
+  "checks": {
+    "health": true,
+    "wrong_token_denied": true,
+    "triage": true,
+    "kill_switch": true,
+    "old_secret_revoked": true,
+    "new_secret_works": true,
+    "stop_persisted": true,
+    "trace_persisted": true,
+    "reopened_after_operator": true,
+    "fallback_reference_citations": true,
+    "secrets_not_stored": true,
+    "reference_not_billed": true
+  },
+  "operational_report": {
+    "runs": 3,
+    "admitted": 2,
+    "rejected_or_disabled": 1,
+    "reference_runs": 3,
+    "ollama_measured_runs": 0,
+    "ollama_unknown_usage_runs": 0,
+    "ollama_zero_model_tokens": 0,
+    "measured_tokens": 0,
+    "avg_measured_tokens": null,
+    "p95_admitted_ms": 1,
+    "valid_admitted_rate": 1.0,
+    "cost": null,
+    "cost_note": "No per-token provider bill for local Ollama; electricity unknown unless operator supplies wattage and tariff; fixture not real usage.",
+    "alerts": [],
+    "trace_ids": [
+      "272cc8359f7b43d58fe9a072b2a6d05c",
+      "e5c7f79a5fac49faaacf93ce4632491b",
+      "9e75b115121c4d11932b2e05907b6c90"
+    ]
+  },
+  "historical_ollama_report": {
+    "runs": 1,
+    "by_status": {
+      "done": 1,
+      "review": 0,
+      "dead_letter": 0,
+      "disabled": 0
+    },
+    "p95_ms": 926,
+    "measured_tokens": 385,
+    "usage_complete_runs": 1,
+    "usage_unknown_runs": 0,
+    "avg_tokens": 385.0,
+    "currency_cost": null,
+    "cost_note": "Local Ollama: token proxy, no verified electricity cost"
+  },
+  "historical_source": "W03/demo.json; historical actual Ollama, not the new rehearsal"
+}

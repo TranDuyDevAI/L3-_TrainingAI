@@ -18,3 +18,19 @@ Gate production còn mở. Không triển khai lên dịch vụ bên ngoài.
 
 ## local-v2: bằng chứng đã chạy
 [Service](../W03/service.py), [E2E JSON](../W03/e2e.json), [Runbook](../W03/README.md). /health và /metrics thực sự chạy trên loopback; /feedback nhận rating theo trace; token xác thực lấy env; STOP và restart persistence được test. Fixture không phải user feedback hoặc neural run. Smoke có invalid/STOP nên không đạt 99% valid; chưa xác nhận production SLO, approved stack, owner, data retention, security review chính thức hoặc dài hạn. Không biến các mục đó thành Đạt.
+
+## W04 — vận hành local có bằng chứng bổ sung
+- [Runbook W03](../W03/README.md); [rehearsal thật](rehearsal.json): 12 kiểm tra HTTP/SQLite qua 2 lần khởi động, gồm token cũ bị revoke, token mới hoạt động, không lưu secret, STOP/trace tồn tại, reference fallback có nguồn. Không đổi secret của dịch vụ đang chạy thật; chỉ tạo secret ngẫu nhiên ở thư mục tạm.
+- [Audit runtime](audit.py): đọc SQLite local-v2 ở chế độ chỉ đọc; không tạo database rỗng để giả số liệu. Báo p95, valid-rate trên request được nhận (loại intentional blocked/disabled riêng), trạng thái reference, measured và unknown usage, SLO alert. Chỉ trả trace ID và số liệu tổng hợp; không trả prompt/log/token xác thực.
+- Báo cáo cũ được tái tổng hợp từ demo.json: 1 lượt Ollama thực tế, 385 token, p95 926 ms. Rehearsal mới chạy reference, không ghi nhận token của model. Không suy ra tiền điện từ token; nếu operator cấp công suất và biểu giá, CLI tính **ước tính** tiền trên wall time, không coi là tiền đã đo.
+- Stack dự án được sử dụng: Python + Ollama loopback + SQLite; dùng secret qua env, model/digest pin. Không có cơ sở nói mentor đã phê duyệt stack hay security/production. Owner quản lý repo cần xác nhận chính thức.
+
+```powershell
+python -B -m W04.rehearsal
+python -B -m W04.audit
+# Nếu đã đo/có công suất và biểu giá được xác thực:
+# python -B -m W04.audit --power-watts <watts> --rate-per-kwh <VND_per_kWh>
+python -B -m unittest W04.test_rehearsal W03.test_service -v
+```
+
+Đọc `W04/test-results.txt` để xem regression. Nhận alert `unknown_usage`, `latency_slo`, `token_budget`, `valid_response_slo` thì giữ STOP nếu ảnh hưởng an toàn, kiểm trace, chọn fallback hoặc rollback bản Git đã xác minh, rà soát rồi mở lại.

@@ -16,8 +16,8 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 @contextmanager
-def launch(home,backend="reference",ollama_base=None):
-    token=secrets.token_urlsafe(32)
+def launch(home,backend="reference",ollama_base=None,token=None):
+    token=token or secrets.token_urlsafe(32)
     cmd=[sys.executable,"-B","-m","W03.service","--port","0","--home",str(home),"--backend",backend]
     if ollama_base: cmd+=["--ollama-base",ollama_base]
     proc=subprocess.Popen(cmd,cwd=ROOT,env=dict(os.environ,XRAY_WORKFLOW_TOKEN=token),
@@ -30,7 +30,7 @@ def launch(home,backend="reference",ollama_base=None):
         opener=build_opener(ProxyHandler({}))
         def call(path,payload=None,auth=True):
             headers={"Content-Type":"application/json"}
-            if auth: headers["Authorization"]="Bearer "+token
+            if auth: headers["Authorization"]="Bearer "+(auth if isinstance(auth,str) else token)
             req=Request(base+path,None if payload is None else json.dumps(payload).encode(),headers)
             try:
                 with opener.open(req,timeout=65) as r:
