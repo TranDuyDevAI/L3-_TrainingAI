@@ -10,3 +10,7 @@ Chạy `python -B -m W02.evaluate` tại gốc repo với Ollama. Đánh giá c�
 | Qwen + Gemma | 10/10 | 9/10 | 7.853 | 6.914 ms |
 
 U1 vẫn trả ESCALATE an toàn nhưng Gemma gặp invalid_stage nên mất điểm theo tiêu chí nghiêm ngặt. Chọn Qwen đơn cho W03. Token đo lượng xử lý, chưa quy đổi điện năng hoặc tiền. Mẫu nhỏ và đã biết, chưa đánh giá độc lập trên lưu lượng thực.
+
+
+## Bổ sung DoD G7
+Mỗi nhánh chạy trong subprocess với deadline 25 giây riêng, timeout hoặc lỗi trả phiếu không hợp lệ và gate chuyển ESCALATE. Thử ngoại tuyến trong [test DoD](../G7/test_dod.py). Bảng đo bên trên là lần chạy thật trước thay đổi này; cần chạy lại trên Ollama để đo thời gian mới.

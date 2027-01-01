@@ -1,0 +1,61 @@
+test_lower_limit_and_serial_only (test_routes.RoutingTests.test_lower_limit_and_serial_only) ... ok
+test_partial_keeps_only_verified_evidence (test_routes.RoutingTests.test_partial_keeps_only_verified_evidence) ... ok
+test_real_sequence (test_routes.RoutingTests.test_real_sequence) ... ok
+test_third_worker_blocked_even_with_high_budget (test_routes.RoutingTests.test_third_worker_blocked_even_with_high_budget) ... ok
+test_unknown_worker (test_routes.RoutingTests.test_unknown_worker) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+test_backoff_and_shared_cap (test_budget.RetryTests.test_backoff_and_shared_cap) ... ok
+test_backoff_jitter (test_budget.RetryTests.test_backoff_jitter) ... ok
+test_classification (test_budget.RetryTests.test_classification) ... ok
+test_deny_write (test_budget.RetryTests.test_deny_write) ... ok
+test_exhausted_before_retry (test_budget.RetryTests.test_exhausted_before_retry) ... ok
+test_keeps_best_partial (test_budget.RetryTests.test_keeps_best_partial) ... ok
+test_logged_runs (test_budget.RetryTests.test_logged_runs) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK
+test_hard_ceiling (test_revision.RevisionTests.test_hard_ceiling) ... ok
+test_live_trace (test_revision.RevisionTests.test_live_trace) ... ok
+test_only_rejected_worker_revises (test_revision.RevisionTests.test_only_rejected_worker_revises) ... ok
+test_stagnation (test_revision.RevisionTests.test_stagnation) ... ok
+test_unsupported_fields (test_revision.RevisionTests.test_unsupported_fields) ... ok
+test_half_open (test_suite.Suite.test_half_open) ... ok
+test_live_gate (test_suite.Suite.test_live_gate) ... ok
+test_no_recursion_or_invalid_input (test_suite.Suite.test_no_recursion_or_invalid_input) ... ok
+test_recovery (test_suite.Suite.test_recovery) ... ok
+test_retry_policy (test_suite.Suite.test_retry_policy) ... ok
+test_revision (test_suite.Suite.test_revision) ... ok
+test_route_and_isolation (test_suite.Suite.test_route_and_isolation) ... ok
+test_shared_bounds (test_suite.Suite.test_shared_bounds) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.536s
+
+OK
+test_quote (W01.test_router.Gate.test_quote) ... ok
+test_reject_input (W01.test_router.Gate.test_reject_input) ... ok
+test_retry (W01.test_router.Gate.test_retry) ... ok
+test_routes (W01.test_router.Gate.test_routes) ... ok
+test_disagreement (W02.test_evaluate.Replay.test_disagreement) ... ok
+test_report (W02.test_evaluate.Replay.test_report) ... ok
+test_invalid (W03.test_app.Controls.test_invalid) ... ok
+test_manual_retry (W03.test_app.Controls.test_manual_retry) ... ok
+test_stop (W03.test_app.Controls.test_stop) ... ok
+test_escalate_no_calls (G6.test_dod.DoD.test_escalate_no_calls) ... ok
+test_partial_named (G6.test_dod.DoD.test_partial_named) ... ok
+test_query_router (G6.test_dod.DoD.test_query_router) ... ok
+test_worker_steps (G6.test_dod.DoD.test_worker_steps) ... ok
+test_branch_deadline (G7.test_dod.DoD.test_branch_deadline) ... ok
+test_cost_reporting (G7.test_dod.DoD.test_cost_reporting) ... ok
+test_reconcile (G7.test_dod.DoD.test_reconcile) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.013s
+
+OK

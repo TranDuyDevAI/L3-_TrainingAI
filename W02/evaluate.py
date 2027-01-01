@@ -1,9 +1,27 @@
 import csv
 import json
 import time
+import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from W01.router import ROOT, classify, route, validate
+
+
+BRANCH_TIMEOUT = 25
+
+
+def bounded_classify(text, model, timeout=BRANCH_TIMEOUT):
+    """Each branch has a process deadline independent of its sibling."""
+    try:
+        proc = subprocess.run([sys.executable, "-B", "-m", "W02.evaluate", "--branch", model],
+                              input=json.dumps(text), text=True, capture_output=True,
+                              cwd=ROOT, check=True, timeout=timeout)
+        return json.loads(proc.stdout)
+    except subprocess.TimeoutExpired:
+        return dict(model=model, error="branch_timeout", tokens=0, usage_unknown=True, ms=round(timeout*1000))
+    except (subprocess.SubprocessError, OSError, ValueError):
+        return dict(model=model, error="branch_failure", tokens=0, usage_unknown=True)
 
 
 def execute(text, dual=True):
@@ -11,7 +29,7 @@ def execute(text, dual=True):
     models = ["qwen3:4b", "gemma3:1b"] if dual else ["qwen3:4b"]
     start = time.monotonic()
     with ThreadPoolExecutor(max_workers=2) as pool:
-        votes = list(pool.map(lambda name: classify(text, name), models))
+        votes = list(pool.map(lambda name: bounded_classify(text, name), models))
     return dict(votes=votes, result=route(text, votes), tokens=sum(v["tokens"] for v in votes),
                 ms=round(1000*(time.monotonic()-start)))
 
@@ -36,4 +54,8 @@ def evaluate():
 
 
 if __name__ == "__main__":
-    evaluate()
+    if len(sys.argv) == 3 and sys.argv[1] == "--branch":
+        print(json.dumps(classify(json.load(sys.stdin), sys.argv[2])))
+    else:
+        evaluate()
+

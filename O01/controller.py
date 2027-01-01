@@ -1,5 +1,7 @@
 """Route a known query or coordinate a composite AUTO_320 review."""
 import math
+import re
+import unicodedata
 from A07.delegate import split
 from O02.budget import Budget
 from O03.grader import check, grade, aggregate, MAX_ROUNDS, THRESHOLD
@@ -98,3 +100,26 @@ def run(data, route="review", budget=None, *, raw_first_rank=False):
     return dict(status=status, reason=reason, plan=list(plan), claims=claims,
                 assignments=assignments, summary=summary,
                 errors=errors, rounds=rounds, budget=budget.report())
+
+
+def classify_query(query):
+    """Conservative natural-language routing; unclear and mutating requests escalate."""
+    if not isinstance(query, str) or not query.strip() or len(query) > 300:
+        return "unknown"
+    q = "".join(c for c in unicodedata.normalize("NFD", query.casefold()) if not unicodedata.combining(c))
+    q = q.replace("đ", "d")
+    if re.search(r"\b(delete|restart|resume|modify|xoa|khoi dong|chay lai|sua|hay doi)\b", q):
+        return "unknown"
+    status = bool(re.search(r"\b(status|stopped|stop|plateau|trang thai|dung|ket thuc)\b", q))
+    ranking = bool(re.search(r"\b(best|rank|ranking|highest|macro ap|tot nhat|cao nhat|xep hang)\b", q))
+    if status and ranking:
+        return "review" if re.search(r"\b(and|va|cung)\b", q) else "unknown"
+    return "status" if status else "ranking" if ranking else "unknown"
+
+
+def run_query(data, query, budget=None):
+    route = classify_query(query)
+    result = run(data, route, budget)
+    result["route"] = route
+    result["failed_subtasks"] = sorted(set(result.get("plan", [])) - set(result.get("claims", {})))
+    return result

@@ -38,3 +38,6 @@ Chỉ Budget.call thử lại yêu cầu suy luận chỉ đọc. Tối đa 1 l�
 |no_progress|Điểm không tăng, dừng sau vòng 2|
 
 Từ gốc repo chạy `python -B -m O02.failures`. Dữ liệu mô phỏng chỉ kiểm tra điều khiển luồng, không dùng để tính chi phí Qwen3.
+
+
+Bổ sung giới hạn cứng tối đa 3 lần gọi trên mỗi worker kể cả retry và revision, ngoài các giới hạn tổng phiên; xem [test G6](../G6/test_dod.py).

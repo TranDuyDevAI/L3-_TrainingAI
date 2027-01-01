@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 
 MODEL = "qwen3:4b"
 LIMITS = dict(seconds=60, call_seconds=20, steps=6, tokens=6000,
-              credits=7200, retries=1, fanout=2, concurrency=1)
+              credits=7200, retries=1, fanout=2, concurrency=1, worker_steps=3)
 CAP = 64
 READ_ONLY = frozenset({"stop_reader", "trial_ranker", "single"})
 
@@ -86,6 +86,7 @@ class Budget:
     def __init__(self, backend=local, breakers=None, **limits):
         self.cfg = dict(LIMITS, **limits)
         self.cfg["retries"] = min(LIMITS["retries"], self.cfg["retries"])
+        self.cfg["worker_steps"] = min(LIMITS["worker_steps"], self.cfg["worker_steps"])
         self.backend = backend
         self.breakers = breakers or Breakers()
         self.start = time.monotonic()
@@ -116,6 +117,8 @@ class Budget:
                     format=spec["output_schema"], options=dict(seed=42, temperature=0, num_predict=CAP))
         reserve = len(prompt.encode()) + 128 + CAP
         while True:
+            if sum(e["worker"] == worker for e in self.events) >= self.cfg["worker_steps"]:
+                return None, "worker_steps_budget"
             circuit = self.breakers.state(worker)
             if circuit == "open":
                 return None, "circuit_open"
@@ -179,3 +182,4 @@ class Budget:
 
 if __name__ == "__main__":
     print(json.dumps(request(*json.load(sys.stdin))))
+

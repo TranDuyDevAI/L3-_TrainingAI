@@ -11,3 +11,7 @@ Tài liệu cung cấp checklist nhưng chưa có checkpoint chi tiết W04. Đ�
 | Vận hành | [Runbook W03](../W03/README.md) và test offline | Xác nhận owner, SLO, dashboard, cảnh báo drift, diễn tập rollback và duyệt phát hành |
 
 Gate production còn mở. Không triển khai lên dịch vụ bên ngoài.
+
+
+## Báo cáo vận hành bổ sung
+`python -B -m W04.operations` đọc SQLite local, xuất p95 latency, số lượt theo status, token đo được và số lượt thiếu usage. Không quy tiền khi không có giá xác thực. Test trong [G7](../G7/test_dod.py). Không thay thế phê duyệt security/stack.

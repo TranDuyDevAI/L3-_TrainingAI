@@ -36,3 +36,7 @@ python -B -m unittest discover -s O01 -v
 ~~~
 
 [Đối chứng một lần gọi ở O03](../O03/results.json) là thử nghiệm riêng.
+
+
+## Bổ sung DoD G6
+`run_query(data, query)` phân loại câu hỏi tiếng Việt/Anh theo tín hiệu từ khóa, chuyển mơ hồ hoặc yêu cầu thay đổi trạng thái sang escalate. Kết quả liệt kê failed_subtasks. Test [G6](../G6/test_dod.py) kiểm tra routing và partial. Không coi đây là phân loại ngữ nghĩa tổng quát.
