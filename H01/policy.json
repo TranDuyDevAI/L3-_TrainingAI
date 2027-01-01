@@ -1,0 +1,6 @@
+{
+  "allowed_skills": ["xray-preflight"],
+  "tools": {"preflight_check": "allow", "start_training": "ask", "delete_checkpoint": "deny"},
+  "limits": {"turns": 5, "seconds": 30, "call_seconds": 10, "tokens": 8000, "credits": 9000, "context_bytes": 12000, "output_tokens": 512},
+  "permissions": "Read-only fixed preflight validator; no training, arbitrary shell, model-selected paths or writes."
+}

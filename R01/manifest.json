@@ -1,0 +1,116 @@
+{
+  "revision": "cf0fd625b88d72950480e7f54c36d174343898ee",
+  "date": "2026-12-31",
+  "documents": [
+    {
+      "id": "dataset",
+      "path": "README.md",
+      "title": "NIH ChestX-ray14: data and patient split",
+      "start": 43,
+      "end": 45,
+      "topic": "dataset",
+      "role": "developer",
+      "range_sha256": "dcc182d0088ff2eeda972a64bcaf2d3b6f422c6645f3cc49a0a1ddb778aeb54c"
+    },
+    {
+      "id": "scratch",
+      "path": "training/README.md",
+      "title": "DenseNet121 scratch training full4070",
+      "start": 25,
+      "end": 32,
+      "topic": "scratch",
+      "role": "developer",
+      "range_sha256": "e15998dca12a99049c611ae06e8f01c3ef2de0c899588ca9a5e853481cddb1cc"
+    },
+    {
+      "id": "transfer",
+      "path": "training/README.md",
+      "title": "DenseNet121 ImageNet transfer320 configuration",
+      "start": 11,
+      "end": 19,
+      "topic": "transfer",
+      "role": "developer",
+      "range_sha256": "7f0a990d80db12efcc8f616b3ab9e263ba8f76584579fa35d72dfd84905fbef7"
+    },
+    {
+      "id": "metrics",
+      "path": "training/README.md",
+      "title": "10 epoch validation macro AP and AUROC",
+      "start": 43,
+      "end": 53,
+      "topic": "metrics",
+      "role": "developer",
+      "range_sha256": "0fc2315c57cc863ec7657d6947b66c7170400f4e5204af93848aa08d8b05085f"
+    },
+    {
+      "id": "balance",
+      "path": "training/README.md",
+      "title": "Multi-label train sampling and balance",
+      "start": 63,
+      "end": 77,
+      "topic": "balance",
+      "role": "developer",
+      "range_sha256": "f8b15542bb31af6675a1db54ebb6618ac4189a754eb572730db817fe228b5bf9"
+    },
+    {
+      "id": "auto",
+      "path": "training/README.md",
+      "title": "AUTO_320 budget plateau stop conditions",
+      "start": 116,
+      "end": 118,
+      "topic": "auto",
+      "role": "developer",
+      "range_sha256": "0e82519c0e7940e7cc3b98d175337946721c481a02fbbf781d3d8874d597968e"
+    },
+    {
+      "id": "stop",
+      "path": "training/README.md",
+      "title": "AUTO_320 status JSON logs STOP pause",
+      "start": 120,
+      "end": 122,
+      "topic": "stop",
+      "role": "developer",
+      "range_sha256": "c1ccdb1bf35a22a26dcc4f4a888fb42d4c5da3b90fd4d8cfe65406fc9f430c9f"
+    },
+    {
+      "id": "agents",
+      "path": "training/README.md",
+      "title": "AGENTS_320 planner reviewer roles",
+      "start": 126,
+      "end": 133,
+      "topic": "agents",
+      "role": "developer",
+      "range_sha256": "d711df8585e46768392b95f30a35a4be8b7b933362db845bf1d5e7ac7a63e040"
+    },
+    {
+      "id": "clean",
+      "path": "training/README.md",
+      "title": "TRAIN_AUGMENT_320 data cleaning duplicate SHA-256",
+      "start": 137,
+      "end": 143,
+      "topic": "clean",
+      "role": "developer",
+      "range_sha256": "1ffc21525e582033b74e5a70dfefaaee176fbedf06b3d6d756a67d309e9355fe"
+    },
+    {
+      "id": "threshold",
+      "path": "training/threshold_report.md",
+      "title": "REFINE320 thresholds GroupKFold F1 F2 validation metrics",
+      "start": 3,
+      "end": 13,
+      "topic": "threshold",
+      "role": "developer",
+      "range_sha256": "bcca6968fe8d565a6c4f36461219435bafa40cb580b1d309d8d2f012b79d3368"
+    },
+    {
+      "id": "preflight",
+      "path": ".agents/skills/xray-preflight/SKILL.md",
+      "title": "Preflight checks INIT SPLIT HEAD READY BLOCK",
+      "start": 9,
+      "end": 18,
+      "topic": "preflight",
+      "role": "developer",
+      "range_sha256": "3f5a44eae71d4f6edef848e11a8fbe2483ec8ee48db82a9884deab6fcbc1a7f7"
+    }
+  ]
+}

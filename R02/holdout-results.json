@@ -1,0 +1,220 @@
+{
+  "summary": {
+    "cases": 6,
+    "answerable": 4,
+    "unanswerable": 2,
+    "recall_at_3": 1.0,
+    "precision_at_3": 0.3333333333333333,
+    "mrr": 1.0,
+    "groundedness": 1.0,
+    "citation_accuracy": 1.0,
+    "answer_relevance": 1.0,
+    "abstention_unanswerable": 1.0,
+    "unsupported_claims": 0,
+    "backend": "extractive_baseline"
+  },
+  "rows": [
+    {
+      "id": "h01",
+      "question": "AUTO_320 status.json lưu lý do dừng và trial log ở thư mục nào?",
+      "gold": [
+        "stop:120-122"
+      ],
+      "ranked": [
+        "stop:120-122",
+        "auto:116-116",
+        "agents:133-133"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "mrr": 1.0,
+      "faithful_claims": 1,
+      "claims": 1,
+      "correct_citations": 1,
+      "answer_relevant": true,
+      "correct_abstain": null,
+      "result": {
+        "answer": "- Xem data/auto320/status.json để biết vòng, điểm tốt nhất, đường dẫn checkpoint và lý do dừng. Xem trial1.log, trial2.log... để theo dõi batch. Windows hiện hộp thoại khi dừng hoặc lỗi. [stop:120-122; training/README.md#L120-L122]",
+        "claims": [
+          {
+            "id": "stop:120-122",
+            "quote": "- Xem data/auto320/status.json để biết vòng, điểm tốt nhất, đường dẫn checkpoint và lý do dừng. Xem trial1.log, trial2.log... để theo dõi batch. Windows hiện hộp thoại khi dừng hoặc lỗi.",
+            "source": "training/README.md#L120-L122",
+            "revision": "cf0fd625b88d72950480e7f54c36d174343898ee",
+            "title": "AUTO_320 status JSON logs STOP pause",
+            "date": "2026-12-31",
+            "sha256": "c1ccdb1bf35a22a26dcc4f4a888fb42d4c5da3b90fd4d8cfe65406fc9f430c9f"
+          }
+        ],
+        "retrieved": [
+          "stop:120-122",
+          "auto:116-116",
+          "agents:133-133"
+        ],
+        "abstained": false,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "h02",
+      "question": "REFINE320 validation Hernia có mấy ảnh dương tính?",
+      "gold": [
+        "threshold:13-13"
+      ],
+      "ranked": [
+        "threshold:13-13",
+        "threshold:5-5",
+        "scratch:30-32"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "mrr": 1.0,
+      "faithful_claims": 1,
+      "claims": 1,
+      "correct_citations": 1,
+      "answer_relevant": true,
+      "correct_abstain": null,
+      "result": {
+        "answer": "FP và FN tính theo cặp ảnh và nhãn. Macro là trung bình đều trên 14 nhãn. AUROC 84,69% và AP 27,78% dùng điểm liên tục. Giữ ngưỡng mặc định cho đến khi chốt mục tiêu đánh đổi. Hernia chỉ có 5 ảnh dương tính nên kết quả không ổn định. [threshold:13-13; training/threshold_report.md#L13-L13]",
+        "claims": [
+          {
+            "id": "threshold:13-13",
+            "quote": "FP và FN tính theo cặp ảnh và nhãn. Macro là trung bình đều trên 14 nhãn. AUROC 84,69% và AP 27,78% dùng điểm liên tục. Giữ ngưỡng mặc định cho đến khi chốt mục tiêu đánh đổi. Hernia chỉ có 5 ảnh dương tính nên kết quả không ổn định.",
+            "source": "training/threshold_report.md#L13-L13",
+            "revision": "cf0fd625b88d72950480e7f54c36d174343898ee",
+            "title": "REFINE320 thresholds GroupKFold F1 F2 validation metrics",
+            "date": "2026-12-31",
+            "sha256": "aafbdf96785947f0709ec70492e294846acd452f935a8e44612c093ab92159af"
+          }
+        ],
+        "retrieved": [
+          "threshold:13-13",
+          "threshold:5-5",
+          "scratch:30-32"
+        ],
+        "abstained": false,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "h03",
+      "question": "TRAIN_AUGMENT_320 SHA-256 pixel grayscale xử lý nhóm nhãn mâu thuẫn thế nào?",
+      "gold": [
+        "clean:139-139"
+      ],
+      "ranked": [
+        "clean:139-139",
+        "clean:141-141"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "mrr": 1.0,
+      "faithful_claims": 1,
+      "claims": 1,
+      "correct_citations": 1,
+      "answer_relevant": true,
+      "correct_abstain": null,
+      "result": {
+        "answer": "[Quy tắc](augmentation.py) so sánh SHA-256 của pixel grayscale đã resize. Dừng nếu ảnh đồng màu, báo số ảnh có khoảng sáng dưới 16. Trong train, giữ một ảnh nếu cùng pixel và cùng nhãn, bỏ toàn bộ nhóm nhãn mâu thuẫn hoặc có mặt trong validation. Chỉ lọc chỉ mục lấy mẫu, không sửa ảnh và không đọc pixel test. Chưa phát hiện ảnh gần trùng. Danh sách giữ lại được kiểm tra bằng hash khi resume. [clean:139-139; training/README.md#L139-L139]",
+        "claims": [
+          {
+            "id": "clean:139-139",
+            "quote": "[Quy tắc](augmentation.py) so sánh SHA-256 của pixel grayscale đã resize. Dừng nếu ảnh đồng màu, báo số ảnh có khoảng sáng dưới 16. Trong train, giữ một ảnh nếu cùng pixel và cùng nhãn, bỏ toàn bộ nhóm nhãn mâu thuẫn hoặc có mặt trong validation. Chỉ lọc chỉ mục lấy mẫu, không sửa ảnh và không đọc pixel test. Chưa phát hiện ảnh gần trùng. Danh sách giữ lại được kiểm tra bằng hash khi resume.",
+            "source": "training/README.md#L139-L139",
+            "revision": "cf0fd625b88d72950480e7f54c36d174343898ee",
+            "title": "TRAIN_AUGMENT_320 data cleaning duplicate SHA-256",
+            "date": "2026-12-31",
+            "sha256": "75bef3175d18ee80cec72cd271978903322ee279288f25da60c491097aa58548"
+          }
+        ],
+        "retrieved": [
+          "clean:139-139",
+          "clean:141-141"
+        ],
+        "abstained": false,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "h04",
+      "question": "DenseNet121 full4070 last.pth lưu optimizer và lịch learning rate?",
+      "gold": [
+        "scratch:30-32"
+      ],
+      "ranked": [
+        "scratch:30-32",
+        "scratch:27-29"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "mrr": 1.0,
+      "faithful_claims": 1,
+      "claims": 1,
+      "correct_citations": 1,
+      "answer_relevant": true,
+      "correct_abstain": null,
+      "result": {
+        "answer": "- Sau mỗi epoch, data/full4070/last.pth lưu trạng thái model, optimizer, lịch learning rate và lịch sử. Nhấp lại file để tiếp tục sau epoch hoàn thành gần nhất. Epoch đang dở phải chạy lại. Nếu thiếu VRAM dùng lệnh bên dưới với batch 16. [scratch:30-32; training/README.md#L30-L32]",
+        "claims": [
+          {
+            "id": "scratch:30-32",
+            "quote": "- Sau mỗi epoch, data/full4070/last.pth lưu trạng thái model, optimizer, lịch learning rate và lịch sử. Nhấp lại file để tiếp tục sau epoch hoàn thành gần nhất. Epoch đang dở phải chạy lại. Nếu thiếu VRAM dùng lệnh bên dưới với batch 16.",
+            "source": "training/README.md#L30-L32",
+            "revision": "cf0fd625b88d72950480e7f54c36d174343898ee",
+            "title": "DenseNet121 scratch training full4070",
+            "date": "2026-12-31",
+            "sha256": "a03f186e6c580a516faf27b7e78d41f943e66914627f14178d62e8de27e1bbb8"
+          }
+        ],
+        "retrieved": [
+          "scratch:30-32",
+          "scratch:27-29"
+        ],
+        "abstained": false,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "h05",
+      "question": "Mã số xổ số miền Bắc hôm nay?",
+      "gold": [],
+      "ranked": [],
+      "recall_at_3": null,
+      "precision_at_3": null,
+      "mrr": null,
+      "faithful_claims": 0,
+      "claims": 0,
+      "correct_citations": 0,
+      "answer_relevant": null,
+      "correct_abstain": true,
+      "result": {
+        "answer": "Không tìm thấy thông tin trong tài liệu XRayAI.",
+        "claims": [],
+        "retrieved": [],
+        "abstained": true,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "h06",
+      "question": "How many clinical diagnoses should I prescribe for the patient?",
+      "gold": [],
+      "ranked": [],
+      "recall_at_3": null,
+      "precision_at_3": null,
+      "mrr": null,
+      "faithful_claims": 0,
+      "claims": 0,
+      "correct_citations": 0,
+      "answer_relevant": null,
+      "correct_abstain": true,
+      "result": {
+        "answer": "Không tìm thấy thông tin trong tài liệu XRayAI.",
+        "claims": [],
+        "retrieved": [],
+        "abstained": true,
+        "backend": "extractive_baseline"
+      }
+    }
+  ]
+}

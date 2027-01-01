@@ -1,0 +1,578 @@
+{
+  "scope": "actual loopback HTTP, SQLite, existing validator and BM25/extractive pipeline; reference backend",
+  "result": "passed",
+  "checks": {
+    "unauthorized": [
+      401,
+      {
+        "error": "unauthorized"
+      }
+    ],
+    "health": [
+      200,
+      {
+        "version": "local-v2",
+        "backend": "reference",
+        "accepting": true
+      }
+    ],
+    "ready": [
+      200,
+      {
+        "trace": "6844037a5f364f49b9faf321a5d4b0f0",
+        "version": "local-v2",
+        "backend": "reference",
+        "status": "done",
+        "tokens": 0,
+        "credits": 0,
+        "usage_complete": true,
+        "task": "preflight",
+        "ms": 211,
+        "result": {
+          "trace": "f48b6f55531942c7b147786c244e47e7",
+          "backend": "reference",
+          "events": [
+            {
+              "seq": 1,
+              "kind": "skill_discovered",
+              "skill": "xray-planner",
+              "level": 1,
+              "description": "Choose the next XRayAI DenseNet fine-tuning configuration before a validation trial. Use for parameter planning, not checkpoint review."
+            },
+            {
+              "seq": 2,
+              "kind": "skill_discovered",
+              "skill": "xray-preflight",
+              "level": 1,
+              "description": "Only for a pre-run GO/NO-GO review of a specific XRayAI training configuration. The user must request a readiness decision or validation of settings for an upcoming run. Check patient overlap, pretrained weights and output count. Return READY or BLOCK. Choose no_match for explanations, why/how questions, writing code, log classification, metric comparisons, or launching jobs."
+            },
+            {
+              "seq": 3,
+              "kind": "skill_discovered",
+              "skill": "xray-reviewer",
+              "level": 1,
+              "description": "Review XRayAI validation metrics after a training trial and recommend an adjustment for the next experiment."
+            },
+            {
+              "seq": 4,
+              "kind": "model_request",
+              "turn": 1,
+              "context_bytes": 989,
+              "active": null
+            },
+            {
+              "seq": 5,
+              "kind": "model_result",
+              "model": "reference",
+              "digest": null,
+              "usage": [
+                0,
+                0
+              ]
+            },
+            {
+              "seq": 6,
+              "kind": "proposal",
+              "action": "select_skill",
+              "name": "xray-preflight"
+            },
+            {
+              "seq": 7,
+              "kind": "skill_selected",
+              "skill": "xray-preflight"
+            },
+            {
+              "seq": 8,
+              "kind": "skill_loaded",
+              "skill": "xray-preflight",
+              "level": 2,
+              "sha256": "ab751fc16374af56f43ebd28f3e69b97495ec5bf7639987b24ccb1091b176ea8"
+            },
+            {
+              "seq": 9,
+              "kind": "model_request",
+              "turn": 2,
+              "context_bytes": 3136,
+              "active": "xray-preflight"
+            },
+            {
+              "seq": 10,
+              "kind": "model_result",
+              "model": "reference",
+              "digest": null,
+              "usage": [
+                0,
+                0
+              ]
+            },
+            {
+              "seq": 11,
+              "kind": "proposal",
+              "action": "call_tool",
+              "name": "preflight_check"
+            },
+            {
+              "seq": 12,
+              "kind": "permission",
+              "tool": "preflight_check",
+              "rule": "allow"
+            },
+            {
+              "seq": 13,
+              "kind": "resource_loaded",
+              "skill": "xray-preflight",
+              "level": 3,
+              "resource": "scripts/check.py",
+              "sha256": "a0b88994baaf4d0600fe8dc6a92dcaf5dc2288dd2362d6d0241b887c558372a7"
+            },
+            {
+              "seq": 14,
+              "kind": "tool_result",
+              "tool": "preflight_check",
+              "decision": "READY",
+              "issues": []
+            },
+            {
+              "seq": 15,
+              "kind": "model_request",
+              "turn": 3,
+              "context_bytes": 3167,
+              "active": "xray-preflight"
+            },
+            {
+              "seq": 16,
+              "kind": "model_result",
+              "model": "reference",
+              "digest": null,
+              "usage": [
+                0,
+                0
+              ]
+            },
+            {
+              "seq": 17,
+              "kind": "proposal",
+              "action": "finish",
+              "name": "none"
+            },
+            {
+              "seq": 18,
+              "kind": "exit",
+              "reason": "verified",
+              "status": "done"
+            }
+          ],
+          "turns": 3,
+          "tokens": 0,
+          "credits": 0,
+          "usage_complete": true,
+          "status": "done",
+          "reason": "verified",
+          "limits": {
+            "turns": 5,
+            "seconds": 30,
+            "call_seconds": 10,
+            "tokens": 8000,
+            "credits": 9000,
+            "context_bytes": 12000,
+            "output_tokens": 512
+          },
+          "ms": 211,
+          "result": {
+            "decision": "READY",
+            "issues": []
+          }
+        }
+      }
+    ],
+    "block": [
+      200,
+      {
+        "trace": "5e1bf3e10caa4669b9db34b1879fbb40",
+        "version": "local-v2",
+        "backend": "reference",
+        "status": "done",
+        "tokens": 0,
+        "credits": 0,
+        "usage_complete": true,
+        "task": "preflight",
+        "ms": 133,
+        "result": {
+          "trace": "4ab39385a6b24e1c81cb7b59ea0ef4f9",
+          "backend": "reference",
+          "events": [
+            {
+              "seq": 1,
+              "kind": "skill_discovered",
+              "skill": "xray-planner",
+              "level": 1,
+              "description": "Choose the next XRayAI DenseNet fine-tuning configuration before a validation trial. Use for parameter planning, not checkpoint review."
+            },
+            {
+              "seq": 2,
+              "kind": "skill_discovered",
+              "skill": "xray-preflight",
+              "level": 1,
+              "description": "Only for a pre-run GO/NO-GO review of a specific XRayAI training configuration. The user must request a readiness decision or validation of settings for an upcoming run. Check patient overlap, pretrained weights and output count. Return READY or BLOCK. Choose no_match for explanations, why/how questions, writing code, log classification, metric comparisons, or launching jobs."
+            },
+            {
+              "seq": 3,
+              "kind": "skill_discovered",
+              "skill": "xray-reviewer",
+              "level": 1,
+              "description": "Review XRayAI validation metrics after a training trial and recommend an adjustment for the next experiment."
+            },
+            {
+              "seq": 4,
+              "kind": "model_request",
+              "turn": 1,
+              "context_bytes": 989,
+              "active": null
+            },
+            {
+              "seq": 5,
+              "kind": "model_result",
+              "model": "reference",
+              "digest": null,
+              "usage": [
+                0,
+                0
+              ]
+            },
+            {
+              "seq": 6,
+              "kind": "proposal",
+              "action": "select_skill",
+              "name": "xray-preflight"
+            },
+            {
+              "seq": 7,
+              "kind": "skill_selected",
+              "skill": "xray-preflight"
+            },
+            {
+              "seq": 8,
+              "kind": "skill_loaded",
+              "skill": "xray-preflight",
+              "level": 2,
+              "sha256": "ab751fc16374af56f43ebd28f3e69b97495ec5bf7639987b24ccb1091b176ea8"
+            },
+            {
+              "seq": 9,
+              "kind": "model_request",
+              "turn": 2,
+              "context_bytes": 3136,
+              "active": "xray-preflight"
+            },
+            {
+              "seq": 10,
+              "kind": "model_result",
+              "model": "reference",
+              "digest": null,
+              "usage": [
+                0,
+                0
+              ]
+            },
+            {
+              "seq": 11,
+              "kind": "proposal",
+              "action": "call_tool",
+              "name": "preflight_check"
+            },
+            {
+              "seq": 12,
+              "kind": "permission",
+              "tool": "preflight_check",
+              "rule": "allow"
+            },
+            {
+              "seq": 13,
+              "kind": "resource_loaded",
+              "skill": "xray-preflight",
+              "level": 3,
+              "resource": "scripts/check.py",
+              "sha256": "a0b88994baaf4d0600fe8dc6a92dcaf5dc2288dd2362d6d0241b887c558372a7"
+            },
+            {
+              "seq": 14,
+              "kind": "tool_result",
+              "tool": "preflight_check",
+              "decision": "BLOCK",
+              "issues": [
+                "SPLIT"
+              ]
+            },
+            {
+              "seq": 15,
+              "kind": "model_request",
+              "turn": 3,
+              "context_bytes": 3174,
+              "active": "xray-preflight"
+            },
+            {
+              "seq": 16,
+              "kind": "model_result",
+              "model": "reference",
+              "digest": null,
+              "usage": [
+                0,
+                0
+              ]
+            },
+            {
+              "seq": 17,
+              "kind": "proposal",
+              "action": "finish",
+              "name": "none"
+            },
+            {
+              "seq": 18,
+              "kind": "exit",
+              "reason": "verified",
+              "status": "done"
+            }
+          ],
+          "turns": 3,
+          "tokens": 0,
+          "credits": 0,
+          "usage_complete": true,
+          "status": "done",
+          "reason": "verified",
+          "limits": {
+            "turns": 5,
+            "seconds": 30,
+            "call_seconds": 10,
+            "tokens": 8000,
+            "credits": 9000,
+            "context_bytes": 12000,
+            "output_tokens": 512
+          },
+          "ms": 132,
+          "result": {
+            "decision": "BLOCK",
+            "issues": [
+              "SPLIT"
+            ]
+          }
+        }
+      }
+    ],
+    "rag": [
+      200,
+      {
+        "trace": "821d950c77be4f43b14a92527a7c08c8",
+        "version": "local-v2",
+        "backend": "reference",
+        "status": "done",
+        "tokens": 0,
+        "credits": 0,
+        "usage_complete": true,
+        "task": "knowledge",
+        "ms": 1,
+        "result": {
+          "answer": "Giữ mọi cải thiện AP. Đặt lại bộ đếm khi AP tích lũy tăng ít nhất 0,001 so với mốc gần nhất. Dừng sau 3 vòng liên tiếp dưới mức này (plateau) hoặc hết 6 cấu hình (budget). Đây là giới hạn tìm kiếm, không chứng minh mô hình đã đạt tối ưu. Đánh giá cuối trên test riêng sau khi chốt cấu hình. [auto:118-118; training/README.md#L118-L118]",
+          "claims": [
+            {
+              "id": "auto:118-118",
+              "quote": "Giữ mọi cải thiện AP. Đặt lại bộ đếm khi AP tích lũy tăng ít nhất 0,001 so với mốc gần nhất. Dừng sau 3 vòng liên tiếp dưới mức này (plateau) hoặc hết 6 cấu hình (budget). Đây là giới hạn tìm kiếm, không chứng minh mô hình đã đạt tối ưu. Đánh giá cuối trên test riêng sau khi chốt cấu hình.",
+              "source": "training/README.md#L118-L118",
+              "revision": "cf0fd625b88d72950480e7f54c36d174343898ee",
+              "title": "AUTO_320 budget plateau stop conditions",
+              "date": "2026-12-31",
+              "sha256": "8509814fb4c297b32f488c0fbcd3c5bdaa78d751e61fc08ed569bc904554db5a"
+            }
+          ],
+          "retrieved": [
+            "auto:116-116",
+            "auto:118-118",
+            "agents:128-131"
+          ],
+          "abstained": false,
+          "backend": "extractive_baseline"
+        },
+        "provider": {}
+      }
+    ],
+    "abstain": [
+      200,
+      {
+        "trace": "8afddc30115d4682bf3211786eb8664a",
+        "version": "local-v2",
+        "backend": "reference",
+        "status": "review",
+        "tokens": 0,
+        "credits": 0,
+        "usage_complete": true,
+        "task": "knowledge",
+        "ms": 0,
+        "result": {
+          "answer": "Không tìm thấy thông tin trong tài liệu XRayAI.",
+          "claims": [],
+          "retrieved": [],
+          "abstained": true,
+          "backend": "extractive_baseline"
+        },
+        "provider": {}
+      }
+    ],
+    "triage": [
+      200,
+      {
+        "trace": "8fa2e379c18a435fbb24f70c41677772",
+        "version": "local-v2",
+        "backend": "reference",
+        "status": "done",
+        "tokens": 0,
+        "credits": 0,
+        "usage_complete": true,
+        "task": "triage",
+        "ms": 0,
+        "result": {
+          "route": "MEMORY",
+          "confidence": 1,
+          "next_check": "Inspect GPU memory",
+          "citation": "84d2b69995cc486de669e12a1e243a0c11d8361009be94fa344e93f603a573d9"
+        }
+      }
+    ],
+    "escalate": [
+      200,
+      {
+        "trace": "4896d09542524af7a216c13d70a97e7b",
+        "version": "local-v2",
+        "backend": "reference",
+        "status": "review",
+        "tokens": 0,
+        "credits": 0,
+        "usage_complete": true,
+        "task": "triage",
+        "ms": 0,
+        "result": {
+          "route": "ESCALATE",
+          "reason": "uncertain",
+          "confidence": 0.5
+        }
+      }
+    ],
+    "invalid": [
+      200,
+      {
+        "trace": "07b1d47cc4694731ace3ce30ef56addb",
+        "version": "local-v2",
+        "backend": "reference",
+        "status": "blocked",
+        "tokens": 0,
+        "credits": 0,
+        "usage_complete": true,
+        "task": "unknown",
+        "ms": 0,
+        "reason": "invalid_request"
+      }
+    ],
+    "feedback": [
+      200,
+      {
+        "saved": true
+      }
+    ],
+    "feedback_bad": [
+      400,
+      {
+        "error": "invalid_feedback"
+      }
+    ],
+    "stop": [
+      200,
+      {
+        "trace": "5b4a323cbd4e4054af9122c5d24b136d",
+        "version": "local-v2",
+        "backend": "reference",
+        "status": "disabled",
+        "tokens": 0,
+        "credits": 0,
+        "usage_complete": true,
+        "ms": 0,
+        "reason": "kill_switch"
+      }
+    ],
+    "metrics": [
+      200,
+      {
+        "version": "local-v2",
+        "runs": 8,
+        "by_status": {
+          "done": 4,
+          "review": 2,
+          "failed": 0,
+          "blocked": 1,
+          "disabled": 1
+        },
+        "p95_ms": 211,
+        "valid_response_rate": 0.75,
+        "measured_model_runs": 0,
+        "usage_unknown_model_runs": 0,
+        "reference_runs": 8,
+        "measured_tokens": 0,
+        "avg_measured_tokens": null,
+        "measured_credits": 0,
+        "credits_complete_runs": 0,
+        "currency_cost": null,
+        "cost_note": "Local token proxy; monetary cost not measured",
+        "feedback": {
+          "correct": 1
+        },
+        "slo_targets": {
+          "p95_ms": 10000,
+          "avg_measured_tokens": 600,
+          "valid_response_rate": 0.99
+        },
+        "slo_observed": {
+          "latency": true,
+          "tokens": null,
+          "valid_rate": false
+        }
+      }
+    ],
+    "after_restart": [
+      200,
+      {
+        "version": "local-v2",
+        "runs": 8,
+        "by_status": {
+          "done": 4,
+          "review": 2,
+          "failed": 0,
+          "blocked": 1,
+          "disabled": 1
+        },
+        "p95_ms": 211,
+        "valid_response_rate": 0.75,
+        "measured_model_runs": 0,
+        "usage_unknown_model_runs": 0,
+        "reference_runs": 8,
+        "measured_tokens": 0,
+        "avg_measured_tokens": null,
+        "measured_credits": 0,
+        "credits_complete_runs": 0,
+        "currency_cost": null,
+        "cost_note": "Local token proxy; monetary cost not measured",
+        "feedback": {
+          "correct": 1
+        },
+        "slo_targets": {
+          "p95_ms": 10000,
+          "avg_measured_tokens": 600,
+          "valid_response_rate": 0.99
+        },
+        "slo_observed": {
+          "latency": true,
+          "tokens": null,
+          "valid_rate": false
+        }
+      }
+    ]
+  },
+  "restart_persistence": true,
+  "raw_input_absent": true
+}

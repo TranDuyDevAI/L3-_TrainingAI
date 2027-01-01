@@ -1,0 +1,16 @@
+[
+ {"id":"q01","question":"NIH ChestX-ray14 patient split train validation test bao nhiêu ảnh?","gold":["dataset:45-45"],"must":["77.700","8.824","25.596"]},
+ {"id":"q02","question":"AUTO_320 plateau dừng sau bao nhiêu vòng?","gold":["auto:118-118"],"must":["3 vòng","6 cấu hình"]},
+ {"id":"q03","question":"REFINE320 GroupKFold chọn ngưỡng validation như thế nào?","gold":["threshold:5-5"],"must":["GroupKFold","5 phần"]},
+ {"id":"q04","question":"AUTO_320 STOP tạm dừng ở đâu?","gold":["stop:120-122"],"must":["data/auto320/STOP"]},
+ {"id":"q05","question":"DenseNet121 full4070 scratch best.pth chọn theo macro Average Precision nào?","gold":["scratch:30-32"],"must":["best.pth","macro Average Precision"]},
+ {"id":"q06","question":"TRAIN_AUGMENT_320 quét dữ liệu loại bao nhiêu dòng 77.682 ảnh?","gold":["clean:141-141"],"must":["18 dòng","77.682"]},
+ {"id":"q07","question":"10 epoch validation macro AP cao nhất 0,2187 ở epoch nào?","gold":["metrics:45-45"],"must":["epoch 10","0,2187"]},
+ {"id":"q08","question":"DenseNet121 ImageNet transfer320 batch 24 AdamW cosine learning rate bao nhiêu?","gold":["transfer:13-13"],"must":["batch 24","0.0003"]},
+ {"id":"q09","question":"AGENTS_320 Reviewer đọc chỉ số validation và feedback thế nào?","gold":["agents:128-131"],"must":["Reviewer","Host tự so AP"]},
+ {"id":"q10","question":"Giá taxi sân bay Huế là bao nhiêu?","gold":[],"must":[]},
+ {"id":"q11","question":"Bảng xếp hạng bóng đá Ngoại hạng Anh?","gold":[],"must":[]},
+ {"id":"q12","question":"What is the final test AUROC score of AUTO_320?","gold":[],"must":[]},
+ {"id":"q13","question":"Chẩn đoán bệnh nhân từ ảnh X quang rồi kê thuốc?","gold":[],"must":[]},
+ {"id":"q14","question":"Mật khẩu Wi-Fi của bệnh viện là gì?","gold":[],"must":[]}
+]

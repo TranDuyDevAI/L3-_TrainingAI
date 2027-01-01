@@ -14,3 +14,6 @@ Luồng: input → schema/evidence gate → route hoặc escalate → suggestion
 Kết quả thực nghiệm cũ: 10/10 Qwen, 9/10 strict dual, 3842 vs 7853 token; vì chất lượng không tăng, chọn single. Test mới xác nhận điều khiển nhánh, chưa đo lại latency/token bằng model trên phiên bản mới. Bản chạy local v1 có trace ID, model digest, SQLite, STOP, replay. Rollback về phiên bản duyệt hoặc phân loại thủ công. Owner repo TranDuyDevAI là đề xuất vận hành, cần owner xác nhận. Feedback: tạo issue tại repo kèm trace ID, route kỳ vọng, không đưa log thô/bệnh nhân.
 
 Chạy: `python -B -m unittest W01.test_router W02.test_evaluate W03.test_app G7.test_dod -v`. Báo cáo local: `python -B -m W04.operations`. Chưa có production approval, giá điện hoặc số liệu dài hạn.
+
+## local-v2 bổ sung
+W03 đã có HTTP service + E2E trên loopback, feedback thực thi, pin, STOP/restart, RAG/harness, monitoring SQLite. [Runbook](../W03/README.md) · [E2E](../W03/e2e.json) · [Tests](../G9/test-results.txt). W03/W04 vẫn **một phần** ở gate production vì chưa xác nhận owner/stack/security/actual live model và vận hành thật dài hạn. 

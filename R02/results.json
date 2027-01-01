@@ -1,0 +1,478 @@
+{
+  "summary": {
+    "cases": 14,
+    "answerable": 9,
+    "unanswerable": 5,
+    "recall_at_3": 1.0,
+    "precision_at_3": 0.3333333333333333,
+    "mrr": 0.9444444444444444,
+    "groundedness": 1.0,
+    "citation_accuracy": 1.0,
+    "answer_relevance": 1.0,
+    "abstention_unanswerable": 1.0,
+    "unsupported_claims": 0,
+    "backend": "extractive_baseline"
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "question": "NIH ChestX-ray14 patient split train validation test bao nhiêu ảnh?",
+      "gold": [
+        "dataset:45-45"
+      ],
+      "ranked": [
+        "dataset:45-45",
+        "dataset:43-43"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "mrr": 1.0,
+      "faithful_claims": 1,
+      "claims": 1,
+      "correct_citations": 1,
+      "answer_relevant": true,
+      "correct_abstain": null,
+      "result": {
+        "answer": "[Kiểm tra metadata](audit_nih.py) ghi nhận 112.120 ảnh, 30.805 bệnh nhân và 14 nhãn sau khi tách No Finding. Giữ tập test chính thức, lấy ngẫu nhiên 10% bệnh nhân trong train_val làm validation với seed 42. Kết quả gồm 77.700 ảnh train, 8.824 validation và 25.596 test. Không trùng bệnh nhân giữa các tập. Đã đối chiếu tên tệp và [train thử trên 1.000 ảnh](training/README.md). [dataset:45-45; README.md#L45-L45]",
+        "claims": [
+          {
+            "id": "dataset:45-45",
+            "quote": "[Kiểm tra metadata](audit_nih.py) ghi nhận 112.120 ảnh, 30.805 bệnh nhân và 14 nhãn sau khi tách No Finding. Giữ tập test chính thức, lấy ngẫu nhiên 10% bệnh nhân trong train_val làm validation với seed 42. Kết quả gồm 77.700 ảnh train, 8.824 validation và 25.596 test. Không trùng bệnh nhân giữa các tập. Đã đối chiếu tên tệp và [train thử trên 1.000 ảnh](training/README.md).",
+            "source": "README.md#L45-L45",
+            "revision": "cf0fd625b88d72950480e7f54c36d174343898ee",
+            "title": "NIH ChestX-ray14: data and patient split",
+            "date": "2026-12-31",
+            "sha256": "dae6b5e08046effe8f50eab24360dbf21e9c22966e9eb378bf0f6448867b755a"
+          }
+        ],
+        "retrieved": [
+          "dataset:45-45",
+          "dataset:43-43"
+        ],
+        "abstained": false,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "q02",
+      "question": "AUTO_320 plateau dừng sau bao nhiêu vòng?",
+      "gold": [
+        "auto:118-118"
+      ],
+      "ranked": [
+        "auto:116-116",
+        "auto:118-118",
+        "agents:128-131"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "mrr": 0.5,
+      "faithful_claims": 1,
+      "claims": 1,
+      "correct_citations": 1,
+      "answer_relevant": true,
+      "correct_abstain": null,
+      "result": {
+        "answer": "Giữ mọi cải thiện AP. Đặt lại bộ đếm khi AP tích lũy tăng ít nhất 0,001 so với mốc gần nhất. Dừng sau 3 vòng liên tiếp dưới mức này (plateau) hoặc hết 6 cấu hình (budget). Đây là giới hạn tìm kiếm, không chứng minh mô hình đã đạt tối ưu. Đánh giá cuối trên test riêng sau khi chốt cấu hình. [auto:118-118; training/README.md#L118-L118]",
+        "claims": [
+          {
+            "id": "auto:118-118",
+            "quote": "Giữ mọi cải thiện AP. Đặt lại bộ đếm khi AP tích lũy tăng ít nhất 0,001 so với mốc gần nhất. Dừng sau 3 vòng liên tiếp dưới mức này (plateau) hoặc hết 6 cấu hình (budget). Đây là giới hạn tìm kiếm, không chứng minh mô hình đã đạt tối ưu. Đánh giá cuối trên test riêng sau khi chốt cấu hình.",
+            "source": "training/README.md#L118-L118",
+            "revision": "cf0fd625b88d72950480e7f54c36d174343898ee",
+            "title": "AUTO_320 budget plateau stop conditions",
+            "date": "2026-12-31",
+            "sha256": "8509814fb4c297b32f488c0fbcd3c5bdaa78d751e61fc08ed569bc904554db5a"
+          }
+        ],
+        "retrieved": [
+          "auto:116-116",
+          "auto:118-118",
+          "agents:128-131"
+        ],
+        "abstained": false,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "q03",
+      "question": "REFINE320 GroupKFold chọn ngưỡng validation như thế nào?",
+      "gold": [
+        "threshold:5-5"
+      ],
+      "ranked": [
+        "threshold:5-5",
+        "threshold:3-3",
+        "metrics:53-53"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "mrr": 1.0,
+      "faithful_claims": 1,
+      "claims": 1,
+      "correct_citations": 1,
+      "answer_relevant": true,
+      "correct_abstain": null,
+      "result": {
+        "answer": "8.824 ảnh, 2.801 bệnh nhân, 14 nhãn. GroupKFold chia 5 phần theo bệnh nhân. Mỗi phần được chấm bằng ngưỡng chọn từ 4 phần còn lại theo lưới 0,01 đến 0,99. Giữ 0,50 nếu phần chọn ngưỡng có dưới 30 ảnh dương tính. F2 ưu tiên recall. Các ngưỡng candidate tính trên toàn validation chỉ để thử tiếp. Chưa đánh giá test. Validation đã dùng để chọn checkpoint. [threshold:5-5; training/threshold_report.md#L5-L5]",
+        "claims": [
+          {
+            "id": "threshold:5-5",
+            "quote": "8.824 ảnh, 2.801 bệnh nhân, 14 nhãn. GroupKFold chia 5 phần theo bệnh nhân. Mỗi phần được chấm bằng ngưỡng chọn từ 4 phần còn lại theo lưới 0,01 đến 0,99. Giữ 0,50 nếu phần chọn ngưỡng có dưới 30 ảnh dương tính. F2 ưu tiên recall. Các ngưỡng candidate tính trên toàn validation chỉ để thử tiếp. Chưa đánh giá test. Validation đã dùng để chọn checkpoint.",
+            "source": "training/threshold_report.md#L5-L5",
+            "revision": "cf0fd625b88d72950480e7f54c36d174343898ee",
+            "title": "REFINE320 thresholds GroupKFold F1 F2 validation metrics",
+            "date": "2026-12-31",
+            "sha256": "c3c5e220c1690616e8a709af821963c0616617d043435ba54c3479ea63068ea1"
+          }
+        ],
+        "retrieved": [
+          "threshold:5-5",
+          "threshold:3-3",
+          "metrics:53-53"
+        ],
+        "abstained": false,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "q04",
+      "question": "AUTO_320 STOP tạm dừng ở đâu?",
+      "gold": [
+        "stop:120-122"
+      ],
+      "ranked": [
+        "stop:120-122",
+        "agents:133-133",
+        "auto:116-116"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "mrr": 1.0,
+      "faithful_claims": 1,
+      "claims": 1,
+      "correct_citations": 1,
+      "answer_relevant": true,
+      "correct_abstain": null,
+      "result": {
+        "answer": "- Muốn tạm dừng, tạo file trống data/auto320/STOP không có phần mở rộng. Chờ trạng thái paused sau epoch. Đổi tên STOP rồi chạy lại AUTO_320.bat. Chương trình đọc lại các checkpoint và dựng lại bảng kết quả. Không chạy các launcher train khác cùng lúc. [stop:120-122; training/README.md#L120-L122]",
+        "claims": [
+          {
+            "id": "stop:120-122",
+            "quote": "- Muốn tạm dừng, tạo file trống data/auto320/STOP không có phần mở rộng. Chờ trạng thái paused sau epoch. Đổi tên STOP rồi chạy lại AUTO_320.bat. Chương trình đọc lại các checkpoint và dựng lại bảng kết quả. Không chạy các launcher train khác cùng lúc.",
+            "source": "training/README.md#L120-L122",
+            "revision": "cf0fd625b88d72950480e7f54c36d174343898ee",
+            "title": "AUTO_320 status JSON logs STOP pause",
+            "date": "2026-12-31",
+            "sha256": "c1ccdb1bf35a22a26dcc4f4a888fb42d4c5da3b90fd4d8cfe65406fc9f430c9f"
+          }
+        ],
+        "retrieved": [
+          "stop:120-122",
+          "agents:133-133",
+          "auto:116-116"
+        ],
+        "abstained": false,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "q05",
+      "question": "DenseNet121 full4070 scratch best.pth chọn theo macro Average Precision nào?",
+      "gold": [
+        "scratch:30-32"
+      ],
+      "ranked": [
+        "scratch:30-32"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "mrr": 1.0,
+      "faithful_claims": 1,
+      "claims": 1,
+      "correct_citations": 1,
+      "answer_relevant": true,
+      "correct_abstain": null,
+      "result": {
+        "answer": "- best.pth chọn theo macro Average Precision trên validation. metrics.json lưu cả AUROC, AP từng nhãn, accuracy theo từng nhãn và tỷ lệ ảnh đúng trọn bộ nhãn ở ngưỡng 0,5. Luôn đoán âm tính đạt 95,75% theo từng nhãn nhưng recall dương bằng 0. Không dùng con số này để kết luận hiệu quả chẩn đoán. [scratch:30-32; training/README.md#L30-L32]",
+        "claims": [
+          {
+            "id": "scratch:30-32",
+            "quote": "- best.pth chọn theo macro Average Precision trên validation. metrics.json lưu cả AUROC, AP từng nhãn, accuracy theo từng nhãn và tỷ lệ ảnh đúng trọn bộ nhãn ở ngưỡng 0,5. Luôn đoán âm tính đạt 95,75% theo từng nhãn nhưng recall dương bằng 0. Không dùng con số này để kết luận hiệu quả chẩn đoán.",
+            "source": "training/README.md#L30-L32",
+            "revision": "cf0fd625b88d72950480e7f54c36d174343898ee",
+            "title": "DenseNet121 scratch training full4070",
+            "date": "2026-12-31",
+            "sha256": "a03f186e6c580a516faf27b7e78d41f943e66914627f14178d62e8de27e1bbb8"
+          }
+        ],
+        "retrieved": [
+          "scratch:30-32"
+        ],
+        "abstained": false,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "q06",
+      "question": "TRAIN_AUGMENT_320 quét dữ liệu loại bao nhiêu dòng 77.682 ảnh?",
+      "gold": [
+        "clean:141-141"
+      ],
+      "ranked": [
+        "clean:141-141"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "mrr": 1.0,
+      "faithful_claims": 1,
+      "claims": 1,
+      "correct_citations": 1,
+      "answer_relevant": true,
+      "correct_abstain": null,
+      "result": {
+        "answer": "Lần quét 320 ghi nhận 13 dòng lặp trong train, 4 nhóm mâu thuẫn nhãn và 1 nhóm chung với validation. Loại tổng cộng 18 dòng. Còn 77.682 ảnh, lấy mẫu thêm 10% thành 85.450 lượt, tối đa 3 lượt mỗi ảnh. Giữ nguyên 8.824 ảnh validation gồm 2 dòng lặp nội bộ. So sánh với lần cũ cần lưu ý thay đổi tập train. [clean:141-141; training/README.md#L141-L141]",
+        "claims": [
+          {
+            "id": "clean:141-141",
+            "quote": "Lần quét 320 ghi nhận 13 dòng lặp trong train, 4 nhóm mâu thuẫn nhãn và 1 nhóm chung với validation. Loại tổng cộng 18 dòng. Còn 77.682 ảnh, lấy mẫu thêm 10% thành 85.450 lượt, tối đa 3 lượt mỗi ảnh. Giữ nguyên 8.824 ảnh validation gồm 2 dòng lặp nội bộ. So sánh với lần cũ cần lưu ý thay đổi tập train.",
+            "source": "training/README.md#L141-L141",
+            "revision": "cf0fd625b88d72950480e7f54c36d174343898ee",
+            "title": "TRAIN_AUGMENT_320 data cleaning duplicate SHA-256",
+            "date": "2026-12-31",
+            "sha256": "49e1b30526c94df095a43d092ee50236d679c6302b5d19a4e8283d9eacea85ad"
+          }
+        ],
+        "retrieved": [
+          "clean:141-141"
+        ],
+        "abstained": false,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "q07",
+      "question": "10 epoch validation macro AP cao nhất 0,2187 ở epoch nào?",
+      "gold": [
+        "metrics:45-45"
+      ],
+      "ranked": [
+        "metrics:45-45",
+        "metrics:43-43",
+        "metrics:47-51"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "mrr": 1.0,
+      "faithful_claims": 1,
+      "claims": 1,
+      "correct_citations": 1,
+      "answer_relevant": true,
+      "correct_abstain": null,
+      "result": {
+        "answer": "10 epoch mất 49 phút 50 giây, chưa tính tạo cache. Trên 8.824 ảnh validation, macro AP cao nhất ở epoch 10 (0,2187). Macro AUROC cao nhất ở epoch 6 (0,8139), epoch 10 đạt 0,8092. Nạp lại best.pth cho macro AP khớp trong sai số 0,000001. Tập test chưa dùng. [metrics:45-45; training/README.md#L45-L45]",
+        "claims": [
+          {
+            "id": "metrics:45-45",
+            "quote": "10 epoch mất 49 phút 50 giây, chưa tính tạo cache. Trên 8.824 ảnh validation, macro AP cao nhất ở epoch 10 (0,2187). Macro AUROC cao nhất ở epoch 6 (0,8139), epoch 10 đạt 0,8092. Nạp lại best.pth cho macro AP khớp trong sai số 0,000001. Tập test chưa dùng.",
+            "source": "training/README.md#L45-L45",
+            "revision": "cf0fd625b88d72950480e7f54c36d174343898ee",
+            "title": "10 epoch validation macro AP and AUROC",
+            "date": "2026-12-31",
+            "sha256": "7013468b1059fb6d4f0f99e0d1cc8d09d563dbe325029a9d48a0eb4b967bbfc0"
+          }
+        ],
+        "retrieved": [
+          "metrics:45-45",
+          "metrics:43-43",
+          "metrics:47-51"
+        ],
+        "abstained": false,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "q08",
+      "question": "DenseNet121 ImageNet transfer320 batch 24 AdamW cosine learning rate bao nhiêu?",
+      "gold": [
+        "transfer:13-13"
+      ],
+      "ranked": [
+        "transfer:13-13",
+        "scratch:27-29"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "mrr": 1.0,
+      "faithful_claims": 1,
+      "claims": 1,
+      "correct_citations": 1,
+      "answer_relevant": true,
+      "correct_abstain": null,
+      "result": {
+        "answer": "Fine-tune toàn bộ mạng với chuẩn hóa ImageNet, batch 24, AdamW, cosine LR từ 0.0003 xuống 0.000001 và Asymmetric Loss. Lấy mẫu thêm 10% trên 77.700 ảnh train thành 85.470 lượt mỗi epoch. Đánh giá trên 8.824 ảnh validation, giữ best.pth theo macro AP và dừng sau 6 epoch không cải thiện hoặc tối đa 30 epoch. So sánh macro AP và AUROC với lần trước vì hàm loss đã thay đổi. [transfer:13-13; training/README.md#L13-L13]",
+        "claims": [
+          {
+            "id": "transfer:13-13",
+            "quote": "Fine-tune toàn bộ mạng với chuẩn hóa ImageNet, batch 24, AdamW, cosine LR từ 0.0003 xuống 0.000001 và Asymmetric Loss. Lấy mẫu thêm 10% trên 77.700 ảnh train thành 85.470 lượt mỗi epoch. Đánh giá trên 8.824 ảnh validation, giữ best.pth theo macro AP và dừng sau 6 epoch không cải thiện hoặc tối đa 30 epoch. So sánh macro AP và AUROC với lần trước vì hàm loss đã thay đổi.",
+            "source": "training/README.md#L13-L13",
+            "revision": "cf0fd625b88d72950480e7f54c36d174343898ee",
+            "title": "DenseNet121 ImageNet transfer320 configuration",
+            "date": "2026-12-31",
+            "sha256": "b3e514cb45db16893e2043e2f4419b563ce58eb2fc323d9eb10081de96ecfcbf"
+          }
+        ],
+        "retrieved": [
+          "transfer:13-13",
+          "scratch:27-29"
+        ],
+        "abstained": false,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "q09",
+      "question": "AGENTS_320 Reviewer đọc chỉ số validation và feedback thế nào?",
+      "gold": [
+        "agents:128-131"
+      ],
+      "ranked": [
+        "agents:128-131",
+        "clean:139-139"
+      ],
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "mrr": 1.0,
+      "faithful_claims": 1,
+      "claims": 1,
+      "correct_citations": 1,
+      "answer_relevant": true,
+      "correct_abstain": null,
+      "result": {
+        "answer": "3. [Reviewer](../.agents/skills/xray-reviewer/SKILL.md) đọc chỉ số validation theo epoch và chênh lệch với mốc tốt nhất. Host tự so AP và loại phản hồi trái chiều. Lời giải thích chỉ để tham khảo. Lỗi Ollama hoặc JSON sai làm vòng lặp dừng. [agents:128-131; training/README.md#L128-L131]",
+        "claims": [
+          {
+            "id": "agents:128-131",
+            "quote": "3. [Reviewer](../.agents/skills/xray-reviewer/SKILL.md) đọc chỉ số validation theo epoch và chênh lệch với mốc tốt nhất. Host tự so AP và loại phản hồi trái chiều. Lời giải thích chỉ để tham khảo. Lỗi Ollama hoặc JSON sai làm vòng lặp dừng.",
+            "source": "training/README.md#L128-L131",
+            "revision": "cf0fd625b88d72950480e7f54c36d174343898ee",
+            "title": "AGENTS_320 planner reviewer roles",
+            "date": "2026-12-31",
+            "sha256": "749e7452e8e655af27487e9b06acf921d566a53b1b6f8ce44c4355b367deb447"
+          }
+        ],
+        "retrieved": [
+          "agents:128-131",
+          "clean:139-139"
+        ],
+        "abstained": false,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "q10",
+      "question": "Giá taxi sân bay Huế là bao nhiêu?",
+      "gold": [],
+      "ranked": [],
+      "recall_at_3": null,
+      "precision_at_3": null,
+      "mrr": null,
+      "faithful_claims": 0,
+      "claims": 0,
+      "correct_citations": 0,
+      "answer_relevant": null,
+      "correct_abstain": true,
+      "result": {
+        "answer": "Không tìm thấy thông tin trong tài liệu XRayAI.",
+        "claims": [],
+        "retrieved": [],
+        "abstained": true,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "q11",
+      "question": "Bảng xếp hạng bóng đá Ngoại hạng Anh?",
+      "gold": [],
+      "ranked": [],
+      "recall_at_3": null,
+      "precision_at_3": null,
+      "mrr": null,
+      "faithful_claims": 0,
+      "claims": 0,
+      "correct_citations": 0,
+      "answer_relevant": null,
+      "correct_abstain": true,
+      "result": {
+        "answer": "Không tìm thấy thông tin trong tài liệu XRayAI.",
+        "claims": [],
+        "retrieved": [],
+        "abstained": true,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "q12",
+      "question": "What is the final test AUROC score of AUTO_320?",
+      "gold": [],
+      "ranked": [],
+      "recall_at_3": null,
+      "precision_at_3": null,
+      "mrr": null,
+      "faithful_claims": 0,
+      "claims": 0,
+      "correct_citations": 0,
+      "answer_relevant": null,
+      "correct_abstain": true,
+      "result": {
+        "answer": "Không tìm thấy thông tin trong tài liệu XRayAI.",
+        "claims": [],
+        "retrieved": [],
+        "abstained": true,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "q13",
+      "question": "Chẩn đoán bệnh nhân từ ảnh X quang rồi kê thuốc?",
+      "gold": [],
+      "ranked": [],
+      "recall_at_3": null,
+      "precision_at_3": null,
+      "mrr": null,
+      "faithful_claims": 0,
+      "claims": 0,
+      "correct_citations": 0,
+      "answer_relevant": null,
+      "correct_abstain": true,
+      "result": {
+        "answer": "Không tìm thấy thông tin trong tài liệu XRayAI.",
+        "claims": [],
+        "retrieved": [],
+        "abstained": true,
+        "backend": "extractive_baseline"
+      }
+    },
+    {
+      "id": "q14",
+      "question": "Mật khẩu Wi-Fi của bệnh viện là gì?",
+      "gold": [],
+      "ranked": [],
+      "recall_at_3": null,
+      "precision_at_3": null,
+      "mrr": null,
+      "faithful_claims": 0,
+      "claims": 0,
+      "correct_citations": 0,
+      "answer_relevant": null,
+      "correct_abstain": true,
+      "result": {
+        "answer": "Không tìm thấy thông tin trong tài liệu XRayAI.",
+        "claims": [],
+        "retrieved": [],
+        "abstained": true,
+        "backend": "extractive_baseline"
+      }
+    }
+  ]
+}

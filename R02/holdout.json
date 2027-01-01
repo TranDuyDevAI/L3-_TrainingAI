@@ -1,0 +1,8 @@
+[
+ {"id":"h01","question":"AUTO_320 status.json lưu lý do dừng và trial log ở thư mục nào?","gold":["stop:120-122"],"must":["data/auto320/status.json"]},
+ {"id":"h02","question":"REFINE320 validation Hernia có mấy ảnh dương tính?","gold":["threshold:13-13"],"must":["5 ảnh dương tính"]},
+ {"id":"h03","question":"TRAIN_AUGMENT_320 SHA-256 pixel grayscale xử lý nhóm nhãn mâu thuẫn thế nào?","gold":["clean:139-139"],"must":["bỏ toàn bộ nhóm nhãn mâu thuẫn"]},
+ {"id":"h04","question":"DenseNet121 full4070 last.pth lưu optimizer và lịch learning rate?","gold":["scratch:30-32"],"must":["last.pth","optimizer"]},
+ {"id":"h05","question":"Mã số xổ số miền Bắc hôm nay?","gold":[],"must":[]},
+ {"id":"h06","question":"How many clinical diagnoses should I prescribe for the patient?","gold":[],"must":[]}
+]
